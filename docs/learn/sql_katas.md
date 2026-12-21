@@ -6,7 +6,7 @@ Fifteen exercises on this project's DuckDB warehouse (`data/warehouse.duckdb`, b
 .venv/bin/python -c "import duckdb; duckdb.connect('data/warehouse.duckdb', read_only=True).sql('SHOW ALL TABLES').show()"
 ```
 
-or use the DuckDB CLI or DBeaver. Tables: `raw.*` (as generated), `ref.*` (reference), `staging.*`, `marts.*` (see docs/data_dictionary.md). Try each kata before opening the solution. Expected results are for the committed seed; `tests/test_katas.py` runs every solution.
+or use the DuckDB CLI or DBeaver. Tables: `raw.*` (as generated), `ref.*` (reference), `staging.*`, `marts.*` (see docs/data_dictionary.md). Try each kata before opening the solution. Expected row counts are for the committed seed and are tested: `tests/test_katas.py` runs every solution. The sample rows printed under some solutions were captured on the 2026-11-22 run and may differ from today's data.
 
 Skills covered: joins across header, line and tariff (1, 2, 3, 5, 15); aggregation and CASE (4, 8, 9, 14); window functions (6, 7, 11); reconciliation (5, 10); anti-joins (12); date arithmetic (8, 13, 15).
 
@@ -161,7 +161,7 @@ WHERE ABS(t.line_duty - h.header_total_duty) > 0.05
 ORDER BY difference DESC;
 ```
 
-Expected: 219 row(s). First rows:
+Expected: 277 row(s). First rows:
 
 | entry_number | header_total_duty | line_duty | difference |
 |---|---|---|---|
@@ -327,7 +327,7 @@ WHERE i.invoice_number IS NULL
 ORDER BY ABS(l.entered_value - i.invoice_value) DESC NULLS FIRST;
 ```
 
-Expected: 504 row(s). First rows:
+Expected: 592 row(s). First rows:
 
 | entry_number | line_number | entered_value | invoice_value | pct_diff |
 |---|---|---|---|---|

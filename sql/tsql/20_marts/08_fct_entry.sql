@@ -11,6 +11,10 @@ WITH lines AS (
     SUM(base_duty) AS base_duty,
     SUM(s301_duty) AS s301_duty,
     SUM(ieepa_duty) AS ieepa_duty,
+    SUM(s122_duty) AS s122_duty,
+    SUM(s301br_duty) AS s301br_duty,
+    SUM(s301fl_duty) AS s301fl_duty,
+    SUM(s232_duty) AS s232_duty,
     SUM(total_duty) AS line_total_duty
   FROM marts.fct_entry_line
   GROUP BY
@@ -48,6 +52,10 @@ FROM (
     l.base_duty AS base_duty,
     l.s301_duty AS s301_duty,
     l.ieepa_duty AS ieepa_duty,
+    l.s122_duty AS s122_duty,
+    l.s301br_duty AS s301br_duty,
+    l.s301fl_duty AS s301fl_duty,
+    l.s232_duty AS s232_duty,
     h.mpf_amount AS mpf_amount,
     CASE
       WHEN ABS(l.line_total_duty - h.header_total_duty) > 0.05

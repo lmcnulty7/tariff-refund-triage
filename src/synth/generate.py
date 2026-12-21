@@ -22,6 +22,7 @@ import pandas as pd
 import yaml
 
 from common.paths import CONFIG, REFERENCE, SYNTH
+from common.tariff_stack import CAPPED_DUTY, DUTY, EXEMPTION, ZERO_AT_CAP, Layer, Stack
 from synth.names import address, entry_number, mid, supplier_name
 from synth.schedule import Schedule, to_line
 
@@ -172,10 +173,14 @@ def month_weights(start: date, end: date) -> list[tuple[date, float]]:
     return out
 
 
-def random_business_day(rng: random.Random, month_start: date) -> date:
+def business_days(month_start: date, last_day: date | None = None) -> list[date]:
     nxt = date(month_start.year + (month_start.month == 12), month_start.month % 12 + 1, 1)
     days = [month_start + timedelta(i) for i in range((nxt - month_start).days)]
-    return rng.choice([d for d in days if d.weekday() < 5])
+    return [d for d in days if d.weekday() < 5 and (last_day is None or d <= last_day)]
+
+
+def random_business_day(rng: random.Random, month_start: date, last_day: date | None = None) -> date:
+    return rng.choice(business_days(month_start, last_day))
 
 
 def snap_to_weekday(d: date, weekday: int) -> date:
@@ -183,14 +188,57 @@ def snap_to_weekday(d: date, weekday: int) -> date:
 
 
 # --------------------------------------------------------------------------------------------- main
+def stack_defects(new: list[Layer], *, stack: Stack, rng: random.Random, rates: dict, log: DefectLog, ids: tuple,
+                  hts10: str, origin: str, entry_date: date, general: float, usmca_free_entry: bool) -> list[Layer]:
+    """Plant wrong filings against the 2026 duty stack on a line's correct layers (`new`).
+
+    Each mistake is only possible on some lines (its candidates); a draw is made only for a candidate, always
+    from the stack-defect stream, so nothing here can shift the main stream. Every planted mistake goes to the
+    defect log with what was filed and what was expected."""
+    iid, en, ln, part_no = ids
+    fl = next((x for x in new if x.program == "SECTION_301_FL"), None)
+    s232_duty = any(x.program.startswith("SECTION_232") and x.is_duty for x in new)
+    if fl is not None and fl.is_duty and rng.random() < rates["S301FL_MISSING"]:
+        new = [x for x in new if x is not fl]
+        log.add("S301FL_MISSING", "entry_tariff", iid, en, ln, part_no, "hts_number", None, fl.heading,
+                note=f"forced-labor Section 301 duty of {fl.rate_pct}% not reported")
+    elif fl is not None and fl.kind in (CAPPED_DUTY, ZERO_AT_CAP) and general > 0 \
+            and rng.random() < rates["S301FL_CAP_IGNORED"]:
+        cap = stack.cap_for("SECTION_301_FL", origin)
+        wrong = Layer("SECTION_301_FL", cap["heading_below"], float(cap["cap_pct"]), DUTY, fl.drawback_eligible)
+        new = [wrong if x is fl else x for x in new]
+        log.add("S301FL_CAP_IGNORED", "entry_tariff", iid, en, ln, part_no, "rate_pct", wrong.rate_pct, fl.rate_pct,
+                note=f"cap {cap['cap_pct']}% includes the column 1 rate of {general}%; expected {fl.heading}")
+    elif fl is not None and fl.kind == EXEMPTION and fl.detail == "s232_goods" and s232_duty \
+            and rng.random() < rates["S232_S301FL_STACKED"]:
+        wrong = stack.program_layer("SECTION_301_FL", hts10, origin, entry_date, general, usmca_free_entry)
+        if wrong is not None and wrong.is_duty:
+            new = [wrong if x is fl else x for x in new]
+            log.add("S232_S301FL_STACKED", "entry_tariff", iid, en, ln, part_no, "hts_number", wrong.heading,
+                    fl.heading, note="Section 232 goods are exempt from the forced-labor duty")
+    w = stack.programs["SECTION_122"]["window"]
+    w0, w1 = date.fromisoformat(w["start"]), date.fromisoformat(w["end"])
+    if (w0 - timedelta(45) <= entry_date < w0) or (w1 < entry_date <= w1 + timedelta(45)):
+        would = stack.program_layer("SECTION_122", hts10, origin, entry_date, general, usmca_free_entry,
+                                    s232_goods=s232_duty, ignore_window=True)
+        if would is not None and would.is_duty and rng.random() < rates["S122_OUT_OF_WINDOW"]:
+            new = [*new, would]
+            log.add("S122_OUT_OF_WINDOW", "entry_tariff", iid, en, ln, part_no, "hts_number", would.heading, None,
+                    note=f"applied on {entry_date} outside {w['start']} to {w['end']}")
+    return new
+
+
 def generate(seed: int | None = None, target_lines: int | None = None) -> dict[str, pd.DataFrame]:
     cfg, rules = load_config()
     seed = cfg["seed"] if seed is None else seed
     target_lines = cfg["target_lines"] if target_lines is None else target_lines
-    rng = random.Random(seed)
+    rng = random.Random(seed)  # the main stream: everything round 1 drew, in the same order
+    rng_stack = random.Random(seed + cfg["stack_defect_seed_offset"])
     hts = load_hts()
     hts_idx = hts.set_index("hts10")
     sched = Schedule()
+    stack = Stack(ieepa=sched)
+    ieepa_pos = stack.order["IEEPA"]
     as_of = date.fromisoformat(rules["as_of_date"])
     start, end = date.fromisoformat(cfg["start_date"]), date.fromisoformat(cfg["end_date"])
     dr = cfg["defect_rates"]
@@ -210,157 +258,185 @@ def generate(seed: int | None = None, target_lines: int | None = None) -> dict[s
     parts_by = {k: g for k, g in pm[pm.twin_of.isna()].groupby(["importer_id", "origin_country"])}
     pm_idx = pm.set_index("part_number")
 
-    months = month_weights(start, end)
     headers, lines, tariffs, invoices = [], [], [], []
     seq_by_filer: dict[str, int] = defaultdict(lambda: 100000)
+    inv_seq_by: dict[str, int] = defaultdict(int)
     mpf = cfg["mpf"]
 
-    for imp in cfg["importers"]:
-        iid, n_target = imp["importer_id"], int(target_lines * imp["line_share"])
-        n_lines_made, inv_seq = 0, 0
-        while n_lines_made < n_target:
-            origin = weighted(rng, imp["origins"])
-            pool = parts_by.get((iid, origin))
-            if pool is None:
-                continue
-            entry_date = random_business_day(rng, rng.choices([m for m, _ in months],
-                                                              weights=[w for _, w in months])[0])
-            informal = rng.random() < cfg["informal_entry_share"]
-            n = rng.randint(1, 2) if informal else min(cfg["lines_per_entry"]["max"],
-                                                        1 + int(np.random.default_rng(rng.randint(0, 10**9))
-                                                                .poisson(cfg["lines_per_entry"]["mean"] - 1)))
-            seq_by_filer[imp["filer_code"]] += rng.randint(1, 9)
-            en = entry_number(imp["filer_code"], seq_by_filer[imp["filer_code"]])
-            port = rng.choice(TRUCK_PORTS.get(origin, OCEAN_PORTS))
-            inv_seq += 1
-            inv_no = f"INV{iid[-1]}{entry_date:%y}{inv_seq:06d}"
-            entry_lines, entry_tariffs = [], []
-            chosen = pool.sample(n=n, replace=True, weights="popularity", random_state=rng.randint(0, 10**6))
-            for ln, (_, p) in enumerate(chosen.iterrows(), start=1):
-                if p.part_number in twins_of.index and rng.random() < 0.4:
-                    twin_pn = twins_of.loc[p.part_number, "part_number"]
-                    p = pm_idx.loc[twin_pn].copy()
-                    p["part_number"] = twin_pn
-                part_no = p["part_number"]
-                unit_price = float(p["unit_price"])
-                line_value = (rng.uniform(200, 2300) / n) if informal else float(
-                    np.clip(np.exp(rng.gauss(np.log(14000), 0.9)), 500, 400000))
-                qty = max(1, int(round(line_value / unit_price)))
-                invoice_value = round(qty * unit_price, 2)
-                entered_value = int(round(invoice_value))
+    def run_segment(rng: random.Random, months: list[tuple[date, float]], seg_lines: float,
+                    last_day: date | None = None) -> None:
+        """Generate one date range. Every random draw for the entries comes from `rng`."""
+        for imp in cfg["importers"]:
+            iid, n_target = imp["importer_id"], int(seg_lines * imp["line_share"])
+            n_lines_made = 0
+            while n_lines_made < n_target:
+                origin = weighted(rng, imp["origins"])
+                pool = parts_by.get((iid, origin))
+                if pool is None:
+                    continue
+                entry_date = random_business_day(rng, rng.choices([m for m, _ in months],
+                                                                  weights=[w for _, w in months])[0], last_day)
+                informal = rng.random() < cfg["informal_entry_share"]
+                n = rng.randint(1, 2) if informal else min(cfg["lines_per_entry"]["max"],
+                                                            1 + int(np.random.default_rng(rng.randint(0, 10**9))
+                                                                    .poisson(cfg["lines_per_entry"]["mean"] - 1)))
+                seq_by_filer[imp["filer_code"]] += rng.randint(1, 9)
+                en = entry_number(imp["filer_code"], seq_by_filer[imp["filer_code"]])
+                port = rng.choice(TRUCK_PORTS.get(origin, OCEAN_PORTS))
+                inv_seq_by[iid] += 1
+                inv_no = f"INV{iid[-1]}{entry_date:%y}{inv_seq_by[iid]:06d}"
+                entry_lines, entry_tariffs = [], []
+                chosen = pool.sample(n=n, replace=True, weights="popularity", random_state=rng.randint(0, 10**6))
+                for ln, (_, p) in enumerate(chosen.iterrows(), start=1):
+                    if p.part_number in twins_of.index and rng.random() < 0.4:
+                        twin_pn = twins_of.loc[p.part_number, "part_number"]
+                        p = pm_idx.loc[twin_pn].copy()
+                        p["part_number"] = twin_pn
+                    part_no = p["part_number"]
+                    unit_price = float(p["unit_price"])
+                    line_value = (rng.uniform(200, 2300) / n) if informal else float(
+                        np.clip(np.exp(rng.gauss(np.log(14000), 0.9)), 500, 400000))
+                    qty = max(1, int(round(line_value / unit_price)))
+                    invoice_value = round(qty * unit_price, 2)
+                    entered_value = int(round(invoice_value))
 
-                declared_origin = p["origin_country"]
-                if rng.random() < dr["ORIGIN_MISMATCH"]:
-                    others = [c for c in imp["origins"] if c != declared_origin]
-                    declared_origin = rng.choice(others)
-                    log.add("ORIGIN_MISMATCH", "entry_line", iid, en, ln, part_no, "country_of_origin",
-                            declared_origin, p["origin_country"])
-                hts10 = p["expected_hts10"]
-                if part_no in multi_hts and rng.random() < dr["MULTI_HTS_PART"]["line_share_within_part"]:
-                    hts10 = multi_hts[part_no]
-                    log.add("MULTI_HTS_PART", "entry_line", iid, en, ln, part_no, "hts10", hts10,
-                            p["expected_hts10"])
-                line_mid = p["supplier_mid"]
-                if rng.random() < dr["MISSING_MID"]:
-                    line_mid = None
-                    log.add("MISSING_MID", "entry_line", iid, en, ln, part_no, "mid", None, p["supplier_mid"])
-                if rng.random() < dr["VALUE_MISMATCH"]:
-                    u = rng.random()
-                    # 15% are subtle (1 to 2 percent under), below the check's tolerance: a deliberate miss
-                    factor = (rng.uniform(0.98, 0.99) if u < 0.15 else rng.uniform(0.6, 0.88) if u < 0.75
-                              else rng.uniform(1.12, 1.3))
-                    entered_value = int(round(invoice_value * factor))
-                    log.add("VALUE_MISMATCH", "entry_line", iid, en, ln, part_no, "entered_value",
-                            entered_value, invoice_value, note="subtle" if u < 0.15 else "")
-                spi = None
-                eligible_usmca = bool(p["usmca_eligible"]) and declared_origin == p["origin_country"] \
-                    and declared_origin in ("CA", "MX")
-                if eligible_usmca:
-                    if rng.random() < dr["USMCA_NO_SPI"]:
-                        log.add("USMCA_NO_SPI", "entry_line", iid, en, ln, part_no, "spi_code", None, "S")
-                    else:
-                        spi = "S"
+                    declared_origin = p["origin_country"]
+                    if rng.random() < dr["ORIGIN_MISMATCH"]:
+                        others = [c for c in imp["origins"] if c != declared_origin]
+                        declared_origin = rng.choice(others)
+                        log.add("ORIGIN_MISMATCH", "entry_line", iid, en, ln, part_no, "country_of_origin",
+                                declared_origin, p["origin_country"])
+                    hts10 = p["expected_hts10"]
+                    if part_no in multi_hts and rng.random() < dr["MULTI_HTS_PART"]["line_share_within_part"]:
+                        hts10 = multi_hts[part_no]
+                        log.add("MULTI_HTS_PART", "entry_line", iid, en, ln, part_no, "hts10", hts10,
+                                p["expected_hts10"])
+                    line_mid = p["supplier_mid"]
+                    if rng.random() < dr["MISSING_MID"]:
+                        line_mid = None
+                        log.add("MISSING_MID", "entry_line", iid, en, ln, part_no, "mid", None, p["supplier_mid"])
+                    if rng.random() < dr["VALUE_MISMATCH"]:
+                        u = rng.random()
+                        # 15% are subtle (1 to 2 percent under), below the check's tolerance: a deliberate miss
+                        factor = (rng.uniform(0.98, 0.99) if u < 0.15 else rng.uniform(0.6, 0.88) if u < 0.75
+                                  else rng.uniform(1.12, 1.3))
+                        entered_value = int(round(invoice_value * factor))
+                        log.add("VALUE_MISMATCH", "entry_line", iid, en, ln, part_no, "entered_value",
+                                entered_value, invoice_value, note="subtle" if u < 0.15 else "")
+                    spi = None
+                    eligible_usmca = bool(p["usmca_eligible"]) and declared_origin == p["origin_country"] \
+                        and declared_origin in ("CA", "MX")
+                    if eligible_usmca:
+                        if rng.random() < dr["USMCA_NO_SPI"]:
+                            log.add("USMCA_NO_SPI", "entry_line", iid, en, ln, part_no, "spi_code", None, "S")
+                        else:
+                            spi = "S"
 
-                h = hts_idx.loc[hts10]
-                base_rate = 0.0 if (spi == "S" and h.usmca_free) else float(h.general_rate_pct)
-                line_tariffs = []
-                if declared_origin in ("CN",):
-                    s301 = cfg["section_301"]["by_chapter"].get(hts10[:2], cfg["section_301"]["default"])
-                    if s301:
-                        line_tariffs.append(("SECTION_301", s301["heading"], s301["rate_pct"], "SECTION_301"))
-                ieepa = sched.lines_for(declared_origin, entry_date, usmca_claimed=spi == "S",
-                                        base_rate_pct=float(h.general_rate_pct))
-                if ieepa and rng.random() < dr["CH99_MISSING"]:
-                    log.add("CH99_MISSING", "entry_tariff", iid, en, ln, part_no, "hts_number", None,
-                            ";".join(c.heading for c in ieepa), note="IEEPA Chapter 99 line(s) not reported")
-                    ieepa = []
-                elif not ieepa and spi != "S":
-                    near = [r for eff, fin, r in sched.windows_for(declared_origin)
-                            if (eff - timedelta(45) <= entry_date < eff) or (fin < entry_date <= fin + timedelta(45))]
-                    if near and rng.random() < dr["CH99_OUT_OF_WINDOW"]:
-                        r = rng.choice(near)
-                        ieepa = [to_line(r, float(h.general_rate_pct))]
-                        log.add("CH99_OUT_OF_WINDOW", "entry_tariff", iid, en, ln, part_no, "hts_number",
-                                r["heading"], None,
-                                note=f"applied on {entry_date} outside {r['effective_date']} to {r['end_date']}")
-                for c in ieepa:
-                    line_tariffs.append(("IEEPA", c.heading, c.rate_pct, c.program))
-                line_tariffs.append(("BASE", hts10, base_rate, "MFN" if spi != "S" else "USMCA"))
-                for tseq, (ttype, num, rate, prog) in enumerate(line_tariffs, start=1):
-                    entry_tariffs.append({
-                        "entry_number": en, "line_number": ln, "tariff_seq": tseq, "tariff_type": ttype,
-                        "hts_number": num.replace(".", ""), "program": prog, "rate_pct": rate,
-                        "duty_amount": round(entered_value * rate / 100, 2),
+                    h = hts_idx.loc[hts10]
+                    general = float(h.general_rate_pct)
+                    usmca_free_entry = spi == "S" and bool(h.usmca_free)
+                    base_rate = 0.0 if usmca_free_entry else general
+                    # correct layers for this product, origin and date; IEEPA is taken from the schedule below
+                    # because its two planted defects work on the schedule's own rows
+                    new = [x for x in stack.layers_for(hts10, declared_origin, entry_date, general,
+                                                       usmca_claimed=spi == "S", usmca_duty_free=usmca_free_entry)
+                           if x.program != "IEEPA"]
+                    ieepa = sched.lines_for(declared_origin, entry_date, usmca_claimed=spi == "S",
+                                            base_rate_pct=general)
+                    if ieepa and rng.random() < dr["CH99_MISSING"]:
+                        log.add("CH99_MISSING", "entry_tariff", iid, en, ln, part_no, "hts_number", None,
+                                ";".join(c.heading for c in ieepa), note="IEEPA Chapter 99 line(s) not reported")
+                        ieepa = []
+                    elif not ieepa and spi != "S":
+                        near = [r for eff, fin, r in sched.windows_for(declared_origin)
+                                if (eff - timedelta(45) <= entry_date < eff) or (fin < entry_date <= fin + timedelta(45))]
+                        if near and rng.random() < dr["CH99_OUT_OF_WINDOW"]:
+                            r = rng.choice(near)
+                            ieepa = [to_line(r, general)]
+                            log.add("CH99_OUT_OF_WINDOW", "entry_tariff", iid, en, ln, part_no, "hts_number",
+                                    r["heading"], None,
+                                    note=f"applied on {entry_date} outside {r['effective_date']} to {r['end_date']}")
+                    new = stack_defects(new, stack=stack, rng=rng_stack, rates=cfg["stack_defect_rates"], log=log,
+                                        ids=(iid, en, ln, part_no), hts10=hts10, origin=declared_origin,
+                                        entry_date=entry_date, general=general, usmca_free_entry=usmca_free_entry)
+                    # reporting order: Section 301 rows, IEEPA, Section 122, Section 232, then the product row
+                    line_tariffs = [(x.program, x.heading, x.rate_pct, x.program) for x in new
+                                    if stack.order[x.program] < ieepa_pos]
+                    line_tariffs += [("IEEPA", c.heading, c.rate_pct, c.program) for c in ieepa]
+                    line_tariffs += [(x.program, x.heading, x.rate_pct, x.program) for x in new
+                                     if stack.order[x.program] > ieepa_pos]
+                    line_tariffs.append(("BASE", hts10, base_rate, "MFN" if spi != "S" else "USMCA"))
+                    for tseq, (ttype, num, rate, prog) in enumerate(line_tariffs, start=1):
+                        entry_tariffs.append({
+                            "entry_number": en, "line_number": ln, "tariff_seq": tseq, "tariff_type": ttype,
+                            "hts_number": num.replace(".", ""), "program": prog, "rate_pct": rate,
+                            "duty_amount": round(entered_value * rate / 100, 2),
+                        })
+                    entry_lines.append({
+                        "entry_number": en, "line_number": ln, "part_number": part_no, "hts10": hts10,
+                        "country_of_origin": declared_origin, "mid": line_mid, "entered_value": entered_value,
+                        "spi_code": spi, "quantity": qty, "unit": p["unit"], "invoice_number": inv_no,
+                        "invoice_line": ln,
                     })
-                entry_lines.append({
-                    "entry_number": en, "line_number": ln, "part_number": part_no, "hts10": hts10,
-                    "country_of_origin": declared_origin, "mid": line_mid, "entered_value": entered_value,
-                    "spi_code": spi, "quantity": qty, "unit": p["unit"], "invoice_number": inv_no,
-                    "invoice_line": ln,
-                })
-                invoices.append({
-                    "invoice_number": inv_no, "invoice_line": ln, "importer_id": iid,
-                    "supplier_name": p["supplier_name"], "invoice_date": entry_date - timedelta(rng.randint(12, 40)),
-                    "part_number": part_no, "quantity": qty, "unit_price": unit_price,
-                    "invoice_value": invoice_value, "currency": "USD", "incoterm": "FOB",
+                    invoices.append({
+                        "invoice_number": inv_no, "invoice_line": ln, "importer_id": iid,
+                        "supplier_name": p["supplier_name"],
+                        "invoice_date": entry_date - timedelta(rng.randint(12, 40)),
+                        "part_number": part_no, "quantity": qty, "unit_price": unit_price,
+                        "invoice_value": invoice_value, "currency": "USD", "incoterm": "FOB",
+                    })
+
+                total_value = sum(x["entered_value"] for x in entry_lines)
+                total_duty = round(sum(t["duty_amount"] for t in entry_tariffs), 2)
+                # duplicates are appended after header totals are struck, as a re-keyed line would be
+                for x in list(entry_lines):
+                    if rng.random() < dr["DUPLICATE_LINE"]:
+                        new_ln = len(entry_lines) + 1
+                        entry_lines.append({**x, "line_number": new_ln})
+                        entry_tariffs.extend({**t, "line_number": new_ln} for t in entry_tariffs
+                                             if t["line_number"] == x["line_number"])
+                        log.add("DUPLICATE_LINE", "entry_line", iid, en, new_ln, x["part_number"], "line_number",
+                                new_ln, x["line_number"])
+                lines.extend(entry_lines)
+                tariffs.extend(entry_tariffs)
+                n_lines_made += len(entry_lines)
+
+                lq = cfg["liquidation"]
+                extended = rng.random() < lq["extension_share"]
+                sched_liq = snap_to_weekday(entry_date + timedelta(lq["lag_days_mean"] + rng.randint(
+                    -lq["lag_days_jitter"], lq["lag_days_jitter"]) + (lq["extension_days"] if extended else 0)),
+                    lq["snap_to_weekday"])
+                liquidated = sched_liq <= as_of
+                headers.append({
+                    "entry_number": en, "entry_type": "11" if informal else "01", "importer_id": iid,
+                    "importer_number": imp["importer_number"], "filer_code": imp["filer_code"],
+                    "entry_date": entry_date,
+                    "entry_summary_date": entry_date + timedelta(rng.randint(cfg["entry_summary_lag_days"]["min"],
+                                                                             cfg["entry_summary_lag_days"]["max"])),
+                    "port_code": port, "mode_of_transport": "truck" if port in ("2304", "3801", "0901") else "ocean",
+                    "country_of_export": origin,
+                    "liquidation_status": "LIQUIDATED" if liquidated else ("EXTENDED" if extended else "UNLIQUIDATED"),
+                    "liquidation_date": sched_liq if liquidated else None, "extension_flag": extended,
+                    "protest_filed": False, "protest_date": None,
+                    "header_total_entered_value": total_value, "header_total_duty": total_duty,
+                    "mpf_amount": 0.0 if informal else round(min(max(total_value * mpf["rate_pct"] / 100,
+                                                                         mpf["min_usd"]), mpf["max_usd"]), 2),
                 })
 
-            total_value = sum(x["entered_value"] for x in entry_lines)
-            total_duty = round(sum(t["duty_amount"] for t in entry_tariffs), 2)
-            # duplicates are appended after header totals are struck, as a re-keyed line would be
-            for x in list(entry_lines):
-                if rng.random() < dr["DUPLICATE_LINE"]:
-                    new_ln = len(entry_lines) + 1
-                    entry_lines.append({**x, "line_number": new_ln})
-                    entry_tariffs.extend({**t, "line_number": new_ln} for t in entry_tariffs
-                                         if t["line_number"] == x["line_number"])
-                    log.add("DUPLICATE_LINE", "entry_line", iid, en, new_ln, x["part_number"], "line_number",
-                            new_ln, x["line_number"])
-            lines.extend(entry_lines)
-            tariffs.extend(entry_tariffs)
-            n_lines_made += len(entry_lines)
-
-            lq = cfg["liquidation"]
-            extended = rng.random() < lq["extension_share"]
-            sched_liq = snap_to_weekday(entry_date + timedelta(lq["lag_days_mean"] + rng.randint(
-                -lq["lag_days_jitter"], lq["lag_days_jitter"]) + (lq["extension_days"] if extended else 0)),
-                lq["snap_to_weekday"])
-            liquidated = sched_liq <= as_of
-            headers.append({
-                "entry_number": en, "entry_type": "11" if informal else "01", "importer_id": iid,
-                "importer_number": imp["importer_number"], "filer_code": imp["filer_code"],
-                "entry_date": entry_date,
-                "entry_summary_date": entry_date + timedelta(rng.randint(cfg["entry_summary_lag_days"]["min"],
-                                                                         cfg["entry_summary_lag_days"]["max"])),
-                "port_code": port, "mode_of_transport": "truck" if port in ("2304", "3801", "0901") else "ocean",
-                "country_of_export": origin,
-                "liquidation_status": "LIQUIDATED" if liquidated else ("EXTENDED" if extended else "UNLIQUIDATED"),
-                "liquidation_date": sched_liq if liquidated else None, "extension_flag": extended,
-                "protest_filed": False, "protest_date": None,
-                "header_total_entered_value": total_value, "header_total_duty": total_duty,
-                "mpf_amount": 0.0 if informal else round(min(max(total_value * mpf["rate_pct"] / 100,
-                                                                     mpf["min_usd"]), mpf["max_usd"]), 2),
-            })
+    # segment 1: the round 1 date range, on the main stream
+    months = month_weights(start, end)
+    run_segment(rng, months, target_lines)
+    n_lines_seg1 = len(lines)
+    # later segments: own stream each, same lines per unit of month weight as segment 1
+    seg_rngs = []
+    for seg in cfg.get("segments") or []:
+        s0, s1 = date.fromisoformat(seg["start_date"]), date.fromisoformat(seg["end_date"])
+        seg_months = month_weights(s0, s1)
+        last_m, last_w = seg_months[-1]
+        seg_months[-1] = (last_m, last_w * len(business_days(last_m, s1)) / len(business_days(last_m)))  # partial month
+        seg_rng = random.Random(seed + seg["seed_offset"])
+        seg_rngs.append(seg_rng)
+        run_segment(seg_rng, seg_months, target_lines * sum(w for _, w in seg_months) / sum(w for _, w in months), s1)
 
     eh = pd.DataFrame(headers)
     el = pd.DataFrame(lines)
@@ -380,7 +456,12 @@ def generate(seed: int | None = None, target_lines: int | None = None) -> dict[s
                 eh.at[i, "protest_filed"] = True
                 eh.at[i, "protest_date"] = pdate
 
-    exports = build_exports(cfg, rng, eh, el, pm, as_of)
+    # exports: round 1 lines on the main stream, then each later segment's lines on its own stream
+    exports = build_exports(cfg, rng, eh, el.iloc[:n_lines_seg1], pm, as_of)
+    for seg_rng in seg_rngs:  # one later segment today; lines of all later segments share the tail of `el`
+        more = build_exports(cfg, seg_rng, eh, el.iloc[n_lines_seg1:], pm, as_of, id_offset=len(exports))
+        exports = pd.concat([exports, more], ignore_index=True)
+        break
     inv = pd.DataFrame(invoices)
     # twin_of is generator ground truth (kept in defect_log), not something an ERP would hold
     pm_out = pm.drop(columns=["popularity", "twin_of"])
@@ -391,7 +472,7 @@ def generate(seed: int | None = None, target_lines: int | None = None) -> dict[s
             "entry_tariff": et, "invoices": inv, "exports": exports, "defect_log": dl}
 
 
-def build_exports(cfg, rng, eh, el, pm, as_of) -> pd.DataFrame:
+def build_exports(cfg, rng, eh, el, pm, as_of, id_offset: int = 0) -> pd.DataFrame:
     rows = []
     hdr = eh.set_index("entry_number")
     pmi = pm.set_index("part_number")
@@ -412,13 +493,15 @@ def build_exports(cfg, rng, eh, el, pm, as_of) -> pd.DataFrame:
             qty = max(1, int(x.quantity * rng.uniform(0.1, 0.4)))
             unit_value = round(float(p.unit_price) * rng.uniform(1.2, 1.5), 2)
             rows.append({
-                "export_id": f"X{iid[-1]}{len(rows) + 1:06d}", "importer_id": iid, "export_date": d,
+                "export_id": f"X{iid[-1]}{id_offset + len(rows) + 1:06d}", "importer_id": iid, "export_date": d,
                 "part_number": x.part_number, "schedule_b": p.expected_hts10, "destination_country":
                     weighted(rng, imp["export_destinations"]), "quantity": qty, "unit_value": unit_value,
                 "export_value": round(qty * unit_value, 2),
                 "itn": f"X{d:%Y%m%d}{rng.randint(0, 999999):06d}",
             })
-    return pd.DataFrame(rows).sort_values(["importer_id", "export_date"]).reset_index(drop=True)
+    cols = ["export_id", "importer_id", "export_date", "part_number", "schedule_b", "destination_country",
+            "quantity", "unit_value", "export_value", "itn"]
+    return pd.DataFrame(rows, columns=cols).sort_values(["importer_id", "export_date"]).reset_index(drop=True)
 
 
 def write(tables: dict[str, pd.DataFrame]) -> None:

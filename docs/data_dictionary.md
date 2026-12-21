@@ -108,3 +108,32 @@ The same tables as the DuckDB warehouse, built from the transpiled T-SQL (see [a
 | `marts.dq_exceptions` | exception | checks V01 to V09; V10 (fuzzy matching) runs only in Python. |
 | `marts.adf_ieepa_line_duty` | entry line with IEEPA duty above zero | written by the ADF data flow: `entry_number`, `line_number`, `ieepa_tariff_lines` (IEEPA Chapter 99 rows on the line), `ieepa_duty`. |
 | `marts.usp_build_marts` | stored procedure | runs every step from `ref` to analytics; called by the ADF pipeline. |
+
+## 2026 duty stack (round 2)
+
+All entry data is synthetic; the rules are real and sourced (`docs/domain/10_tariff_stack_2026.md`).
+
+**Rules and reference**
+- `config/tariff_stack.yaml`: one block per program (window, duty heading and rate, country tiers, column 1 inclusive caps, exemptions in test order, drawback eligibility, source and confidence) plus a Section 232 block decided by product.
+- `data/reference/stack_ch99.csv`: one row per Chapter 99 heading the stack uses: `heading`, `program`, `kind` (`DUTY`, `CAPPED_DUTY`, `ZERO_AT_CAP`, `EXEMPTION`), `countries`, `rate_pct`, `effective_date`, `end_date`, `source_url`, `confidence`, `found_in` (the cached document the heading was located in), `in_live_hts` (`not_checked`, see DECISIONS.md D074).
+- `data/reference/stack_scope.csv`: one row per 10-digit code in the HTS reference: `s232_group` (`AUTO_PARTS`, `METALS_50`, `METALS_25` or blank), `s232_from`, `on_auto_parts_list`, `exempt_s122`, `exempt_s301_fl`, `exempt_s301_br`, and `matched_*` (the entry of CBP's list that matched).
+- `data/raw/tariff_stack/`: the cached CBP messages, product lists and Federal Register texts.
+
+**Generated data**
+- `entry_tariff` carries one row per Chapter 99 heading of every program, including zero-duty exemption and cap headings (for example 9903.05.90 on Section 232 goods, 9903.05.38 on EU goods whose column 1 rate is at or above the cap).
+- Entries run from 2024-01 to 2026-12-18. Entries dated to 2026-06-30 are the round 1 data, unchanged; later entries come from a second seeded stream.
+- `defect_log.defect_type` adds `S232_S301FL_STACKED`, `S122_OUT_OF_WINDOW`, `S301FL_CAP_IGNORED`, `S301FL_MISSING`.
+- `exports.destination_country` now includes countries outside USMCA (DECISIONS.md D080).
+
+**Warehouse**
+- `ref.stack_ch99`, `ref.stack_scope`, `ref.stack_fl_country` (forced-labor rule per country: `tier` `FLAT` with `rate_pct`, or `CAP` with `cap_pct`), and `ref.params` gains `s122_start`, `s122_end`, `s301fl_start`, `s301br_start`.
+- `staging.stg_entry_tariff`: `stack_program`, `stack_kind`. `marts.fct_entry_tariff`: `duty_program` now takes the values `BASE`, `SECTION_301` (China), `IEEPA`, `SECTION_122`, `SECTION_301_BR`, `SECTION_301_FL`, `SECTION_232_AUTO_PARTS`, `SECTION_232_METALS`, `OTHER_CH99`; `filing_kind` is the heading's kind for the 2026 programs.
+- `marts.fct_entry_line` and `marts.fct_entry`: `s122_duty`, `s301br_duty`, `s301fl_duty`, `s232_duty` beside `base_duty`, `s301_duty` (China) and `ieepa_duty`; the parts add up to `total_duty` on every line (tested).
+- `marts.duty_by_program_month` and `outputs/duty_by_program_month.csv`: duty and tariff rows by program and entry month.
+- `marts.dq_exceptions.check_id` adds `V11_S232_S301FL_STACKED`, `V12_S122_OUT_OF_WINDOW`, `V13_S301FL_CAP_IGNORED`, `V14_S301FL_MISSING`.
+
+**Analytics outputs**
+- `outputs/refund_what_moved.csv`: `route_before`, `route_after`, `entries`, `ieepa_duty` (the 2026-12-18 class order, DECISIONS.md D081).
+- `drawback_summary`: `exports_to_usmca_excluded`, `estimate_if_all_exports_counted`. The eligible base is column 1 duty plus the duty of every program marked `drawback_eligible` in the rules file.
+- `fta_summary`: `stack_duty_avoidable` (Section 122, forced-labor Section 301 and Section 232 auto parts duty a USMCA claim would have avoided; context only).
+- `scenario_by_importer`, `scenario_by_country`: `scenario_key`; the baseline is the duty stack on the analysis date over the 12 months ending on it.

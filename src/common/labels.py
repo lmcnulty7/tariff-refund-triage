@@ -38,6 +38,10 @@ CHECK_PHRASES = {
     "V08_USMCA_NO_SPI": "USMCA claim not made",
     "V09_HEADER_LINE_RECON": "header and lines do not reconcile",
     "V10_NEAR_DUP_PART": "near-duplicate part numbers",
+    "V11_S232_S301FL_STACKED": "Section 232 goods also charged Section 301",
+    "V12_S122_OUT_OF_WINDOW": "Section 122 duty outside its dates",
+    "V13_S301FL_CAP_IGNORED": "Section 301 cap not applied",
+    "V14_S301FL_MISSING": "Section 301 duty line missing",
 }
 
 # IEEPA programs (the ieepa_program codes in data/reference/ieepa_ch99.csv)

@@ -1,0 +1,16 @@
+{
+ "round1_end_date": "2026-06-30",
+ "entries": 10139,
+ "lines": 50009,
+ "tariff_rows": 86064,
+ "export_rows": 2726,
+ "protests": 389,
+ "ieepa_duty_filed": 79209927.04,
+ "entry_header": "457870fdb8c2a5ae53a604350522ec7cbf2e0dd63784ae34826b7260ddf940f3",
+ "entry_line": "40bc096cfaee2dded70ded82feb936ce0cc95dba004542955487c4ddbf5e0f80",
+ "entry_tariff": "a1a6b6f8eef89a2e8be4634d19ae2fd9c0ac6425d3cae1829a8a1afef8885fdb",
+ "invoices": "97c2ae9d408300fb1f435db16a74cdd68aa8f58fa06b5c9333fa202552152695",
+ "part_master": "96d37cb122fc95a3426d5a487d1ed6f010fe75e1c93b6d1ebbfc430f9cf03722",
+ "exports": "31f4eaa0202fe47ea96e9a320617aa78b4fbf106e0ceef33e2067e834c3bef58",
+ "defect_log": "61d569b6a02d56741021dc2ee2ad1280c7c540c8cea65b9d14f84cf85ad5763b"
+}

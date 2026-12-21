@@ -12,13 +12,13 @@ Get Data > Parquet (preferred; types are preserved) or Text/CSV, from `exports/p
 
 | table | rows | grain |
 |---|---:|---|
-| fact_entry_line | 50,009 | one entry summary line |
-| fact_tariff_line | 86,064 | one HTS number on a line (Chapter 99 or base) |
+| fact_entry_line | 59,252 | one entry summary line |
+| fact_tariff_line | 120,670 | one HTS number on a line (Chapter 99 or base) |
 | fact_refund | 3,808 | one entry that carried IEEPA duty |
-| dim_entry | 10,139 | entry |
+| dim_entry | 11,994 | entry |
 | dim_importer | 3 | importer |
 | dim_part | 510 | importer + part |
-| dim_hts | 143 | HTS number seen in the data |
+| dim_hts | 174 | HTS number seen in the data |
 | dim_country | 11 | country of origin |
 | dim_date | 1,827 | day, 2024-01-01 to 2028-12-31 |
 | dim_recovery_path | 9 | recovery path rule |
@@ -55,6 +55,20 @@ Entered Value = SUM ( fact_entry_line[entered_value] )
 Total Duty = SUM ( fact_entry_line[total_duty] )
 IEEPA Duty = SUM ( fact_entry_line[ieepa_duty] )
 Section 301 Duty = SUM ( fact_entry_line[s301_duty] )
+
+Section 122 Duty = SUM ( fact_entry_line[s122_duty] )
+
+Section 301 Forced Labor Duty = SUM ( fact_entry_line[s301fl_duty] )
+
+Section 301 Brazil Duty = SUM ( fact_entry_line[s301br_duty] )
+
+Section 232 Duty = SUM ( fact_entry_line[s232_duty] )
+
+Wait For Class Phase Duty =
+CALCULATE (
+    [Refund Duty],
+    dim_recovery_path[route] = "Wait for CAPE class phase"
+)
 Base Duty = SUM ( fact_entry_line[base_duty] )
 IEEPA Share of Duty = DIVIDE ( [IEEPA Duty], [Total Duty] )
 Effective Duty Rate = DIVIDE ( [Total Duty], [Entered Value] )
@@ -143,12 +157,16 @@ Conditional formatting: `days_remaining` background red at 30 or below, amber at
 
 | check | expected |
 |---|---:|
-| Entered Value | 1,045,143,340.00 |
-| Total Duty | 190,496,458.20 |
-| Tariff Duty (must equal Total Duty) | 190,496,458.20 |
+| Entered Value | 1,238,407,761.00 |
+| Total Duty | 258,474,431.28 |
+| Tariff Duty (must equal Total Duty) | 258,474,431.28 |
 | IEEPA Duty | 79,209,927.04 |
-| Section 301 Duty | 65,735,464.97 |
-| Base Duty | 45,551,066.19 |
+| Section 301 Duty | 78,400,253.17 |
+| Base Duty | 54,261,836.06 |
+| Section 122 Duty | 10,063,510.40 |
+| Section 301 Forced Labor Duty | 10,523,336.51 |
+| Section 301 Brazil Duty | 1,076,073.00 |
+| Section 232 Duty | 24,939,495.10 |
 | Refund Entries | 3,808 |
 
 Refund Duty by recovery path:
@@ -171,3 +189,18 @@ Refund Duty by importer:
 | IMP-C | 17,981,823.93 |
 
 If a total is off: check the HTS columns are Text (leading zeros), the money columns are decimal, and the `line_key` relationship is not duplicating tariff rows (Tariff Duty must equal Total Duty).
+
+## Duty by program (for a stacked column chart by `dim_date[year_month]` and `fact_tariff_line[duty_program]`)
+
+Use `SUM ( fact_tariff_line[duty_amount] )` with `duty_program` on the legend. `filing_kind` separates duty rows from the zero-duty exemption and cap headings of the 2026 programs. Expected totals:
+
+| duty_program | duty |
+|---|---:|
+| IEEPA | 79,209,927.04 |
+| SECTION_301 | 78,400,253.17 |
+| BASE | 54,261,836.06 |
+| SECTION_232_METALS | 12,781,038.75 |
+| SECTION_232_AUTO_PARTS | 12,158,456.35 |
+| SECTION_301_FL | 10,523,336.51 |
+| SECTION_122 | 10,063,510.40 |
+| SECTION_301_BR | 1,076,073.00 |

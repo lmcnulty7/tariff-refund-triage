@@ -1,5 +1,7 @@
 # 02 Synthetic data: `src/synth`
 
+> **Dated figures.** This walkthrough was written on the 2026-11-22 run (git tag `v1-2026-11-22`). The generator now also runs a second date segment (2026-07-01 to 2026-12-18) on its own random stream and files the 2026 duty stack rows; see 08_tariff_stack.md. Current figures are in the README and `outputs/metrics.json`.
+
 ## What this module does
 
 - Generates all entry-level data, which is synthetic: three fictional importers, 510 parts, 10,139 entries, 50,009 lines, 86,064 tariff rows, 49,713 invoice lines and 2,661 exports, dated 2024-01 to 2026-06, shaped like ACE entry summary data plus client ERP tables.

@@ -1,4 +1,5 @@
--- Fact: one row per entry line with header context and duty split by program.
+-- Fact: one row per entry line with header context and duty split by program. s301_duty is the China
+-- Section 301 duty (round 1 name); the 2026 programs have their own columns.
 CREATE OR REPLACE TABLE marts.fct_entry_line AS
 WITH duty AS (
     SELECT
@@ -7,6 +8,11 @@ WITH duty AS (
         SUM(CASE WHEN duty_program = 'BASE' THEN duty_amount ELSE 0 END)        AS base_duty,
         SUM(CASE WHEN duty_program = 'SECTION_301' THEN duty_amount ELSE 0 END) AS s301_duty,
         SUM(CASE WHEN duty_program = 'IEEPA' THEN duty_amount ELSE 0 END)       AS ieepa_duty,
+        SUM(CASE WHEN duty_program = 'SECTION_122' THEN duty_amount ELSE 0 END)    AS s122_duty,
+        SUM(CASE WHEN duty_program = 'SECTION_301_BR' THEN duty_amount ELSE 0 END) AS s301br_duty,
+        SUM(CASE WHEN duty_program = 'SECTION_301_FL' THEN duty_amount ELSE 0 END) AS s301fl_duty,
+        SUM(CASE WHEN duty_program IN ('SECTION_232_AUTO_PARTS', 'SECTION_232_METALS')
+                 THEN duty_amount ELSE 0 END)                                   AS s232_duty,
         SUM(CASE WHEN duty_program = 'OTHER_CH99' THEN duty_amount ELSE 0 END)  AS other_ch99_duty,
         SUM(duty_amount)                                                        AS total_duty,
         COUNT(CASE WHEN duty_program = 'IEEPA' THEN 1 END)                      AS ieepa_line_count
@@ -35,6 +41,10 @@ SELECT
     COALESCE(d.base_duty, 0)        AS base_duty,
     COALESCE(d.s301_duty, 0)        AS s301_duty,
     COALESCE(d.ieepa_duty, 0)       AS ieepa_duty,
+    COALESCE(d.s122_duty, 0)        AS s122_duty,
+    COALESCE(d.s301br_duty, 0)      AS s301br_duty,
+    COALESCE(d.s301fl_duty, 0)      AS s301fl_duty,
+    COALESCE(d.s232_duty, 0)        AS s232_duty,
     COALESCE(d.other_ch99_duty, 0)  AS other_ch99_duty,
     COALESCE(d.total_duty, 0)       AS total_duty,
     COALESCE(d.ieepa_line_count, 0) AS ieepa_line_count

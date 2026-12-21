@@ -1,5 +1,7 @@
 # 03 Warehouse and SQL: `src/warehouse` and `sql/duckdb/10_staging`, `20_marts`
 
+> **Dated figures.** This walkthrough was written on the 2026-11-22 run (git tag `v1-2026-11-22`). Tariff rows are now classified by reference table (`ref.stack_ch99`) as well as by the IEEPA table, and the line and entry facts carry a duty column per 2026 program; see 08_tariff_stack.md. Current figures are in the README and `outputs/metrics.json`.
+
 ## What this module does
 
 - Builds `data/warehouse.duckdb` from scratch: `raw` (synthetic parquet as-is), `ref` (researched reference data and parameters), `staging` (typed, cleaned, IEEPA flagged), `marts` (dimensions and three facts at tariff, line and entry grain).

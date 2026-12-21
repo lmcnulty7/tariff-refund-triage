@@ -45,10 +45,31 @@ while IFS= read -r addr; do
     [ -n "$addr" ] && scan "a committer address of the working repo" "-F" "$addr"
 done < <(git log --format='%ae%n%ce' | sort -u)
 if [ -f .private_terms ]; then
-    while IFS= read -r term; do
-        case "$term" in ''|\#*) continue ;; esac
-        scan "a term from .private_terms" "-iE" "$term"
-    done < .private_terms
+    # Python, not grep: chart pages embed base64 number arrays ("bdata"), where three random letters can
+    # spell a short name. Those payloads are removed before the terms are searched.
+    if ! "$PY" - "$OUT" .private_terms "$SELF" <<'PYEOF'
+import pathlib, re, sys
+out, terms_file, self_path = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), sys.argv[3]
+terms = [t.strip() for t in terms_file.read_text().splitlines() if t.strip() and not t.startswith("#")]
+hits = []
+for f in sorted(out.rglob("*")):
+    rel = f.relative_to(out).as_posix()
+    if not f.is_file() or rel.startswith(".git/") or rel == self_path:
+        continue
+    try:
+        text = f.read_text()
+    except UnicodeDecodeError:
+        continue  # binary file (parquet, pdf, docx)
+    text = re.sub(r'"bdata":"[^"]*"', '"bdata":""', text)
+    for term in terms:
+        m = re.search(term, text, re.I)
+        if m:
+            hits.append(f"{rel}: {text[max(0, m.start() - 40): m.end() + 40]!r}")
+for h in hits[:20]:
+    print("public: FOUND a term from .private_terms:", h, file=sys.stderr)
+sys.exit(1 if hits else 0)
+PYEOF
+    then fail=1; fi
 else
     echo "public: no .private_terms file, so no name denylist was applied"
 fi

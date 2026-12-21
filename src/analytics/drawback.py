@@ -55,9 +55,12 @@ def _designate(imp: pd.DataFrame, exports: pd.DataFrame, share: float, years_exp
 
 
 def screen(lines: pd.DataFrame, exports: pd.DataFrame, cfg: dict, as_of: date,
-           other_8digit: set[str] | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+           other_8digit: set[str] | None = None, eligible_cols: tuple[str, ...] = ("s301_duty",),
+           ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """lines: fct_entry_line (formal entries). exports: stg_exports. Returns (matches, summary).
-    other_8digit: 8-digit codes whose description begins with "Other" (matched at 10 digits)."""
+    other_8digit: 8-digit codes whose description begins with "Other" (matched at 10 digits).
+    eligible_cols: duty columns that count toward drawback besides base duty. run.py passes the columns of
+    every program marked drawback_eligible in config/tariff_stack.yaml; IEEPA and Section 232 are not."""
     other_8digit = other_8digit or set()
     years_export = cfg["substitution_export_window_years"]
     years_claim = cfg["claim_filing_window_years"]
@@ -65,7 +68,7 @@ def screen(lines: pd.DataFrame, exports: pd.DataFrame, cfg: dict, as_of: date,
     usmca = set(cfg.get("usmca_countries", []))
     imp = lines[lines.entry_type.eq("01") & lines.quantity.gt(0)].copy()
     imp["entry_date"] = pd.to_datetime(imp.entry_date).dt.date
-    imp["eligible_duty"] = imp.base_duty + imp.s301_duty
+    imp["eligible_duty"] = imp.base_duty + sum(imp[c] for c in eligible_cols)
     imp["duty_per_unit"] = imp.eligible_duty / imp.quantity
     imp["ieepa_per_unit"] = imp.ieepa_duty / imp.quantity
     imp["remaining"] = imp.quantity.astype(float)

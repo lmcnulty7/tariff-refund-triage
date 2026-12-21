@@ -166,6 +166,7 @@ then by IEEPA duty within each group. Full list: <code>outputs/refund_action_lis
 </section>
 <p class="note" id="trust"><b>Can the data be trusted?</b> {esc(tx['trust_sentence'])}</p>
 <p class="note" id="also-found">{esc(tx['also_found_sentence'])}</p>
+<p class="note" id="stack-2026"><b>After IEEPA.</b> {esc(tx['stack_sentence'])}</p>
 <footer id="report-footer">
 Synthetic data: the importers, entries, parts, invoices and exports are fictional. HTS numbers, Chapter 99
 headings, rates and refund rules are real and sourced. Not legal advice; not affiliated with any firm.<br>
@@ -227,6 +228,32 @@ def chart_scorecard(sc: pd.DataFrame) -> go.Figure:
     return fig
 
 
+STACK_SERIES = [("BASE", "Column 1 (base)"), ("SECTION_301", "Section 301, China"), ("IEEPA", "IEEPA"),
+                ("SECTION_122", "Section 122"), ("SECTION_301_FL", "Section 301, forced labor"),
+                ("SECTION_301_BR", "Section 301, Brazil"), ("SECTION_232_AUTO_PARTS", "Section 232, auto parts"),
+                ("SECTION_232_METALS", "Section 232, metals")]
+# one fixed color per program; Brazil is grey so it does not read as IEEPA's green
+STACK_COLORS = [SERIES[0], SERIES[1], SERIES[2], SERIES[3], SERIES[4], "#8a8f98", SERIES[6 % len(SERIES)],
+                SERIES[7 % len(SERIES)]]
+
+
+def chart_stack(by_prog: pd.DataFrame, since: str = "2025-01") -> go.Figure:
+    """Duty by program and entry month: IEEPA ends, Section 122 runs 150 days, the 2026 Section 301 duties start."""
+    p = (by_prog[by_prog.entry_month >= since]
+         .pivot_table(index="entry_month", columns="duty_program", values="duty", aggfunc="sum").fillna(0))
+    fig = go.Figure()
+    for i, (code, label) in enumerate(STACK_SERIES):
+        if code in p:
+            fig.add_bar(x=p.index, y=p[code], name=label, customdata=[usd(v) for v in p[code]],
+                        marker={"color": STACK_COLORS[i % len(STACK_COLORS)], "line": {"color": SURFACE, "width": 1}},
+                        hovertemplate="%{x}<br>" + label + ": %{customdata}<extra></extra>")
+    fig.update_layout(barmode="stack")
+    style(fig, "Duty by program and entry month", 440)
+    # eight series: the legend goes under the plot so it cannot run into the title
+    fig.update_layout(legend={"orientation": "h", "yanchor": "top", "y": -0.14, "x": 0}, margin={"b": 110})
+    return fig
+
+
 def chart_scenarios(sc: pd.DataFrame) -> go.Figure:
     fig = go.Figure()
     for i, imp in enumerate(IMPORTER_NAMES):
@@ -235,7 +262,7 @@ def chart_scenarios(sc: pd.DataFrame) -> go.Figure:
                     marker={"color": SERIES[i]}, hovertemplate="%{x}<br>" + IMPORTER_NAMES[imp]
                     + ": %{y:.1%}<extra></extra>")
     fig.update_layout(barmode="group")
-    return style(fig, "Landed cost change vs post-ruling baseline (last 12 months of entries)", 380, ".0%")
+    return style(fig, "Landed cost change against today's duty stack (12 months to the analysis date)", 380, ".0%")
 
 
 def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
@@ -243,8 +270,9 @@ def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
     con = duckdb.connect(str(WAREHOUSE), read_only=True)
     sc = pd.read_csv(OUTPUTS / "dq_scorecard.csv")
     scen = pd.read_csv(OUTPUTS / "scenario_by_importer.csv")
+    by_prog = pd.read_csv(OUTPUTS / "duty_by_program_month.csv")
     figs = [chart_by_importer(t), chart_deadlines(t, "Refund dollars by deadline month and route (open deadlines)"),
-            chart_monthly(con), chart_programs(con), chart_scorecard(sc), chart_scenarios(scen)]
+            chart_monthly(con), chart_programs(con), chart_scorecard(sc), chart_scenarios(scen), chart_stack(by_prog)]
     con.close()
     d = figure_divs(figs, "chart")
 
@@ -270,6 +298,14 @@ def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
         "With the order": [usd(now.get(r, {}).get("duty", 0)) for r in ROUTE_ORDER],
         "Entries with": [f"{now.get(r, {}).get('entries', 0):,}" for r in ROUTE_ORDER]}),
         numeric=("Before the order", "Entries before", "With the order", "Entries with"))
+    dp = m["analytics"]["duty_by_program"]
+    stack_tbl = table(pd.DataFrame({"Program": [label for code, label in STACK_SERIES],
+                                    "Duty": [usd(dp.get(code, 0)) for code, _ in STACK_SERIES],
+                                    "Share of all duty": [f"{dp.get(code, 0) / sum(dp.values()):.1%}" for code, _ in STACK_SERIES]}),
+                      numeric=("Duty", "Share of all duty"))
+    sk = pd.DataFrame(m["analytics"]["stack_checks"])
+    stack_checks_tbl = table(pd.DataFrame({"Check": sk.check_id.map(CHECK_PHRASES), "Lines": sk.exceptions.map("{:,}".format),
+                                           "Duty at stake": sk.duty_at_stake.map(usd)}), numeric=("Lines", "Duty at stake"))
     exc = m["validation"]["exceptions_by_check"]
     exc_tbl = table(pd.DataFrame({"Check": [CHECK_PHRASES.get(k, k) for k in exc],
                                   "Exceptions": [f"{v:,}" for v in exc.values()]}), numeric=("Exceptions",))
@@ -287,16 +323,17 @@ def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
         "Importer": fta.importer_id.map(IMPORTER_NAMES), "Utilization": fta.utilization_rate.map("{:.1%}".format),
         "Missed lines": fta.missed_lines.map("{:,}".format), "Missed value": fta.missed_value.map(usd),
         "Duty overpaid": fta.base_duty_overpaid.map(usd), "Still claimable": fta.base_duty_recoverable.map(usd),
-        "IEEPA duty on these lines": fta.ieepa_duty_on_missed.map(usd)}),
+        "IEEPA duty on these lines": fta.ieepa_duty_on_missed.map(usd),
+        "2026 stack duty a claim would have avoided": fta.stack_duty_avoidable.map(usd)}),
         numeric=("Utilization", "Missed lines", "Missed value", "Duty overpaid", "Still claimable",
-                 "IEEPA duty on these lines"))
+                 "IEEPA duty on these lines", "2026 stack duty a claim would have avoided"))
     return f"""
 <main class="full">
 <p class="eyebrow">Portfolio project &middot; analysis date {esc(tx['as_of'])} &middot;
 <a href="{SUMMARY_FILE}">back to the one-screen summary</a></p>
 <h1>IEEPA tariff refund triage: full report</h1>
 <p class="notice"><b>All entry-level data is synthetic.</b> Three fictional importers, {esc(tx['lines'])} entry lines
-(2024-01 to 2026-06). HTS numbers, Chapter 99 headings, rates and refund rules are real and sourced (SOURCES.md).</p>
+({esc(tx['data_start'])} to {esc(tx['data_end'])}). HTS numbers, Chapter 99 headings, rates and refund rules are real and sourced (SOURCES.md).</p>
 <p class="notice" id="rules-note">{esc(tx['rules_as_of_note'])}</p>
 <p class="headline">{esc(tx['headline_sentence'])}</p>
 <p><b>{esc(tx['ieepa_total'])} of IEEPA duty</b> was paid on {esc(tx['ieepa_entries'])} entries
@@ -326,6 +363,13 @@ by IEEPA duty within each bucket.</p>
 <h2>Where the IEEPA duty came from</h2>
 <div class="card">{d[2]}</div>
 <div class="card">{d[3]}</div>
+<h2>The 2026 duty stack</h2>
+<p>{esc(tx['stack_sentence'])} Every layer is priced from one rules file (<code>config/tariff_stack.yaml</code>):
+dates, countries, rates, caps that include the column 1 rate, exemption headings and a source per rule.</p>
+<div class="card" id="stack-chart">{d[6]}</div>
+<div class="card">{stack_tbl}</div>
+<h3>Filings checked against the stack</h3>
+<div class="card">{stack_checks_tbl}</div>
 <h2>Data quality</h2>
 <p>{esc(tx['exceptions_total'])} exceptions across {esc(tx['checks'])} checks. Scored against the planted-defect log:
 pooled recall {esc(tx['pooled_recall'])} and precision {esc(tx['pooled_precision'])}; mean per-check precision

@@ -1,7 +1,7 @@
 # Memorandum
 
 **To:** Director of Trade Compliance, Northbridge Auto Components LLC (fictional importer)
-**Re:** Recovering IEEPA duties and related findings, entries January 2024 to June 2026
+**Re:** Recovering IEEPA duties and related findings, entries {{data_start}} to {{data_end}}
 **Date:** {{as_of}}
 
 > Illustrative memo built on **synthetic data** for a portfolio project. Northbridge Auto Components is fictional. Regulatory facts are sourced in SOURCES.md. Not legal advice.

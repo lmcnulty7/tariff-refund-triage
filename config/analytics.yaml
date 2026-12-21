@@ -27,22 +27,35 @@ fta:
   confidence: high
   note: "Post-importation USMCA claim within 1 year of importation (19 U.S.C. 1520(d); 19 CFR 182.31-182.32)."
 scenario:
-  window_start: "2025-07-01"
-  window_end: "2026-06-30"
+  # Baseline: the duty stack in force on the analysis date (config/tariff_stack.yaml), applied to the entries
+  # of the window_months months ending on that date. Presets are what-ifs, not forecasts.
+  window_months: 12
   presets:
-    - name: "IEEPA rates as of 2025-12-01 reinstated"
+    - key: fl_tier_up
+      name: "Forced-labor 301: 10% tier raised to 12.5%"
+      type: stack_change
+      tier_rates: {flat_10: 12.5}
+    - key: s232_new_group
+      name: "Section 232 widened to Chapter 94 (furniture, lamps) at 25%"
+      type: stack_change
+      s232_scope: {chapters: ["94"], group: METALS_25}
+    - key: ieepa_reinstated
+      name: "IEEPA rates as of 2025-12-01 added back"
       type: ieepa_as_of
       date: "2025-12-01"
-    - name: "15% global surcharge, USMCA claims exempt"
+    - key: global15
+      name: "15% global surcharge, USMCA claims exempt"
       add_rate_pct: 15
       countries: ALL
       chapters: ALL
       exempt_usmca_claimed: true
-    - name: "China +25 points"
+    - key: china25
+      name: "China +25 points"
       add_rate_pct: 25
       countries: [CN]
       chapters: ALL
-    - name: "Chapter 87 +25% on all origins"
+    - key: ch87
+      name: "Chapter 87 +25% on all origins"
       add_rate_pct: 25
       countries: ALL
       chapters: ["87"]

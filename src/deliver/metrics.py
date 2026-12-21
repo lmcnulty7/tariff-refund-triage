@@ -103,6 +103,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         f"Also found: an estimated {out['drawback']} of duty drawback on goods re-exported outside North America, "
         f"and {out['fta_overpaid']} of duty overpaid on USMCA-eligible goods filed without the claim "
         f"({out['fta_recoverable']} still claimable).")
+    out["also_found_sentence"] = out["also_found_sentence"]
     # sourced notes kept in config so a rule change is a config edit: what moved after the analysis date
     # (D070), and how the drawback estimate treats exports to Canada and Mexico (D080)
     rules = yaml.safe_load((CONFIG / "refund_rules.yaml").read_text())
@@ -126,6 +127,39 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     out["class_fallback_90d_duty"] = usd(fbk[fb_days.between(0, 90)].ieepa_duty.sum())
     out["class_fallback_90d_entries"] = f"{int(fb_days.between(0, 90).sum()):,}"
     analytics_cfg = yaml.safe_load((CONFIG / "analytics.yaml").read_text())
+    # the 2026 duty stack (config/tariff_stack.yaml): duty by program and what the four stacking checks found
+    dp = a["duty_by_program"]
+    labels = {"SECTION_122": "Section 122 surcharge (2026-02-24 to 2026-07-23)",
+              "SECTION_301_FL": "Section 301, forced labor (from 2026-07-24)",
+              "SECTION_301_BR": "Section 301, Brazil (from 2026-07-22)",
+              "SECTION_232_AUTO_PARTS": "Section 232, auto parts (modeled from 2026-02-24)",
+              "SECTION_232_METALS": "Section 232, steel and aluminum articles (from 2026-04-06)",
+              "SECTION_301": "Section 301, China", "IEEPA": "IEEPA (ended 2026-02-23)", "BASE": "Column 1 (base) duty"}
+    order = ["BASE", "SECTION_301", "IEEPA", "SECTION_122", "SECTION_301_FL", "SECTION_301_BR",
+             "SECTION_232_AUTO_PARTS", "SECTION_232_METALS"]
+    total = sum(dp.values())
+    out["duty_by_program_table"] = "\n".join(
+        ["| Program | Duty | Share |", "|---|---:|---:|"]
+        + [f"| {labels[k]} | {usd(dp.get(k, 0))} | {pct(dp.get(k, 0) / total)} |" for k in order])
+    for key, k in [("s122", "SECTION_122"), ("s301fl", "SECTION_301_FL"), ("s301br", "SECTION_301_BR"),
+                   ("s232_auto", "SECTION_232_AUTO_PARTS"), ("s232_metals", "SECTION_232_METALS")]:
+        out[f"{key}_total"] = usd(dp.get(k, 0))
+    out["stack_2026_total"] = usd(sum(dp.get(k, 0) for k in order[3:]))
+    sk = a["stack_checks"]
+    out["stack_exceptions"] = f"{sum(int(r['exceptions']) for r in sk):,}"
+    out["stack_duty_not_owed"] = usd(sum(float(r["duty_at_stake"]) for r in sk))
+    out["stack_checks_table"] = "\n".join(
+        ["| Check | Lines | Duty at stake |", "|---|---:|---:|"]
+        + [f"| {CHECK_PHRASES[r['check_id']]} | {int(r['exceptions']):,} | {usd(r['duty_at_stake'])} |" for r in sk])
+    out["fta_stack_avoidable"] = usd(h["fta_stack_duty_avoidable"])
+    out["data_start"], out["data_end"] = h["first_entry_date"][:7], h["last_entry_date"]
+    out["stack_sentence"] = (
+        f"From 2026-02-24, when IEEPA collection ended, the same importers paid {out['stack_2026_total']} under the "
+        f"2026 duty stack: "
+        f"the Section 122 surcharge ({out['s122_total']}), the two 2026 Section 301 actions "
+        f"({out['s301fl_total']} and {out['s301br_total']}) and Section 232 on auto parts and metals "
+        f"({out['s232_auto_total']} and {out['s232_metals_total']}). Four stacking checks found "
+        f"{out['stack_exceptions']} lines carrying {out['stack_duty_not_owed']} of duty that was not owed or not filed.")
     out["drawback_note"] = " ".join(analytics_cfg["drawback"]["method_note"].split())
     out["drawback_all_exports"] = usd(h["drawback_if_all_exports_counted"])
     out["drawback_usmca_exports"] = f"{h['drawback_exports_to_usmca']:,}"
@@ -209,8 +243,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         out[f"imp{k}_fta_ieepa"] = usd(r["ieepa_duty_on_missed"])
     for r in a["scenario_by_importer"]:
         k = r["importer_id"][-1].lower()
-        s = {"IEEPA rates as of 2025-12-01 reinstated": "s_ieepa", "15% global surcharge, USMCA claims exempt": "s_global15",
-             "China +25 points": "s_china25", "Chapter 87 +25% on all origins": "s_ch87"}[r["scenario"]]
+        s = f"s_{r['scenario_key']}"   # the key of the preset in config/analytics.yaml
         out[f"imp{k}_{s}_pct"] = f"{r['landed_cost_change_pct']:.1f}%"
         out[f"imp{k}_{s}_usd"] = usd(r["scenario_added_duty"])
     return out

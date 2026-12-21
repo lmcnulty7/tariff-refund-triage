@@ -29,12 +29,15 @@ QUERIES = {
     "fact_entry_line": """SELECT entry_number || '|' || CAST(line_number AS VARCHAR) AS line_key, entry_number,
                           line_number, importer_id, entry_date, importer_id || '|' || part_number AS part_key,
                           hts10 AS hts_number, country_of_origin AS country_code, spi_code, quantity, entered_value,
-                          base_duty, s301_duty, ieepa_duty, total_duty FROM marts.fct_entry_line""",
+                          base_duty, s301_duty, ieepa_duty, s122_duty, s301br_duty, s301fl_duty, s232_duty,
+                          total_duty FROM marts.fct_entry_line""",
     "fact_tariff_line": """SELECT t.entry_number || '|' || CAST(t.line_number AS VARCHAR) AS line_key, t.entry_number,
-                           t.tariff_seq, t.hts_number, t.duty_program, t.ieepa_program, t.rate_pct, t.duty_amount
+                           t.tariff_seq, t.hts_number, t.duty_program, t.filing_kind, t.ieepa_program, t.rate_pct,
+                           t.duty_amount
                            FROM marts.fct_entry_tariff AS t""",
     "fact_refund": """SELECT entry_number, importer_id, entry_date, path_id, route, deadline_date, days_remaining,
-                      deadline_bucket, ieepa_duty, entered_value, dq_review_flags, issue FROM marts.refund_triage""",
+                      deadline_bucket, ieepa_duty, entered_value, dq_review_flags, issue, fallback_route,
+                      fallback_deadline_date FROM marts.refund_triage""",
 }
 
 
@@ -76,6 +79,9 @@ def totals(t: dict[str, pd.DataFrame]) -> dict:
         "entered_value": r2(line.entered_value.sum()), "total_duty": r2(line.total_duty.sum()),
         "ieepa_duty": r2(line.ieepa_duty.sum()), "s301_duty": r2(line.s301_duty.sum()),
         "base_duty": r2(line.base_duty.sum()), "tariff_duty": r2(tar.duty_amount.sum()),
+        "s122_duty": r2(line.s122_duty.sum()), "s301br_duty": r2(line.s301br_duty.sum()),
+        "s301fl_duty": r2(line.s301fl_duty.sum()), "s232_duty": r2(line.s232_duty.sum()),
+        "duty_by_program": tar.groupby("duty_program").duty_amount.sum().round(2).to_dict(),
         "refund_by_path": ref.groupby("path_id").ieepa_duty.sum().round(2).to_dict(),
         "refund_by_importer": ref.groupby("importer_id").ieepa_duty.sum().round(2).to_dict(),
         "refund_entries": len(ref),
@@ -89,12 +95,16 @@ def expected_totals() -> dict:
         raise FileNotFoundError(p)
     j = json.loads(p.read_text())
     out = {f"pbi_rows_{k}": f"{v:,}" for k, v in j["row_counts"].items()}
-    for k in ("entered_value", "total_duty", "ieepa_duty", "s301_duty", "base_duty", "tariff_duty"):
+    for k in ("entered_value", "total_duty", "ieepa_duty", "s301_duty", "base_duty", "tariff_duty", "s122_duty",
+              "s301br_duty", "s301fl_duty", "s232_duty"):
         out[f"pbi_{k}"] = f"{j[k]:,.2f}"
     out["pbi_refund_entries"] = f"{j['refund_entries']:,}"
     out["pbi_refund_by_path_table"] = "\n".join(
         ["| path_id | IEEPA duty |", "|---|---:|"]
         + [f"| {k} | {v:,.2f} |" for k, v in sorted(j["refund_by_path"].items(), key=lambda x: -x[1])])
+    out["pbi_duty_by_program_table"] = "\n".join(
+        ["| duty_program | duty |", "|---|---:|"]
+        + [f"| {k} | {v:,.2f} |" for k, v in sorted(j["duty_by_program"].items(), key=lambda x: -x[1])])
     out["pbi_refund_by_importer_table"] = "\n".join(
         ["| importer_id | IEEPA duty |", "|---|---:|"]
         + [f"| {k} | {v:,.2f} |" for k, v in sorted(j["refund_by_importer"].items())])

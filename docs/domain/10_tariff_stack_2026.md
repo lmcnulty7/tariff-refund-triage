@@ -1,6 +1,6 @@
 # The 2026 tariff stack: Section 122, Section 301 and Section 232
 
-**Status, 2026-12-20:** the rules file and the reference tables described here are in place and tested. The engine that applies them, the data that carries the new duty rows and the test file named below are the next build; until then the synthetic data stops at June 2026 and carries none of these layers.
+**Status, 2026-12-20:** built. The engine is `src/common/tariff_stack.py`; the synthetic data runs to 2026-12-18 and carries these layers; four validation checks compare filings with the rules.
 
 All entry data in this project is synthetic. The rules below are real and were read on 2026-12-20 from the documents cited; copies are in `data/raw/tariff_stack/`. The machine-readable version is `config/tariff_stack.yaml`.
 

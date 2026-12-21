@@ -1,6 +1,6 @@
 # Review questions
 
-59 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
+63 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
 
 ## A. Domain
 
@@ -192,4 +192,16 @@ On 2026-12-18 the Court of International Trade ordered class relief: importers w
 
 **59. Why is the class route separate from "Claim in CAPE"?**
 Because nothing can be filed for it yet. CBP has 60 days from the order to program CAPE and 30 more to give notice. A route name should say what the client does this week; for these entries that is prepare the declaration, confirm ACH enrollment and keep the fallback dates, not file.
+
+**60. How do you price a line under the 2026 tariffs?**
+One function, `Stack.layers_for`, takes the product, origin, entry date, column 1 rate and whether USMCA was claimed, and returns the Chapter 99 rows in reporting order. The rules are in `config/tariff_stack.yaml`: windows, flat rates by country, caps that include the column 1 rate, and exemptions tested in order. Section 232 is decided by product from CBP's own lists and switches Section 122 and the 2026 Section 301 duties off. Thirty-two hand-worked examples are its tests.
+
+**61. What is a cap that includes the column 1 rate?**
+For EU and Taiwan goods the forced-labor Section 301 duty tops the column 1 rate up to 10% (12.5% for Japan, Korea and Switzerland). A lamp with a 6% base rate from Germany pays 4% more; a sweater at 16.5% pays nothing extra and files the zero-duty heading. Section 232 auto parts from Japan, the EU and Korea work the same way at 15%, so one small function prices both.
+
+**62. How did you add six months of data without changing the published numbers?**
+The original date range runs on the original random stream; the new months run on a second stream and the new planted defects on a third, so no new draw can shift an old one. Before changing the generator I recorded a fingerprint of every original entry, line, tariff row, invoice and export, and a test compares it on every run. IEEPA duty is still $79.2M to the cent.
+
+**63. Where did the Chapter 99 headings come from, and how were they checked?**
+From the CBP CSMS message and Federal Register notice that create each one, cached in the repo. A script locates each of the 87 new headings in the cached document for its program, and a test parses CBP's forced-labor message and requires each economy's rate to equal the rules file. The live HTS could not be queried that day (the API refused requests), and the reference table says so in a column.
 

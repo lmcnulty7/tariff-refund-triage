@@ -11,7 +11,8 @@ Study material for explaining every part of this project. **All entry-level data
 | [04_validation.md](04_validation.md) | the ten checks, fuzzy matching, precision and recall |
 | [05_analytics.md](05_analytics.md) | refund rule engine with worked examples, drawback, USMCA, scenarios |
 | [06_deliverables_and_handoff.md](06_deliverables_and_handoff.md) | report, app, rendered docs, Power BI, Alteryx, Power Automate, C# LINQ check, Azure deployment (Azure SQL, ADF) |
-| [review_questions.md](review_questions.md) | 59 review questions with short answers |
+| [08_tariff_stack.md](08_tariff_stack.md) | The 2026 duty stack: rules file, engine, product scope from CBP's lists, segments in the generator, four checks, scenario baseline |
+| [review_questions.md](review_questions.md) | 63 review questions with short answers |
 | [sql_katas.md](sql_katas.md) | 15 SQL exercises on the warehouse with tested solutions |
 
 Suggested order: overview, then 05 (the headline use case), then 02 to 04, then the drill. Do the katas with the warehouse open. Background reading on the customs side is in [../domain/README.md](../domain/README.md).

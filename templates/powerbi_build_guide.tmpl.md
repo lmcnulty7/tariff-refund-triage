@@ -55,6 +55,20 @@ Entered Value = SUM ( fact_entry_line[entered_value] )
 Total Duty = SUM ( fact_entry_line[total_duty] )
 IEEPA Duty = SUM ( fact_entry_line[ieepa_duty] )
 Section 301 Duty = SUM ( fact_entry_line[s301_duty] )
+
+Section 122 Duty = SUM ( fact_entry_line[s122_duty] )
+
+Section 301 Forced Labor Duty = SUM ( fact_entry_line[s301fl_duty] )
+
+Section 301 Brazil Duty = SUM ( fact_entry_line[s301br_duty] )
+
+Section 232 Duty = SUM ( fact_entry_line[s232_duty] )
+
+Wait For Class Phase Duty =
+CALCULATE (
+    [Refund Duty],
+    dim_recovery_path[route] = "Wait for CAPE class phase"
+)
 Base Duty = SUM ( fact_entry_line[base_duty] )
 IEEPA Share of Duty = DIVIDE ( [IEEPA Duty], [Total Duty] )
 Effective Duty Rate = DIVIDE ( [Total Duty], [Entered Value] )
@@ -149,6 +163,10 @@ Conditional formatting: `days_remaining` background red at 30 or below, amber at
 | IEEPA Duty | {{pbi_ieepa_duty}} |
 | Section 301 Duty | {{pbi_s301_duty}} |
 | Base Duty | {{pbi_base_duty}} |
+| Section 122 Duty | {{pbi_s122_duty}} |
+| Section 301 Forced Labor Duty | {{pbi_s301fl_duty}} |
+| Section 301 Brazil Duty | {{pbi_s301br_duty}} |
+| Section 232 Duty | {{pbi_s232_duty}} |
 | Refund Entries | {{pbi_refund_entries}} |
 
 Refund Duty by recovery path:
@@ -160,3 +178,9 @@ Refund Duty by importer:
 {{pbi_refund_by_importer_table}}
 
 If a total is off: check the HTS columns are Text (leading zeros), the money columns are decimal, and the `line_key` relationship is not duplicating tariff rows (Tariff Duty must equal Total Duty).
+
+## Duty by program (for a stacked column chart by `dim_date[year_month]` and `fact_tariff_line[duty_program]`)
+
+Use `SUM ( fact_tariff_line[duty_amount] )` with `duty_program` on the legend. `filing_kind` separates duty rows from the zero-duty exemption and cap headings of the 2026 programs. Expected totals:
+
+{{pbi_duty_by_program_table}}

@@ -16,12 +16,15 @@ FROM (
     CASE
       WHEN t.is_ieepa <> 0
       THEN 'IEEPA'
-      WHEN SUBSTRING(t.hts_number, 1, 6) = '990388'
+      WHEN t.stack_program = 'SECTION_301_CN'
       THEN 'SECTION_301'
+      WHEN NOT t.stack_program IS NULL
+      THEN t.stack_program
       WHEN t.is_chapter99 <> 0
       THEN 'OTHER_CH99'
       ELSE 'BASE'
-    END AS duty_program,
+    END AS duty_program, /* program by reference table, not by number prefix. China Section 301 keeps its round 1 label. */
+    t.stack_kind AS filing_kind,
     t.ieepa_program AS ieepa_program,
     t.rate_pct AS rate_pct,
     t.duty_amount AS duty_amount

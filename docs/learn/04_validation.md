@@ -1,5 +1,7 @@
 # 04 Validation: `sql/duckdb/30_validation` and `src/validation`
 
+> **Dated figures.** This walkthrough was written on the 2026-11-22 run (git tag `v1-2026-11-22`). Four checks were added for the 2026 duty stack (V11 to V14); see 08_tariff_stack.md. The scorecard below is from the 2026-11-22 run; the current one is in the README. Current figures are in the README and `outputs/metrics.json`.
+
 ## What this module does
 
 - Runs ten data quality checks (nine SQL files plus a rapidfuzz near-duplicate check) that write 4,451 exception rows to one table, `marts.dq_exceptions`, and one CSV per check to `outputs/exceptions/`.

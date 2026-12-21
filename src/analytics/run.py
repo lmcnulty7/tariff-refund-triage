@@ -9,6 +9,7 @@ import yaml
 
 from analytics import drawback, fta, refund_triage, scenario
 from common.paths import CONFIG, OUTPUTS
+from common.tariff_stack import Stack
 from warehouse.build import connect, run_sql_dir
 
 
@@ -58,28 +59,47 @@ def main() -> dict:
     # 2. drawback
     other8 = set(con.execute("""SELECT DISTINCT hts8 FROM ref.hts
                                  WHERE LOWER(description_8digit) LIKE 'other%'""").df().hts8)
-    m, ds = drawback.screen(lines, exports, acfg["drawback"], as_of, other8)
+    stack = Stack()
+    hts = con.execute("SELECT hts10, general_rate_pct, usmca_free FROM ref.hts").df()
+    # duty columns that count toward drawback: programs marked drawback_eligible in config/tariff_stack.yaml
+    col_of = {"SECTION_301_CN": "s301_duty", "SECTION_122": "s122_duty", "SECTION_301_BR": "s301br_duty",
+              "SECTION_301_FL": "s301fl_duty"}
+    eligible_cols = tuple(col_of[p["id"]] for p in stack.cfg["programs"] if p["id"] in col_of and p["drawback_eligible"])
+    m, ds = drawback.screen(lines, exports, acfg["drawback"], as_of, other8, eligible_cols)
     _save(con, m, "drawback_matches", "drawback_matches.csv")
     _save(con, ds, "drawback_summary", "drawback_summary.csv")
 
     # 3. FTA utilization
-    missed, fs = fta.utilization(lines, parts, acfg["fta"], as_of)
+    missed, fs = fta.utilization(lines, parts, acfg["fta"], as_of, stack, hts)
     _save(con, missed, "fta_missed_claims", "fta_missed_claims.csv")
     _save(con, fs, "fta_summary", "fta_summary.csv")
 
     # 4. scenarios
     sc = acfg["scenario"]
-    base = scenario.base_frame(lines, entries, date.fromisoformat(sc["window_start"]),
-                               date.fromisoformat(sc["window_end"]))
-    runs = pd.concat([scenario.apply(base, spec) for spec in sc["presets"]], ignore_index=True)
-    by_imp = scenario.summarize(runs, ["scenario", "importer_id"])
-    by_ctry = scenario.summarize(runs, ["scenario", "country_of_origin"])
+    w0, w1 = scenario.window(sc, as_of)
+    base = scenario.base_frame(lines, entries, w0, w1, stack, as_of, hts)
+    runs = pd.concat([scenario.apply(base, spec, stack, as_of, hts) for spec in sc["presets"]], ignore_index=True)
+    by_imp = scenario.summarize(runs, ["scenario_key", "scenario", "importer_id"])
+    by_ctry = scenario.summarize(runs, ["scenario_key", "scenario", "country_of_origin"])
     _save(con, by_imp, "scenario_by_importer", "scenario_by_importer.csv")
     _save(con, by_ctry, "scenario_by_country", "scenario_by_country.csv")
 
     run_sql_dir(con, "40_analytics")
+    by_prog = con.execute("""SELECT entry_month, duty_program, SUM(duty) AS duty, SUM(tariff_rows) AS tariff_rows
+                             FROM marts.duty_by_program_month GROUP BY entry_month, duty_program
+                             ORDER BY entry_month, duty_program""").df()
+    by_prog.to_csv(OUTPUTS / "duty_by_program_month.csv", index=False)
+    stack_checks = con.execute("""SELECT check_id, COUNT(*) AS exceptions, SUM(duty_at_stake) AS duty_at_stake
+                                  FROM marts.dq_exceptions
+                                  WHERE check_id IN ('V11_S232_S301FL_STACKED', 'V12_S122_OUT_OF_WINDOW',
+                                                     'V13_S301FL_CAP_IGNORED', 'V14_S301FL_MISSING')
+                                  GROUP BY check_id ORDER BY check_id""").df()
     con.close()
     metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
+    metrics["duty_by_program"] = by_prog.groupby("duty_program").duty.sum().round(2).to_dict()
+    metrics["stack_checks"] = stack_checks.to_dict("records")
+    metrics["scenario_window"] = {"start": str(w0), "end": str(w1)}
+    metrics["headline"]["fta_stack_duty_avoidable"] = float(fs.stack_duty_avoidable.sum())
     metrics["what_moved"] = moved.to_dict("records")
     metrics["routes_before_class_order"] = (t_before.groupby("route").agg(
         entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum")).reset_index().to_dict("records"))
@@ -100,6 +120,8 @@ def build_metrics(entries, lines, t, s, ds, fs, by_imp, rules) -> dict:
         "as_of_date": rules["as_of_date"],
         "headline": {
             "entries": int(len(entries)), "lines": int(len(lines)),
+            "first_entry_date": str(pd.to_datetime(entries.entry_date).min().date()),
+            "last_entry_date": str(pd.to_datetime(entries.entry_date).max().date()),
             "entered_value": float(entries.line_entered_value.sum()),
             "total_duty": float(entries.line_total_duty.sum()),
             "ieepa_entries": int(len(t)), "ieepa_lines": int((lines.ieepa_duty > 0).sum()),

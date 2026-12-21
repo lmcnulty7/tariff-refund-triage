@@ -8,13 +8,13 @@ Tip: if your Alteryx version cannot read parquet, run once in Python: `python -c
 
 | # | Tool | Configuration | Expected records |
 |---|---|---|---:|
-| 1 | Input Data | `entry_header.csv`; set `entry_number` String, `entry_date` and `liquidation_date` Date | 10,139 |
-| 2 | Input Data | `entry_line.csv`; `hts10` as String (keep leading zeros) | 50,009 |
-| 3 | Input Data | `entry_tariff.csv`; `hts_number` as String, `duty_amount` Double | 86,064 |
+| 1 | Input Data | `entry_header.csv`; set `entry_number` String, `entry_date` and `liquidation_date` Date | 11,994 |
+| 2 | Input Data | `entry_line.csv`; `hts10` as String (keep leading zeros) | 59,252 |
+| 3 | Input Data | `entry_tariff.csv`; `hts_number` as String, `duty_amount` Double | 120,670 |
 | 4 | Input Data | `ieepa_ch99.csv` | 171 |
 | 5 | Formula (on 4) | `heading_digits = Replace([heading], ".", "")` | 171 |
 | 6 | Unique (on 5) | unique on `heading_digits`. Some headings have several rows (rate changes over time); joining without this step duplicates tariff rows | U: 166 |
-| 7 | Join (3 with 6) | `entry_tariff.hts_number` = `heading_digits` | J: 21,558; L: 64,506 |
+| 7 | Join (3 with 6) | `entry_tariff.hts_number` = `heading_digits` | J: 21,558; L: 99,112 |
 | 8 | Summarize (on 7 J) | group by `entry_number`; sum `duty_amount` as `ieepa_duty` | 3,817 |
 | 9 | Filter (on 8) | `[ieepa_duty] > 0` (drops entries whose only IEEPA rows are 0% exemption headings) | T: 3,808 |
 | 10 | Join (9 with 1) | on `entry_number` | J: 3,808 |

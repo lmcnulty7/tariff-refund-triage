@@ -2,7 +2,7 @@
 DROP TABLE IF EXISTS marts.dim_hts;
 
 /* Dimension: HTS numbers seen in the data. Base 10-digit lines come from the USITC pull; Chapter 99 numbers */
-/* come from the IEEPA reference table or are labeled as other Chapter 99 programs (for example Section 301). */
+/* come from the IEEPA reference table or the duty stack reference table (Section 122, Section 301, Section 232). */
 WITH used AS (
   SELECT DISTINCT
     hts_number AS hts_number
@@ -21,14 +21,21 @@ FROM (
     END AS is_chapter99,
     SUBSTRING(u.hts_number, 1, 2) AS chapter,
     SUBSTRING(u.hts_number, 1, 4) AS heading,
-    COALESCE(h.description, i.description, 'Chapter 99 additional duty') AS description,
+    COALESCE(
+      h.description,
+      i.description,
+      s.program + ' (' + s.kind + ')',
+      'Chapter 99 additional duty'
+    ) AS description,
     h.general_rate_pct AS general_rate_pct,
     h.usmca_free AS usmca_free,
     COALESCE(
       i.program,
       CASE
-        WHEN SUBSTRING(u.hts_number, 1, 6) = '990388'
+        WHEN s.program = 'SECTION_301_CN'
         THEN 'SECTION_301'
+        WHEN NOT s.program IS NULL
+        THEN s.program
         WHEN SUBSTRING(u.hts_number, 1, 2) = '99'
         THEN 'OTHER_CH99'
         ELSE 'BASE'
@@ -47,4 +54,14 @@ FROM (
       heading_digits
   ) AS i
     ON i.heading_digits = u.hts_number
+  LEFT JOIN (
+    SELECT
+      heading_digits AS heading_digits,
+      MIN(program) AS program,
+      MIN(kind) AS kind
+    FROM ref.stack_ch99
+    GROUP BY
+      heading_digits
+  ) AS s
+    ON s.heading_digits = u.hts_number
 ) AS temp;

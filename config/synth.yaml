@@ -35,18 +35,21 @@ defect_rates:                        # share of eligible lines receiving each de
   CH99_OUT_OF_WINDOW: 0.067          # per candidate line: no IEEPA line due, not USMCA-claimed, entered within 45 days of a window edge
   USMCA_NO_SPI: 0.12                 # of USMCA-eligible CA/MX lines
 
-section_301:                         # China only; list membership simplified by chapter (DECISIONS.md D013)
-  default: {heading: "9903.88.03", rate_pct: 25.0}
-  by_chapter:
-    "61": {heading: "9903.88.15", rate_pct: 7.5}
-    "62": {heading: "9903.88.15", rate_pct: 7.5}
-    "64": {heading: "9903.88.15", rate_pct: 7.5}
-    "42": {heading: "9903.88.15", rate_pct: 7.5}
-    "65": {heading: "9903.88.15", rate_pct: 7.5}
-    "95": null
-    "84": {heading: "9903.88.01", rate_pct: 25.0}
-    "85": {heading: "9903.88.01", rate_pct: 25.0}
+# The China Section 301 mapping by chapter moved to config/tariff_stack.yaml (program SECTION_301_CN), unchanged.
 
+# Appended date ranges (round 2). Segment 1 is start_date to end_date above on the main random stream; it is
+# never regenerated differently (tests/test_synth.py compares it with tests/fixtures/round1_fingerprint.json).
+# Each later segment has its own stream (seed + seed_offset) and the same line density per month.
+segments:
+  - {name: "2026-H2", start_date: "2026-07-01", end_date: "2026-12-18", seed_offset: 1}
+# Wrong filings against the 2026 duty stack, drawn from a third stream (seed + offset) so they cannot shift
+# any earlier draw. Rates are per candidate line (a line on which that mistake is possible).
+stack_defect_seed_offset: 2
+stack_defect_rates:
+  S301FL_MISSING: 0.012        # forced-labor Section 301 duty owed but no 9903.05 row filed
+  S301FL_CAP_IGNORED: 0.05     # capped economy (EU, Taiwan, Japan, Korea) charged the full rate on top of column 1
+  S232_S301FL_STACKED: 0.03    # Section 232 goods also charged the forced-labor duty
+  S122_OUT_OF_WINDOW: 0.03     # 9903.03.01 filed within 45 days before or after the Section 122 window
 ports:
   "2704": {name: "Los Angeles, CA", mode: ocean}
   "2709": {name: "Long Beach, CA", mode: ocean}

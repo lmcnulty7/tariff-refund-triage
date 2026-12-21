@@ -15,6 +15,7 @@ import yaml  # noqa: E402
 
 from analytics import scenario  # noqa: E402
 from common.paths import CONFIG  # noqa: E402
+from common.tariff_stack import Stack  # noqa: E402
 from ui import (  # noqa: E402
     CHECK_PHRASES,
     IMPORTER_NAMES,
@@ -120,13 +121,15 @@ with fta_tab:
                  hide_index=True, width="stretch")
 
 with sc_tab:
-    st.markdown("Landed cost (entered value + base duty + Section 301 + allocated MPF) on the scenario window in "
-                "`config/analytics.yaml`, against a what-if additional ad valorem rate.")
+    st.markdown("Landed cost (entered value + column 1 duty + today's duty stack + allocated MPF) on the 12 months "
+                "ending on the analysis date, against a what-if additional ad valorem rate. Today's stack is "
+                "`config/tariff_stack.yaml` applied on the analysis date.")
     lines = q("SELECT * FROM marts.fct_entry_line")
     entries = q("SELECT * FROM marts.fct_entry")
     win = yaml.safe_load((CONFIG / "analytics.yaml").read_text())["scenario"]
-    base = scenario.base_frame(lines, entries, date.fromisoformat(win["window_start"]),
-                               date.fromisoformat(win["window_end"]))
+    as_of = date.fromisoformat(tx["as_of"])
+    stack, hts_ref = Stack(), q("SELECT hts10, general_rate_pct, usmca_free FROM ref.hts")
+    base = scenario.base_frame(lines, entries, *scenario.window(win, as_of), stack, as_of, hts_ref)
     c = st.columns(4, vertical_alignment="bottom")
     rate = c[0].number_input("Additional rate (%)", 0.0, 200.0, 15.0, 1.0)
     countries = c[1].multiselect("Countries (empty = all)", sorted(base.country_of_origin.unique()))
