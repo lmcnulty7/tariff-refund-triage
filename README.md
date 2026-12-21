@@ -69,14 +69,14 @@ The government reserved its appeal rights, so every class-route entry keeps its 
 | Section 301 cap not applied | 22 | $30K |
 | Section 301 duty line missing | 42 | $99K |
 
-**Corrections due.** $1.8M of overpaid duty can still be recovered and $1.8M of underpaid duty still has to be put right, on 3,369 entry lines; 153 of them have a filing deadline within 30 days. Each of the 4,596 correctable filing errors is priced (the line as filed against the line with that one field corrected, using the duty stack engine) and sent to the tool that can still fix it, with an owner and a last day. $1.7M of overpaid duty on 1,227 lines can no longer be recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended. IEEPA duty is not in these figures. The page is [reports/corrections_report.html](reports/corrections_report.html); the rules are `config/correction_rules.yaml` and [docs/domain/11_post_entry_corrections.md](docs/domain/11_post_entry_corrections.md).
+**Corrections due.** $1.78M of overpaid duty can still be recovered and $1.85M of underpaid duty still has to be put right, on 1,662 entry lines. Another 514 lines need a correction that changes no duty, and 1,193 can no longer be corrected on the entry and are fixed at source. 153 lines have a filing deadline within 30 days, 109 of them with duty at stake. Each of the 4,596 correctable filing errors is priced (the line as filed against the line with that one field corrected, using the duty stack engine) and sent to the tool that can still fix it, with an owner and a last day. $1.70M of overpaid duty on 1,227 lines can no longer be recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended. IEEPA duty is not in these figures. The page is [reports/corrections_report.html](reports/corrections_report.html); the rules are `config/correction_rules.yaml` and [docs/domain/11_post_entry_corrections.md](docs/domain/11_post_entry_corrections.md).
 
 | Tool | Lines | Overpaid, to recover | Underpaid, owed | Earliest deadline |
 |---|---:|---:|---:|---|
-| Post summary correction | 1,078 | $1.1M | $915K | 2026-12-20 |
+| Post summary correction | 1,078 | $1.0M | $915K | 2026-12-20 |
 | Extension request, then PSC | 33 | $54K | $0 | 2026-12-24 |
 | Protest | 117 | $268K | $0 | 2026-12-23 |
-| Post-importation USMCA claim | 492 | $402K | $0 | 2026-12-23 |
+| Post-importation USMCA claim | 492 | $401K | $0 | 2026-12-23 |
 | Prior disclosure | 456 | $0 | $926K | none |
 | Fix at source | 1,193 | $0 | $0 | none |
 | Closed | 1,227 | $1.7M | $0 | none |
@@ -84,10 +84,10 @@ The government reserved its appeal rights, so every class-route entry keeps its 
 | Broker (fictional) | Open candidates | PSC lines | Overpaid | Underpaid | Due within 30 days |
 |---|---:|---:|---:|---:|---:|
 | Quillfeather Border Brokerage | 843 | 162 | $357K | $67K | 45 |
-| Marrowstone Ocean Brokerage | 569 | 213 | $311K | $674K | 18 |
+| Marrowstone Ocean Brokerage | 569 | 213 | $310K | $675K | 18 |
 | Copperline Border Services | 144 | 32 | $24K | $2K | 7 |
-| Brightwater Quay Brokerage | 1,019 | 382 | $434K | $733K | 47 |
-| Larkhaven Border Brokerage | 179 | 50 | $225K | $13K | 9 |
+| Brightwater Quay Brokerage | 1,019 | 382 | $433K | $734K | 47 |
+| Larkhaven Border Brokerage | 179 | 50 | $224K | $13K | 9 |
 | Tamsin Vale Customs Brokers | 615 | 239 | $432K | $352K | 27 |
 
 **Drawback.** $2.3M of duty drawback is claimable on re-exported goods: $1.7M by substitution on exports outside Canada and Mexico and $555K by direct identification of lot-traced shipments to Canada and Mexico. Another $188K needs inventory records first. Every export shipment is placed on import lines in a claim ledger with two fields: the provision (unused merchandise, 19 U.S.C. 1313(j)) and the method (direct identification or substitution). The first published estimate was $2.2M: the lesser-of limit takes off $518K, designating by recoverable duty instead of duty paid adds $24K, the no-split rule takes off $3K, and direct identification of lot-traced shipments to Canada and Mexico adds $555K, which gives $2.3M. $766K of it sits on 476 entries that still have an IEEPA refund to claim, which CBP wants filed in CAPE first, and $177K on lines with an open correction. The page is [reports/drawback_report.html](reports/drawback_report.html); the rules are `config/drawback_rules.yaml` and [docs/domain/06_drawback.md](docs/domain/06_drawback.md).
@@ -108,7 +108,9 @@ The government reserved its appeal rights, so every class-route entry keeps its 
 | Section 301, forced labor | $74K | $6K | $0 |
 | Section 301, Brazil | $22K | $0 | $0 |
 
-**Section 122.** $9.9M of Section 122 duty on 1,214 entries is in dispute and none of it has liquidated yet: the first is scheduled for 2027-01-01, and 119 entries ($863K) liquidate within 30 days. This is a calendar, not a refund estimate. Where Section 122 refunds stand on 2026-12-20: the Court of International Trade held the surcharge unlawful on 2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on 2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show what can still be done to keep a possible refund alive. They do not mean a refund is due. For each entry the list shows the last day to ask CBP to extend liquidation, the protest deadline, the two-year deadline for a court action, and how much of the duty is already on the drawback ledger ($89K). A further $202K on 100 entries was charged outside the surcharge's dates. That is a filing error, never owed, and the correction router already lists it. The page is [reports/s122_report.html](reports/s122_report.html); the rules are `config/s122_rules.yaml` and [docs/domain/12_section_122_refunds.md](docs/domain/12_section_122_refunds.md).
+The drawback ledger holds $105K of Section 122 duty in claimable designations: $89K is duty in dispute, and $16K sits on entries charged outside the surcharge's dates, a filing error to correct before any claim (those designations carry the open-correction flag).
+
+**Section 122.** $9.9M of Section 122 duty on 1,214 entries is in dispute and none of it has liquidated yet: the first is scheduled for 2027-01-01, and 119 entries ($863K) liquidate within 30 days. This is a calendar, not a refund estimate. Where Section 122 refunds stand, from the court documents read on 2026-12-21: the Court of International Trade held the surcharge unlawful on 2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on 2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show what can still be done to keep a possible refund alive. They do not mean a refund is due. For each entry the list shows the last day to ask CBP to extend liquidation, the protest deadline, the two-year deadline for a court action, and how much of the duty is already on the drawback ledger ($89K). A further $202K on 100 entries was charged outside the surcharge's dates. That is a filing error, never owed, and the correction router already lists it. 108 of the entries in dispute also carry IEEPA duty. All of them are on the "Review filing first" route, not a ready CAPE claim: the IEEPA period ended the day before the surcharge began, so IEEPA duty on an entry that owes the surcharge was filed outside its dates. If a CAPE declaration for one is accepted, CBP sets liquidation 45 days out, which pulls the dates on its row forward. The page is [reports/s122_report.html](reports/s122_report.html); the rules are `config/s122_rules.yaml` and [docs/domain/12_section_122_refunds.md](docs/domain/12_section_122_refunds.md).
 
 | Entry state | Next step | Entries | Section 122 duty | Earliest date |
 |---|---|---:|---:|---|

@@ -61,7 +61,9 @@ The government reserved its appeal rights, so every class-route entry keeps its 
 
 {{dbk_program_table}}
 
-**Section 122.** {{s122_headline_sentence}} This is a calendar, not a refund estimate. {{s122_status_note}} For each entry the list shows the last day to ask CBP to extend liquidation, the protest deadline, the two-year deadline for a court action, and how much of the duty is already on the drawback ledger ({{s122_drawback_alt}}). {{s122_outside_sentence}} The page is [reports/s122_report.html](reports/s122_report.html); the rules are `config/s122_rules.yaml` and [docs/domain/12_section_122_refunds.md](docs/domain/12_section_122_refunds.md).
+{{s122_drawback_split_sentence}}
+
+**Section 122.** {{s122_headline_sentence}} This is a calendar, not a refund estimate. {{s122_status_note}} For each entry the list shows the last day to ask CBP to extend liquidation, the protest deadline, the two-year deadline for a court action, and how much of the duty is already on the drawback ledger ({{s122_drawback_alt}}). {{s122_outside_sentence}} {{s122_ieepa_sentence}} The page is [reports/s122_report.html](reports/s122_report.html); the rules are `config/s122_rules.yaml` and [docs/domain/12_section_122_refunds.md](docs/domain/12_section_122_refunds.md).
 
 {{s122_by_step_table}}
 

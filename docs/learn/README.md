@@ -8,7 +8,7 @@ Study material for explaining every part of this project. **All entry-level data
 | [01_refdata.md](01_refdata.md) | HTS and trade data pulls, cache fallback |
 | [02_synth.md](02_synth.md) | synthetic data generator and defect injection |
 | [03_warehouse_sql.md](03_warehouse_sql.md) | DuckDB layers, staging and marts SQL, T-SQL transpile |
-| [04_validation.md](04_validation.md) | the ten checks, fuzzy matching, precision and recall |
+| [04_validation.md](04_validation.md) | the first ten checks, fuzzy matching, precision and recall (the four duty stack checks are in 08; 14 in all) |
 | [05_analytics.md](05_analytics.md) | refund rule engine with worked examples, drawback, USMCA, scenarios |
 | [06_deliverables_and_handoff.md](06_deliverables_and_handoff.md) | report, app, rendered docs, Power BI, Alteryx, Power Automate, C# LINQ check, Azure deployment (Azure SQL, ADF) |
 | [08_tariff_stack.md](08_tariff_stack.md) | The 2026 duty stack: rules file, engine, product scope from CBP's lists, segments in the generator, four checks, scenario baseline |

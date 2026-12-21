@@ -32,6 +32,9 @@ NOT_LIQUIDATED, EXTENDED, LIQUIDATION_DUE = "NOT_LIQUIDATED", "EXTENDED", "LIQUI
 LIQUIDATED_PROTESTABLE, LIQUIDATED_FINAL, OUTSIDE_WINDOW = "LIQUIDATED_PROTESTABLE", "LIQUIDATED_FINAL", "OUTSIDE_WINDOW"
 EXTENSION, PROTEST, COURT_ACTION, CORRECT_FILING = "EXTENSION", "PROTEST", "COURT_ACTION", "CORRECT_FILING"
 OUT_OF_WINDOW_CHECK = "V12_S122_OUT_OF_WINDOW"
+NOTE_IEEPA_PENDING = "IEEPA refund pending: an accepted CAPE declaration sets liquidation 45 days out"
+NOTE_IEEPA_REVIEW = ("IEEPA duty was filed on this entry after the IEEPA period ended: review that filing first; "
+                     "an accepted CAPE declaration would set liquidation 45 days out")
 RANK_ORDER = (["deadline_bucket", "s122_duty", "days_remaining", "entry_number"], [True, False, True, True])
 
 
@@ -82,13 +85,18 @@ def dates_for(entry_date: date, liquidation: date | None, scheduled: date | None
 
 
 def build(entries: pd.DataFrame, corrections: pd.DataFrame, ledger: pd.DataFrame, ieepa_entries: set[str],
-          brokers: pd.DataFrame, as_of: date, rules: dict | None = None) -> pd.DataFrame:
+          brokers: pd.DataFrame, as_of: date, rules: dict | None = None,
+          ieepa_review: set[str] | None = None) -> pd.DataFrame:
     """One row per entry that paid Section 122 duty.
 
     corrections: the correction router's candidates (for entries charged outside the window).
     ledger: the drawback claim ledger (for the Section 122 duty already designated for drawback).
-    ieepa_entries: entries with an IEEPA refund to claim (a CAPE declaration would pull liquidation forward)."""
+    ieepa_entries: entries with an IEEPA refund to claim (a CAPE declaration would pull liquidation forward).
+    ieepa_review: those of them whose IEEPA duty line was filed outside the IEEPA dates ("Review filing first").
+        The IEEPA period ended the day before the surcharge began, so an entry that owes the surcharge and also
+        carries IEEPA duty is always one of these."""
     rules = rules or load_rules()
+    ieepa_review = ieepa_review or set()
     opts, steps, labels = rules["options"], rules["next_step"], rules["state_labels"]
     broker_name = dict(zip(brokers.broker_id, brokers.broker_name, strict=True))
     fix = corrections[corrections.check_id == OUT_OF_WINDOW_CHECK]
@@ -113,7 +121,7 @@ def build(entries: pd.DataFrame, corrections: pd.DataFrame, ledger: pd.DataFrame
             next_date = None if f is None else _d(f.deadline)
             note = "Router: no open correction" if f is None else f"Router: {f.tool}"
         if state != OUTSIDE_WINDOW and e.entry_number in ieepa_entries and not liq:
-            note = "IEEPA refund pending: an accepted CAPE declaration sets liquidation 45 days out"
+            note = (NOTE_IEEPA_REVIEW if e.entry_number in ieepa_review else NOTE_IEEPA_PENDING)
         days = None if next_date is None else (next_date - as_of).days
         duty = float(e.s122_duty)
         rows.append({

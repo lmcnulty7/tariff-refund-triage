@@ -60,8 +60,12 @@ def test_s122_report_says_what_it_is():
     assert [i for i in p.ids if i in order] == order
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     for key in ("s122_status_note", "s122_headline_sentence", "s122_in_dispute", "s122_liq30_entries",
-                "s122_outside_sentence", "s122_drawback_alt", "s122_limits_note"):
+                "s122_outside_sentence", "s122_drawback_alt", "s122_limits_note", "s122_drawback_split_sentence",
+                "s122_ieepa_sentence"):
         assert m[key] in text, key
+    assert "Review filing first" in m["s122_ieepa_sentence"] and "IEEPA refund pending" not in text
+    # the same sentence explains the Section 122 drawback figure on the drawback page
+    assert m["s122_drawback_split_sentence"] in _parse("drawback_report.html")[1]
     assert "All entry-level data is synthetic" in text and "not a refund estimate" in text
     assert "Slip Op. 26-47" in text and "three importers only" in m["s122_status_note"]
     for raw in ("NOT_LIQUIDATED", "OUTSIDE_WINDOW", "CORRECT_FILING", "COURT_ACTION", "$-"):
@@ -137,8 +141,29 @@ def test_corrections_report_order_and_plain_labels():
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     for key in ("corr_headline_sentence", "corr_overpaid", "corr_underpaid", "corr_due30_lines", "corr_closed_overpaid"):
         assert m[key] in text, key
+    # the headline counts only lines that carry dollars, and names the other two groups
+    c = json.loads((OUTPUTS / "metrics.json").read_text())["analytics"]["corrections"]
+    assert c["dollar_open_lines"] == c["overpaid_open_lines"] + c["underpaid_open_lines"]
+    assert c["dollar_open_lines"] + c["no_duty_open_lines"] + c["fix_at_source_lines"] == c["open_lines"]
+    for key in ("corr_dollar_lines", "corr_no_duty_lines", "corr_fix_at_source_lines"):
+        assert m[key] in m["corr_headline_sentence"], key
+    assert m["corr_open_lines"] not in m["corr_headline_sentence"]
     assert "All entry-level data is synthetic" in text and "fictional brokers" in text
     assert "$-0" not in text and "EXTENSION_THEN_PSC" not in text and "CLAIM_1520D" not in text
+
+
+def test_correction_dollars_are_rounded_against_the_reader():
+    """Money to recover is rounded down and money owed or lost is rounded up, at the precision shown."""
+    from deliver.metrics import usd, usd_down, usd_up
+    assert (usd_down(1_782_790.38, 2), usd_up(1_840_226.06, 2)) == ("$1.78M", "$1.85M")
+    assert (usd_down(1_999_999, 1), usd_up(1_000_001, 1)) == ("$1.9M", "$1.1M")
+    assert (usd_down(668_900), usd_up(668_100)) == ("$668K", "$669K")
+    assert usd_down(1_500_000, 2) == usd_up(1_500_000, 2) == usd(1_500_000, 2) == "$1.50M"     # exact values stay
+    assert usd_up(1_780_000, 2) == "$1.78M" and usd_down(1_100_000) == "$1.1M"                 # no binary-noise drift
+    m = json.loads((OUTPUTS / "metrics.json").read_text())
+    c, tx = m["analytics"]["corrections"], m["text"]
+    assert tx["corr_overpaid"] == usd_down(c["overpaid_open"], 2) and tx["corr_underpaid"] == usd_up(c["underpaid_open"], 2)
+    assert tx["corr_closed_overpaid"] == usd_up(c["closed_overpaid"], 2)
 
 
 def test_full_report_built_with_plain_labels():

@@ -110,6 +110,10 @@ def test_build_picks_the_next_step_and_date():
     assert "CAPE" in cal.loc["E1", "note"] and cal.loc["E2", "note"] == ""
     assert cal.loc["E1", "broker_name"] == "Test Broker" and cal.loc["E1", "confidence"] == "medium"
     assert cal.loc["E2", "confidence"] == "low"
+    # an entry whose IEEPA line is itself a filing error gets the "review that filing first" note, not "pending"
+    rev = sc.build(e, fix, ledger, {"E1", "E2"}, BROKERS, AS_OF, RULES, ieepa_review={"E1"}).set_index("entry_number")
+    assert cal.loc["E1", "note"] == sc.NOTE_IEEPA_PENDING and rev.loc["E1", "note"] == sc.NOTE_IEEPA_REVIEW
+    assert "review that filing first" in rev.loc["E1", "note"] and rev.loc["E1", "ieepa_refund_pending"]
 
 
 def test_action_list_and_sheet():
@@ -134,6 +138,9 @@ def test_every_option_and_status_item_has_a_source_and_confidence():
         assert it["source_url"].startswith("https://") and it["confidence"] in ("high", "medium", "low"), it["date"]
         if "secondary" in it["source"] or "news" in it["source"]:
             assert it["confidence"] == "low", it["date"]                 # nothing from a news report above low
+        if it["confidence"] == "high":                                   # high only when read from an official site
+            host = it["source_url"].split("/")[2]
+            assert host.endswith((".uscourts.gov", "law.cornell.edu", "federalregister.gov", ".cbp.gov")), it["date"]
     assert raw["options"]["PROTEST"]["confidence"] == "low"              # the date is firm, the effect is not
     assert [i["date"] for i in raw["status"]["items"]] == sorted(i["date"] for i in raw["status"]["items"])
 
@@ -184,6 +191,21 @@ def test_calendar_links_to_drawback_and_triage(cal):
     assert (got - want.reindex(got.index).fillna(0)).abs().max() < 1e-6
     t = pd.read_csv(OUTPUTS / "refund_triage_entries.csv")
     assert (cal.ieepa_refund_pending == cal.entry_number.isin(set(t.entry_number))).all()
+    # IEEPA collection ended the day before the surcharge began, so an entry with surcharge in dispute and IEEPA
+    # duty always has that IEEPA line outside its dates: every one is on the review route, and the note says so
+    both = cal[cal.in_dispute & cal.ieepa_refund_pending]
+    review = set(t.loc[t.path_id == "REVIEW_OUTSIDE_WINDOW", "entry_number"])
+    assert len(both) > 0 and both.entry_number.isin(review).all()
+    assert (both.loc[both.liquidation_date.isna(), "note"] == sc.NOTE_IEEPA_REVIEW).all()
+    s = json.loads((OUTPUTS / "metrics.json").read_text())["analytics"]["s122"]
+    assert s["ieepa_pending_review_entries"] == s["ieepa_pending_entries"] == int(both.liquidation_date.isna().sum())
+    # the ledger's Section 122 total splits into duty in dispute and duty on the filing-error entries
+    assert s["drawback_all"] == pytest.approx(want.sum())
+    assert s["drawback_alternative"] + s["drawback_outside_window"] == pytest.approx(s["drawback_all"])
+    assert s["drawback_outside_window"] == pytest.approx(cal.loc[~cal.in_dispute, "drawback_s122_refund"].sum())
+    out = led[(led.claim_status == "CLAIMABLE") & (led.drawback_s122_duty > 0)
+              & led.entry_number.isin(set(cal.loc[~cal.in_dispute, "entry_number"]))]
+    assert out.open_correction.all()                                     # the page says these carry the flag
 
 
 def test_outputs_reconcile(cal):

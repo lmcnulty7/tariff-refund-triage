@@ -627,7 +627,8 @@ rules (19 U.S.C. 1313(j), 19 CFR parts 190 and 182) are real and sourced.</p>
 <div class="card"><h2>Drawback by duty program and method</h2>{chart}
 <p class="note" style="margin:4px 0 0">Eligibility by program comes from <code>config/tariff_stack.yaml</code>.
 Not in these figures: {esc(tx['dbk_ieepa_excluded'])} of IEEPA duty on the designated imports (recovered through
-the refund routes) and {esc(tx['dbk_s232_excluded'])} of Section 232 duty (no unused merchandise drawback).</p></div>
+the refund routes) and {esc(tx['dbk_s232_excluded'])} of Section 232 duty (no unused merchandise drawback).
+{esc(tx['s122_drawback_split_sentence'])}</p></div>
 <div class="card side" id="sequence" aria-label="What has to happen first">
 <h2>File CAPE first</h2><div class="v">{esc(tx['dbk_cape_first'])}</div>
 <p>of claimable drawback sits on {esc(tx['dbk_cape_first_entries'])} entries that still have an IEEPA refund to
@@ -763,6 +764,7 @@ CBP to extend liquidation: the day before the scheduled liquidation date.</p></d
 <h2>Drawback instead</h2><div class="v">{esc(tx['s122_drawback_alt'])}</div>
 <p>of this duty is already on the drawback ledger ({esc(tx['s122_drawback_alt_entries'])} entries). Drawback
 returns 99% on goods exported unused, whatever the courts decide.</p>
+<p class="note" style="margin:4px 0 0">{esc(tx['s122_drawback_split_sentence'])}</p>
 <hr><h2>Court action</h2><div class="v2">{esc(tx['s122_court_earliest'])}</div>
 <p>is the earliest two-year deadline to sue, counted from the entry date. The ruling so far gave refunds only to
 importers that sued.</p>
@@ -772,8 +774,7 @@ importers that sued.</p>
 <h2>Ten entries to act on first</h2>
 <p class="note" style="margin:0 0 6px">Ranked by date, then duty. The full list is
 <code>outputs/s122_action_list.csv</code>; the sheet of entries liquidating in the next 30 days is
-<code>outputs/s122_liquidating_30d.csv</code>. {esc(tx['s122_ieepa_pending'])} of the entries also have an IEEPA
-refund pending: an accepted CAPE declaration sets liquidation 45 days out, which pulls these dates forward.</p>
+<code>outputs/s122_liquidating_30d.csv</code>. {esc(tx['s122_ieepa_sentence'])}</p>
 {top_tbl}
 </section>
 <section class="card" id="by-step" style="margin-top:14px">

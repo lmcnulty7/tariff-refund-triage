@@ -79,7 +79,9 @@ programs:
       for three importers only; stayed by the Federal Circuit on 2026-06-11 pending appeal. No refund process
       for other importers. Not sized as recoverable; the dates that keep a refund possible are in
       config/s122_rules.yaml.
-    refund_status_confidence: high
+    # medium, not high: the two trade court opinions were read from the court's site, but the stay order was read
+    # from a copy on a commentary site (config/s122_rules.yaml, status item 2026-06-11).
+    refund_status_confidence: medium
     source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b"
     legal_source_url: "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems"
     confidence: high

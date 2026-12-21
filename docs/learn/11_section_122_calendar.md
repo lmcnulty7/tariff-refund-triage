@@ -4,7 +4,7 @@ All entry data is synthetic. Figures are from the run with analysis date 2026-12
 
 ## What this module does, and what it refuses to do
 
-Where Section 122 refunds stand on 2026-12-20: the Court of International Trade held the surcharge unlawful on 2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on 2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show what can still be done to keep a possible refund alive. They do not mean a refund is due.
+Where Section 122 refunds stand, from the court documents read on 2026-12-21: the Court of International Trade held the surcharge unlawful on 2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on 2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show what can still be done to keep a possible refund alive. They do not mean a refund is due.
 
 So the module does not add Section 122 duty to any "recoverable" number. It answers a narrower question: for each entry that paid the surcharge, what can still be done, and by which day? Result: $9.9M of Section 122 duty on 1,214 entries is in dispute and none of it has liquidated yet: the first is scheduled for 2027-01-01, and 119 entries ($863K) liquidate within 30 days.
 
@@ -64,8 +64,8 @@ A protest is marked low. The deadline is firm, but the ruling came under 28 U.S.
 
 ## Links to the other modules
 
-- **Drawback:** $89K of the disputed duty is already on claimable drawback designations. That money comes back at 99% whatever the courts decide.
-- **CAPE:** 108 of these entries also have an IEEPA refund pending. An accepted CAPE declaration sets liquidation 45 days out, which moves every date on the row.
+- **Drawback:** $89K of the disputed duty is already on claimable drawback designations. That money comes back at 99% whatever the courts decide. The drawback page shows $105K for Section 122: the other $16K sits on entries charged outside the surcharge's dates, a filing error to correct before any claim.
+- **IEEPA:** 108 of the entries in dispute also carry IEEPA duty. All of them are on the "Review filing first" route, not a ready CAPE claim: the IEEPA period ended the day before the surcharge began, so IEEPA duty on an entry that owes the surcharge was filed outside its dates. If a CAPE declaration for one is accepted, CBP sets liquidation 45 days out, which moves every date on the row. A test checks that the two sets coincide.
 - **Corrections:** entries charged outside the window keep their router tool and date.
 
 ## Questions to expect
@@ -73,4 +73,4 @@ A protest is marked low. The deadline is firm, but the ruling came under 28 U.S.
 - "Is Section 122 duty refundable?" Not today for most importers. The trade court held it unlawful and ordered refunds for three plaintiffs; the appeals court stayed that. I list it as duty in dispute with the dates that keep a refund possible.
 - "Why not just protest everything?" A protest has a firm deadline but an uncertain effect here, and it only exists after liquidation. Asking for an extension of liquidation comes earlier and keeps the simplest outcome open. The list shows both dates.
 - "What would you tell a client this week?" Which entries liquidate in the next 30 days (119 entries, $863K), that the choice between extension, protest and suing is counsel's, and that surcharge charged outside its dates should be corrected now.
-- "What did you verify yourself?" Both trade court opinions and the appeals court stay order, read in full. The class action is from a news report and marked low confidence.
+- "What did you verify yourself?" Both trade court opinions, read in full from the court's own site. The appeals court stay order, also read in full, but from a copy on a commentary site, so the rules file holds it at medium confidence. The class action is from a news report and marked low confidence.

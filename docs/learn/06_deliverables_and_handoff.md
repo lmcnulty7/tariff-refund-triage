@@ -1,13 +1,13 @@
 # 06 Deliverables and handoff: `src/deliver`, `templates/`, `app/`, `exports/powerbi`, `handoff/`, `csharp/`, `src/azure_deploy`
 
-> **Dated figures.** This walkthrough was written on the 2026-11-22 run (git tag `v1-2026-11-22`). On 2026-12-20 the analysis date moved, a class-member route was added for the court order of 2026-12-18 and the drawback screen began excluding Canada and Mexico exports (DECISIONS.md D079 to D081). Figures marked 2026-11-22 below are from the earlier run; current figures are in the README and `outputs/metrics.json`.
+> **Figures and line references.** The figures in this walkthrough are from the current run (analysis date 2026-12-20, `outputs/metrics.json`), except the Azure section, which is a dated record of the 2026-11-22 dataset (DECISIONS.md D067) and says so. File and line references such as `metrics.py:47-64` were written against the 2026-11-22 code (git tag `v1-2026-11-22`) and have shifted since; use them to find the function by name. The pages added in round 2 (corrections, drawback, Section 122) are covered in walkthroughs 09 to 11.
 
 ## What this module does
 
-- Turns `outputs/` into things people read: a one-screen static summary plus a full report (plotly), a two-page Streamlit app, a client memo, a one-pager, the README, and `SOURCES.md`.
+- Turns `outputs/` into things people read: a one-screen static summary, a full report and three topic pages for corrections, drawback and Section 122 (plotly), a two-page Streamlit app, a client memo, a one-pager, the README, and `SOURCES.md`.
 - Puts plain language on everything a reader sees: company names instead of `IMP-A`, a handful of routes instead of eight path ids, short phrases instead of check ids. The data keeps the codes.
 - Exports the warehouse as a Power BI star schema (CSV and parquet) with exact expected totals, and renders build guides for Power BI, Alteryx and Power Automate.
-- Runs the pipeline on Azure for real (ADLS Gen2, Azure SQL, Data Factory, reconciled exactly to the local run) and reproduces one validation check in C# with LINQ. Fabric stays a reference layout.
+- Ran the pipeline on Azure for real on the 2026-11-22 dataset (ADLS Gen2, Azure SQL, Data Factory, reconciled exactly to that local run; the resources were deleted before the repo was published) and reproduces one validation check in C# with LINQ. Fabric stays a reference layout.
 - Every number in prose comes from `outputs/metrics.json` through templates, so docs cannot drift from the data. All entry-level data is synthetic and every deliverable says so.
 
 ## `src/common/labels.py`
@@ -30,14 +30,14 @@ Phase 3 for the importer with its own case sits under "Claim in CAPE" because th
 
 ## `src/deliver/metrics.py`
 
-**What it does.** `build()` (`metrics.py:47-64`) merges `analytics_metrics.json`, `validation_summary.json` and `refund_triage_entries.csv` into `outputs/metrics.json`, and `text_values()` (`metrics.py:67` onward) produces 270 formatted strings keyed for templates.
+**What it does.** `build()` (`metrics.py:47-64`) merges `analytics_metrics.json`, `validation_summary.json` and `refund_triage_entries.csv` into `outputs/metrics.json`, and `text_values()` (`metrics.py:67` onward) produces 492 formatted strings keyed for templates.
 
 **Key lines.**
 
-- `headline_sentence()` (`metrics.py:41-44`): "$79.2M of IEEPA duty is recoverable across three importers; $26.2M has a filing deadline within 90 days." Built once from metrics and reused by the summary report, the full report, the app, the README and the one-pager. It says "filing deadline", never "will be lost": a missed CAPE cutoff moves an entry to a protest or CIT case, it does not forfeit the money.
-- `pooled_recall` and `pooled_precision` (`metrics.py:53-54`): true positives over all planted defects (97.5%) and over all flags (99.4%). The summary's trust sentence uses these because "caught X% of planted filing errors" literally means the pooled share. The README also keeps the mean per-check figures (precision 0.996, recall 0.950); the mean weights the 18 near-duplicate parts as much as the 1,168 missed USMCA claims, so it is lower.
-- `route_*` keys (`metrics.py:103-105`) total the four routes; `cape_now_*` and `cape_p3_*` (`CAPE_NOW_PATHS`, line 22) keep the detail inside the CAPE route.
-- `usd()` (`metrics.py:26-34`): `$79.2M`, `$505K`, `$1.05B`. One formatter means the report, app, README and memo round identically.
+- `headline_sentence()` (`metrics.py:41-44`): "$79.2M of IEEPA duty is recoverable across three importers; $16.9M has a filing deadline within 90 days." Built once from metrics and reused by the summary report, the full report, the app, the README and the one-pager. It says "filing deadline", never "will be lost": a missed CAPE cutoff moves an entry to a protest or CIT case, it does not forfeit the money.
+- `pooled_recall` and `pooled_precision` (`metrics.py:53-54`): true positives over all planted defects (97.8%) and over all flags (99.4%). The summary's trust sentence uses these because "caught X% of planted filing errors" literally means the pooled share. The README also keeps the mean per-check figures (precision 0.993, recall 0.966); the mean weights the 18 near-duplicate parts as much as the 1,385 missed USMCA claims, so it is lower.
+- `route_*` keys (`metrics.py:103-105`) total the five routes (Claim in CAPE, Wait for CAPE class phase, File protest, File at CIT, Review filing first; the two fallback routes are at $0 since the class order); `cape_now_*` and `cape_p3_*` (`CAPE_NOW_PATHS`, line 22) keep the detail inside the CAPE route.
+- `usd()` (`metrics.py:26-34`): `$79.2M`, `$505K`, `$1.24B`. One formatter means the report, app, README and memo round identically. The correction figures use its `toward` argument: money to recover is rounded down and money owed or lost is rounded up (DECISIONS.md D099).
 - Per-importer keys such as `impa_cape_duty`, `impa_due90_duty` and `impa_due30_duty` feed the memo. They use `days_remaining.between(0, n)`, the same open-deadlines-only convention as the 90-day headline (`05_analytics.md`).
 - `scorecard_table` (`metrics.py:122-125`) prints check phrases, not ids.
 
@@ -59,13 +59,13 @@ Phase 3 for the importer with its own case sits under "Claim in CAPE" because th
 
 ## `src/deliver/sources.py`
 
-Merges the five topic tables in `docs/_sources/` (refunds, ieepa_ch99, domain, classification, project) into one `SOURCES.md` table (`sources.py:29-43`). `rows()` (`sources.py:14-26`) keeps any markdown table row whose second-to-last cell starts with `http`, dropping numbering and header rows. Why: four research subagents wrote their own tables in parallel without write conflicts (D006); one merged file is what a reviewer reads.
+Merges the nine topic tables in `docs/_sources/` (refunds, ieepa_ch99, domain, classification, project, tariff_stack, corrections, drawback, s122) into one `SOURCES.md` table (`sources.py:29-43`). `rows()` (`sources.py:14-26`) keeps any markdown table row whose second-to-last cell starts with `http`, dropping numbering and header rows. Why: four research subagents wrote their own tables in parallel without write conflicts (D006); one merged file is what a reviewer reads.
 
 ## `src/deliver/report.py` and `src/deliver/charts.py`
 
-**What it does.** `make report` writes two pages (D042):
+**What it does.** `make report` writes five pages. The first two are described here (D042); the corrections, drawback and Section 122 pages are in walkthroughs 09 to 11:
 
-- `reports/ieepa_refund_triage_report.html`, the one-screen summary built by `summary_page()` (`report.py:129`), in a fixed order: header with analysis date and synthetic-data notice; the headline sentence; three KPI tiles (recoverable IEEPA duty, deadline within 90 days, held up by filing errors); one chart of refund dollars by deadline month stacked by route, with "no deadline yet" ($36.4M) and "deadline passed" ($120K) as labeled totals beside it instead of bars; the top 10 actions; one trust sentence; one "also found" sentence; a footer linking README, SOURCES.md and the full report.
+- `reports/ieepa_refund_triage_report.html`, the one-screen summary built by `summary_page()` (`report.py:129`), in a fixed order: header with analysis date and synthetic-data notice; the headline sentence; three KPI tiles (recoverable IEEPA duty, deadline within 90 days, held up by filing errors); one chart of refund dollars by deadline month stacked by route, with "no deadline yet" ($62.1M) and "deadline passed" ($120K) as labeled totals beside it instead of bars; the top 10 actions; one trust sentence; one "also found" sentence; a footer linking README, SOURCES.md and the full report.
 - `reports/full_report.html`, the appendix built by `full_page()` (`report.py:238`): every chart and table that used to be on the single page (route by importer, deadline months, duty by entry month and program, scorecard, exceptions, drawback, USMCA, scenarios), with the same plain labels and the top 25 actions.
 
 **Key lines.**
@@ -90,24 +90,26 @@ Merges the five topic tables in `docs/_sources/` (refunds, ieepa_ch99, domain, c
 
 ## `src/deliver/powerbi_export.py` and `exports/powerbi/`
 
-**What it does.** Runs ten queries (`QUERIES`, `powerbi_export.py:18-38`) plus `dim_recovery_path` from the YAML rules and writes each table as CSV and parquet, then `expected_totals.json`.
+**What it does.** Runs twelve queries (`QUERIES`, `powerbi_export.py:18-38`) plus `dim_recovery_path` from the YAML rules and writes each table as CSV and parquet, then `expected_totals.json`.
 
 **The star schema.**
 
 | table | grain | rows | key |
 |---|---|---:|---|
-| `fact_entry_line` | entry line | 50,009 | `line_key`: entry number and line number joined with a pipe |
-| `fact_tariff_line` | HTS number on a line | 86,064 | `line_key` (to the line) |
+| `fact_entry_line` | entry line | 59,252 | `line_key`: entry number and line number joined with a pipe |
+| `fact_tariff_line` | HTS number on a line | 120,670 | `line_key` (to the line) |
 | `fact_refund` | entry with IEEPA duty | 3,808 | `entry_number` |
-| `dim_entry`, `dim_importer`, `dim_part`, `dim_hts`, `dim_country`, `dim_date`, `dim_recovery_path` | one row per member | 10,139 / 3 / 510 / 143 / 11 / 1,827 / 8 | natural key, or `part_key` (importer id and part number joined with a pipe) |
+| `fact_correction` | correction candidate (a line and a check) | 4,596 | `line_key` (to the line) |
+| `fact_drawback` | drawback designation (a shipment placed on an import line) | 2,985 | `line_key` (to the line) |
+| `dim_entry`, `dim_importer`, `dim_broker`, `dim_part`, `dim_hts`, `dim_country`, `dim_date`, `dim_recovery_path` | one row per member | 11,994 / 3 / 6 / 510 / 174 / 11 / 1,827 / 9 | natural key, or `part_key` (importer id and part number joined with a pipe) |
 
 **Design choices.**
 
 - **Single-column surrogate keys** (`powerbi_export.py:27`, `29`, D033): Power BI relationships join on one column, so the composite keys (entry plus line, importer plus part) are concatenated.
-- **Three facts at three grains**, matching the warehouse. `fact_tariff_line` relates to `fact_entry_line` through `line_key` because origin and importer live on the line.
+- **Three core facts at three grains**, matching the warehouse (line, tariff row, refund entry); round 2 added the correction and drawback facts at their own grains. `fact_tariff_line` relates to `fact_entry_line` through `line_key` because origin and importer live on the line.
 - **Inactive relationships** for second date roles (`fact_refund[deadline_date]`) and for `fact_tariff_line[hts_number]`, activated with `USERELATIONSHIP` inside specific measures. This is the standard answer to "role-playing dimensions" in Power BI.
 - `dim_recovery_path` carries `route`, `evaluation_order`, `action` and `source_url` (`powerbi_export.py:44-50`), so the dashboard can show why each entry got its path. `fact_refund` carries `route`, `deadline_bucket` and `issue` next to the codes.
-- `totals()` and `expected_totals()` (`powerbi_export.py:71-107`) write exact sums (total duty $190,496,458.20, IEEPA $79,209,927.04, refund by path and importer) for reconciliation. `alteryx_counts()` (`powerbi_export.py:110-135`) computes the expected row count after each Alteryx step.
+- `totals()` and `expected_totals()` (`powerbi_export.py:71-107`) write exact sums (total duty $258,474,431.28, IEEPA $79,209,927.04, refund by path and importer) for reconciliation. `alteryx_counts()` (`powerbi_export.py:110-135`) computes the expected row count after each Alteryx step.
 - Fact CSVs over 5 MB are gitignored; parquet is committed (D033).
 
 ## `handoff/`: what to practice
@@ -122,7 +124,7 @@ Merges the five topic tables in `docs/_sources/` (refunds, ieepa_ch99, domain, c
 
 ## `csharp/OriginCheck`: check V03 in C# with LINQ
 
-`make csharp` runs it (the .NET 8 SDK lives in `./.dotnet`, installed by `make dotnet`; without it the target prints a skip message). It reads the Power BI exports, not the warehouse, so it needs nothing but two CSV files, and writes `outputs/exceptions/V03_ORIGIN_MISMATCH_csharp.csv`. `tests/test_csharp.py` sorts that file and the SQL check's output the same way and requires them to be identical (621 rows).
+`make csharp` runs it (the .NET 8 SDK lives in `./.dotnet`, installed by `make dotnet`; without it the target prints a skip message). It reads the Power BI exports, not the warehouse, so it needs nothing but two CSV files, and writes `outputs/exceptions/V03_ORIGIN_MISMATCH_csharp.csv`. `tests/test_csharp.py` sorts that file and the SQL check's output the same way and requires them to be identical (782 rows).
 
 The query, `csharp/OriginCheck/Program.cs:15-41`, line by line:
 
@@ -164,5 +166,5 @@ Below the query: write the CSV (quoting any field with a comma), then print coun
 ## Try it yourself
 
 1. Add `{{not_a_key}}` to `templates/one_pager.tmpl.md` and run `make docs`. Read the `KeyError`, then remove it.
-2. In Power BI, build `Refund Duty` and `Due Within 90 Days`, then compare the card with the README headline ($26.2M). They should match: both now count only open deadlines (0 to 90 days). Then add a `Deadline Passed` measure (`days_remaining < 0`) and check it against bucket 6 ($120K on 52 entries).
+2. In Power BI, build `Refund Duty` and `Due Within 90 Days`, then compare the card with the README headline ($16.9M). They should match: both now count only open deadlines (0 to 90 days). Then add a `Deadline Passed` measure (`days_remaining < 0`) and check it against bucket 6 ($120K on 52 entries).
 3. Change the threshold in the Power Automate settings list to $100,000 and predict the new item count with a one-line pandas query on `outputs/refund_triage_entries.csv` before testing the flow.

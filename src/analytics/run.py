@@ -120,7 +120,8 @@ def main() -> dict:
 
     # 7. Section 122 refund-preservation calendar (after the router and the ledger: it reads both)
     srules = s122_calendar.load_rules()
-    scal = s122_calendar.build(entries, cand, m, set(t.entry_number), brokers, as_of, srules)
+    ieepa_review = set(t.loc[t.path_id == "REVIEW_OUTSIDE_WINDOW", "entry_number"])   # IEEPA line is itself a filing error
+    scal = s122_calendar.build(entries, cand, m, set(t.entry_number), brokers, as_of, srules, ieepa_review=ieepa_review)
     sact = s122_calendar.action_list(scal)
     ssoon = s122_calendar.liquidating_soon(scal, as_of, 30)
     _save(con, scal, "s122_calendar", "s122_calendar.csv")
@@ -142,7 +143,7 @@ def main() -> dict:
     metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
     metrics["corrections"] = corrections_metrics(cand, cact)
     metrics["drawback"] = drawback_metrics(m, unplaced, exports, drules, dbridge, dorders, dgaps, dprog, dcal)
-    metrics["s122"] = s122_metrics(scal, ssoon, as_of)
+    metrics["s122"] = s122_metrics(scal, ssoon, as_of, ieepa_review)
     metrics["headline"]["drawback_estimate"] = metrics["drawback"]["claimable"]
     metrics["headline"]["drawback_exports_total"] = int(len(exports))
     metrics["duty_by_program"] = by_prog.groupby("duty_program").duty.sum().round(2).to_dict()
@@ -157,10 +158,14 @@ def main() -> dict:
     return metrics
 
 
-def s122_metrics(cal: pd.DataFrame, soon: pd.DataFrame, as_of: date) -> dict:
-    """Totals for the Section 122 page. "In dispute" is surcharge paid inside its window; the rest is filing error."""
+def s122_metrics(cal: pd.DataFrame, soon: pd.DataFrame, as_of: date, ieepa_review: set[str] | None = None) -> dict:
+    """Totals for the Section 122 page. "In dispute" is surcharge paid inside its window; the rest is filing error.
+
+    ieepa_review: entries whose IEEPA duty line is itself a filing error (the "Review filing first" route)."""
+    ieepa_review = ieepa_review or set()
     d, err = cal[cal.in_dispute], cal[~cal.in_dispute]
     open_ = d[d.liquidation_date.isna()]
+    pending = d.ieepa_refund_pending & d.liquidation_date.isna()
     days_to_liq = open_.scheduled_liquidation_date.map(lambda x: (x - as_of).days)
 
     def within(n):
@@ -189,7 +194,11 @@ def s122_metrics(cal: pd.DataFrame, soon: pd.DataFrame, as_of: date) -> dict:
         "earliest_court_deadline": str(d.court_action_deadline_date.min()) if len(d) else "",
         "drawback_alternative": float(d.drawback_s122_refund.sum()),
         "drawback_alternative_entries": int((d.drawback_s122_refund > 0).sum()),
-        "ieepa_pending_entries": int((d.ieepa_refund_pending & d.liquidation_date.isna()).sum()),
+        # the drawback ledger's Section 122 total also covers surcharge on the filing-error entries
+        "drawback_all": float(cal.drawback_s122_refund.sum()),
+        "drawback_outside_window": float(err.drawback_s122_refund.sum()),
+        "ieepa_pending_entries": int(pending.sum()),
+        "ieepa_pending_review_entries": int((pending & d.entry_number.isin(ieepa_review)).sum()),
         "sheet_rows": int(len(soon)),
         "by_step": by_step.to_dict("records"), "by_importer": by_importer.to_dict("records"),
         "by_month": s122_calendar.by_month(cal).to_dict("records"),
@@ -267,10 +276,15 @@ def corrections_metrics(c: pd.DataFrame, a: pd.DataFrame) -> dict:
         "open_lines": int(len(open_)), "open_entries": int(open_.entry_number.nunique()),
         "overpaid_open": float(over.duty_impact.sum()), "overpaid_open_lines": int(len(over)),
         "underpaid_open": float(-under.duty_impact.sum()), "underpaid_open_lines": int(len(under)),
+        # the open lines split three ways: duty changes; a correction with no duty change; nothing left to file
+        "dollar_open_lines": int(len(over) + len(under)),
+        "fix_at_source_lines": int(open_.tool.eq("FIX_AT_SOURCE").sum()),
+        "no_duty_open_lines": int(len(open_) - len(over) - len(under) - open_.tool.eq("FIX_AT_SOURCE").sum()),
         "closed_overpaid": float(closed[closed.duty_impact > 0].duty_impact.sum()), "closed_lines": int(len(closed)),
         "psc_lines": int(len(psc)), "psc_entries": int(psc.entry_number.nunique()),
         "psc_30d_lines": int(len(psc30)), "psc_30d_duty": float(psc30.duty_impact.abs().sum()),
         "due_30d_lines": int(len(due30)), "due_30d_duty": float(due30.duty_impact.abs().sum()),
+        "due_30d_dollar_lines": int(due30.duty_impact.ne(0).sum()),
         "psc_before_cape_lines": int(a.note.str.contains("CAPE", na=False).sum()),
         "by_tool": by_tool.to_dict("records"), "by_broker": by_broker.to_dict("records"),
     }

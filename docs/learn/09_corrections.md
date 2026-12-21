@@ -4,7 +4,9 @@ All entry data is synthetic and the brokers are fictional. Figures are from the 
 
 ## What this module does
 
-The validation checks say "this line is wrong". The router says what to do about it: how many dollars the error moves and in which direction, which tool can still fix it, who has to act, and by which day. Result: $1.8M of overpaid duty can still be recovered and $1.8M of underpaid duty still has to be put right, on 3,369 entry lines; 153 of them have a filing deadline within 30 days. $1.7M of overpaid duty on 1,227 lines can no longer be recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended.
+The validation checks say "this line is wrong". The router says what to do about it: how many dollars the error moves and in which direction, which tool can still fix it, who has to act, and by which day. Result: $1.78M of overpaid duty can still be recovered and $1.85M of underpaid duty still has to be put right, on 1,662 entry lines. Another 514 lines need a correction that changes no duty, and 1,193 can no longer be corrected on the entry and are fixed at source. 153 lines have a filing deadline within 30 days, 109 of them with duty at stake. $1.70M of overpaid duty on 1,227 lines can no longer be recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended.
+
+How the dollars are rounded: money to recover is rounded down and money owed or lost is rounded up, so no figure on the page flatters the result (`usd(..., toward=...)` in `src/deliver/metrics.py`).
 
 ## Files
 
@@ -42,7 +44,7 @@ Each tool carries an owner in the rules file: the broker files a PSC and the imp
 
 ## Two brokers per importer
 
-Each importer uses one broker for land-border entries and one for ocean entries, assigned from the port with no random draw. That makes the request sheet (`psc_requests_by_broker.csv`) and the error-rate table meaningful: the land-border brokers show about 100 missed USMCA claims per 1,000 lines, because that is where USMCA goods enter. The finding is a property of the synthetic setup, but it is the kind of table that tells a client which broker instruction to fix.
+Each importer uses one broker for land-border entries and one for ocean entries, assigned from the port with no random draw. That makes the request sheet (`psc_requests_by_broker.csv`) and the error-rate table meaningful: the three land-border brokers show 100, 98 and 63 missed USMCA claims per 1,000 lines, and the ocean brokers none, because the land border is where USMCA goods enter. The finding is a property of the synthetic setup, but it is the kind of table that tells a client which broker instruction to fix.
 
 ## What stays out, and why
 

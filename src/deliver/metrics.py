@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 
 import pandas as pd
 import yaml
@@ -26,15 +27,26 @@ ROUTE_KEYS = [("cape", ROUTE_CAPE), ("class", ROUTE_CLASS), ("protest", ROUTE_PR
               ("review", ROUTE_REVIEW)]
 
 
-def usd(x: float, digits: int = 1) -> str:
+def usd(x: float, digits: int = 1, toward: str | None = None) -> str:
+    """Short dollar text. toward="down" or "up" rounds in that direction at the precision shown, for figures that
+    must not be rounded in the reader's favour (money to recover goes down, money owed or lost goes up)."""
     x = float(x)
-    if abs(x) >= 1e9:
-        return f"${x / 1e9:,.2f}B"
-    if abs(x) >= 1e6:
-        return f"${x / 1e6:,.{digits}f}M"
-    if abs(x) >= 1e3:
-        return f"${x / 1e3:,.0f}K"
-    return f"${x:,.0f}"
+    unit, suffix, nd = ((1e9, "B", 2) if abs(x) >= 1e9 else (1e6, "M", digits) if abs(x) >= 1e6
+                        else (1e3, "K", 0) if abs(x) >= 1e3 else (1.0, "", 0))
+    v = x / unit
+    if toward:
+        step = 10 ** nd
+        scaled = round(v * step, 6)                  # 6 places absorb binary noise before the directed rounding
+        v = (math.floor(scaled) if toward == "down" else math.ceil(scaled)) / step
+    return f"${v:,.{nd}f}{suffix}"
+
+
+def usd_down(x: float, digits: int = 1) -> str:
+    return usd(x, digits, "down")
+
+
+def usd_up(x: float, digits: int = 1) -> str:
+    return usd(x, digits, "up")
 
 
 def pct(x: float, digits: int = 0) -> str:
@@ -163,9 +175,12 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     c = a["corrections"]
     out.update({
         "corr_candidates": f"{c['candidates']:,}", "corr_open_lines": f"{c['open_lines']:,}",
-        "corr_open_entries": f"{c['open_entries']:,}", "corr_overpaid": usd(c["overpaid_open"]),
-        "corr_overpaid_lines": f"{c['overpaid_open_lines']:,}", "corr_underpaid": usd(c["underpaid_open"]),
-        "corr_underpaid_lines": f"{c['underpaid_open_lines']:,}", "corr_closed_overpaid": usd(c["closed_overpaid"]),
+        "corr_open_entries": f"{c['open_entries']:,}", "corr_overpaid": usd_down(c["overpaid_open"], 2),
+        "corr_overpaid_lines": f"{c['overpaid_open_lines']:,}", "corr_underpaid": usd_up(c["underpaid_open"], 2),
+        "corr_underpaid_lines": f"{c['underpaid_open_lines']:,}", "corr_closed_overpaid": usd_up(c["closed_overpaid"], 2),
+        "corr_dollar_lines": f"{c['dollar_open_lines']:,}", "corr_no_duty_lines": f"{c['no_duty_open_lines']:,}",
+        "corr_fix_at_source_lines": f"{c['fix_at_source_lines']:,}",
+        "corr_due30_dollar_lines": f"{c['due_30d_dollar_lines']:,}",
         "corr_closed_lines": f"{c['closed_lines']:,}", "corr_psc_lines": f"{c['psc_lines']:,}",
         "corr_psc_entries": f"{c['psc_entries']:,}", "corr_psc_30d_lines": f"{c['psc_30d_lines']:,}",
         "corr_due30_lines": f"{c['due_30d_lines']:,}", "corr_due30_duty": usd(c["due_30d_duty"]),
@@ -173,8 +188,11 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     })
     out["corr_headline_sentence"] = (
         f"{out['corr_overpaid']} of overpaid duty can still be recovered and {out['corr_underpaid']} of underpaid "
-        f"duty still has to be put right, on {out['corr_open_lines']} entry lines; {out['corr_due30_lines']} of them "
-        f"have a filing deadline within 30 days.")
+        f"duty still has to be put right, on {out['corr_dollar_lines']} entry lines. Another "
+        f"{out['corr_no_duty_lines']} lines need a correction that changes no duty, and "
+        f"{out['corr_fix_at_source_lines']} can no longer be corrected on the entry and are fixed at source. "
+        f"{out['corr_due30_lines']} lines have a filing deadline within 30 days, {out['corr_due30_dollar_lines']} of "
+        f"them with duty at stake.")
     out["corr_closed_sentence"] = (
         f"{out['corr_closed_overpaid']} of overpaid duty on {out['corr_closed_lines']} lines can no longer be "
         f"recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended.")
@@ -182,14 +200,16 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     bt = {r["tool"]: r for r in c["by_tool"]}
     out["corr_by_tool_table"] = "\n".join(
         ["| Tool | Lines | Overpaid, to recover | Underpaid, owed | Earliest deadline |", "|---|---:|---:|---:|---|"]
-        + [f"| {bt[k]['tool_label']} | {bt[k]['lines']:,} | {usd(bt[k]['overpaid'])} | {usd(bt[k]['underpaid'])} | "
+        # recoverable overpayments are rounded down; on the Closed row the overpayment is lost, so it is rounded up
+        + [f"| {bt[k]['tool_label']} | {bt[k]['lines']:,} | "
+           f"{(usd_up if k == 'CLOSED' else usd_down)(bt[k]['overpaid'])} | {usd_up(bt[k]['underpaid'])} | "
            f"{bt[k]['earliest_deadline'] if isinstance(bt[k]['earliest_deadline'], str) else 'none'} |"
            for k in tools if k in bt])
     out["corr_by_broker_table"] = "\n".join(
         ["| Broker (fictional) | Open candidates | PSC lines | Overpaid | Underpaid | Due within 30 days |",
          "|---|---:|---:|---:|---:|---:|"]
-        + [f"| {r['broker_name']} | {r['candidates']:,} | {r['psc_lines']:,} | {usd(r['overpaid'])} | "
-           f"{usd(r['underpaid'])} | {r['due_30d']:,} |" for r in c["by_broker"]])
+        + [f"| {r['broker_name']} | {r['candidates']:,} | {r['psc_lines']:,} | {usd_down(r['overpaid'])} | "
+           f"{usd_up(r['underpaid'])} | {r['due_30d']:,} |" for r in c["by_broker"]])
     # drawback claim ledger (config/drawback_rules.yaml): what is claimable, by which method, and what stands in the way
     d = a["drawback"]
     drules = yaml.safe_load((CONFIG / "drawback_rules.yaml").read_text())
@@ -256,7 +276,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     # Section 122 refund-preservation calendar (config/s122_rules.yaml): dates, not a refund estimate
     s = a["s122"]
     srules = yaml.safe_load((CONFIG / "s122_rules.yaml").read_text())
-    out["s122_status_note"] = " ".join(srules["status"]["reader_note"].split()).format(as_of=out["as_of"])
+    out["s122_status_note"] = " ".join(srules["status"]["reader_note"].split()).format(as_read=srules["as_read_date"])
     out["s122_limits_note"] = " ".join(srules["limits_note"].split())
     out.update({
         "s122_in_dispute": usd(s["in_dispute_duty"]), "s122_in_dispute_entries": f"{s['in_dispute_entries']:,}",
@@ -268,6 +288,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         "s122_drawback_alt": usd(s["drawback_alternative"]),
         "s122_drawback_alt_entries": f"{s['drawback_alternative_entries']:,}",
         "s122_ieepa_pending": f"{s['ieepa_pending_entries']:,}",
+        "s122_drawback_all": usd(s["drawback_all"]), "s122_drawback_outside": usd(s["drawback_outside_window"]),
         "s122_liquidated": f"{s['liquidated_in_dispute_entries']:,}",
     })
     none_yet = ("none of it has liquidated yet" if s["liquidated_in_dispute_entries"] == 0
@@ -276,6 +297,19 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         f"{out['s122_in_dispute']} of Section 122 duty on {out['s122_in_dispute_entries']} entries is in dispute and "
         f"{none_yet}: the first is scheduled for {out['s122_first_scheduled']}, and {out['s122_liq30_entries']} entries "
         f"({out['s122_liq30_duty']}) liquidate within 30 days.")
+    # one sentence for both pages, so the drawback page's Section 122 figure and this page's agree in words
+    out["s122_drawback_split_sentence"] = (
+        f"The drawback ledger holds {out['s122_drawback_all']} of Section 122 duty in claimable designations: "
+        f"{out['s122_drawback_alt']} is duty in dispute, and {out['s122_drawback_outside']} sits on entries charged "
+        f"outside the surcharge's dates, a filing error to correct before any claim (those designations carry the "
+        f"open-correction flag).")
+    n_pend, n_rev = s["ieepa_pending_entries"], s["ieepa_pending_review_entries"]
+    share = "All of them are" if n_rev == n_pend else f"{n_rev:,} of them are"
+    out["s122_ieepa_sentence"] = "" if n_pend == 0 else (
+        f"{n_pend:,} of the entries in dispute also carry IEEPA duty. {share} on the \"Review filing first\" route, "
+        f"not a ready CAPE claim: the IEEPA period ended the day before the surcharge began, so IEEPA duty on an "
+        f"entry that owes the surcharge was filed outside its dates. If a CAPE declaration for one is accepted, CBP "
+        f"sets liquidation 45 days out, which pulls the dates on its row forward.")
     out["s122_outside_sentence"] = (
         f"A further {out['s122_outside']} on {out['s122_outside_entries']} entries was charged outside the surcharge's "
         f"dates. That is a filing error, never owed, and the correction router already lists it.")
@@ -350,14 +384,15 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     for imp in ("IMP-A", "IMP-B", "IMP-C"):
         k, ci = imp[-1].lower(), cc[cc.importer_id == imp]
         op = ci[ci.tool != "CLOSED"]
-        out[f"imp{k}_corr_overpaid"] = usd(op[op.duty_impact > 0].duty_impact.sum())
-        out[f"imp{k}_corr_underpaid"] = usd(-op[op.duty_impact < 0].duty_impact.sum())
+        out[f"imp{k}_corr_overpaid"] = usd_down(op[op.duty_impact > 0].duty_impact.sum())
+        out[f"imp{k}_corr_underpaid"] = usd_up(-op[op.duty_impact < 0].duty_impact.sum())
         out[f"imp{k}_corr_open_lines"] = f"{len(op):,}"
+        out[f"imp{k}_corr_dollar_lines"] = f"{int(op.duty_impact.ne(0).sum()):,}"
         out[f"imp{k}_corr_psc_lines"] = f"{int((op.tool == 'PSC').sum()):,}"
         out[f"imp{k}_corr_due30_lines"] = f"{int(op.days_remaining.between(0, 30).sum()):,}"
-        out[f"imp{k}_corr_1520d"] = usd(op[op.tool == "CLAIM_1520D"].duty_impact.sum())
-        out[f"imp{k}_corr_prior_disclosure"] = usd(-op[(op.tool == "PRIOR_DISCLOSURE")].duty_impact.sum())
-        out[f"imp{k}_corr_closed"] = usd(ci[(ci.tool == "CLOSED") & (ci.duty_impact > 0)].duty_impact.sum())
+        out[f"imp{k}_corr_1520d"] = usd_down(op[op.tool == "CLAIM_1520D"].duty_impact.sum())
+        out[f"imp{k}_corr_prior_disclosure"] = usd_up(-op[(op.tool == "PRIOR_DISCLOSURE")].duty_impact.sum())
+        out[f"imp{k}_corr_closed"] = usd_up(ci[(ci.tool == "CLOSED") & (ci.duty_impact > 0)].duty_impact.sum())
     exc_dir = OUTPUTS / "exceptions"
     for f in sorted(exc_dir.glob("*.csv")):
         e = pd.read_csv(f)

@@ -9,11 +9,13 @@ windows:
   protest_days_after_liquidation: {file: "correction_rules.yaml", key: "windows.protest_days_after_liquidation.value"}
   court_action_years: {file: "refund_rules.yaml", key: "timelines.cit_1581i_limitations_years.value"}
 
-# Where things stand, oldest first. reader_note is the sentence the pages show; {as_of} is the analysis date.
+# Where things stand, oldest first. reader_note is the sentence the pages show; {as_read} is as_read_date above,
+# the day the documents were read, which can be later than the analysis date of the entry data.
 status:
   reader_note: >-
-    Where Section 122 refunds stand on {as_of}: the Court of International Trade held the surcharge unlawful on
-    2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on
+    Where Section 122 refunds stand, from the court documents read on {as_read}: the Court of International
+    Trade held the surcharge unlawful on 2026-05-07, but ordered refunds for three importers only, and the
+    Federal Circuit stayed that judgment on
     2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show
     what can still be done to keep a possible refund alive. They do not mean a refund is due.
   items:
@@ -45,7 +47,11 @@ status:
         finding the government likely to succeed. It names two follow-on suits filed in May 2026.
       source: "Federal Circuit order of 2026-06-11 (copy cached in data/raw/s122/)"
       source_url: "https://reason.com/wp-content/uploads/2026/06/Federal-Circuit-Section-122-Stay-Order-1.pdf"
-      confidence: high
+      confidence: medium
+      confidence_note: >-
+        The text read is the filed order, but the copy comes from a commentary site, not from the court; the
+        court's own site was not searched for it. Medium until it is checked against the court's copy. The
+        temporary stay of 2026-05-12 is recorded in CIT Slip Op. 26-53 (high).
     - date: "2026-07-23"
       what: "Last full day of the surcharge (config/tariff_stack.yaml, SECTION_122 window)."
       source: "config/tariff_stack.yaml"
