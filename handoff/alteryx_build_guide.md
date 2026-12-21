@@ -28,7 +28,7 @@ Tip: if your Alteryx version cannot read parquet, run once in Python: `python -c
 | 18 | Formula | `route` and `deadline_bucket`, see expressions below | 3,808 |
 | 19 | Sort + Record ID + Output Data | sort by `deadline_bucket` ascending, then `ieepa_duty` descending; Record ID as `rank`; write `ieepa_action_list.xlsx` | 3,808 |
 
-Liquidated entries among the 3,808: 3,024.
+Liquidated entries among the 3,808: 3,316.
 
 ### Step 15 expression (first match wins, same order as `config/refund_rules.yaml`)
 
@@ -38,8 +38,7 @@ ELSEIF [liquidation_status] IN ("UNLIQUIDATED","EXTENDED","SUSPENDED") THEN "CAP
 ELSEIF [days_since_liq] <= 80 AND ![protest_filed] THEN "CAPE_PHASE_1_RECENT_LIQ"
 ELSEIF [days_since_liq] <= 80 AND [protest_filed] THEN "CAPE_AFTER_PROTEST_WITHDRAWAL"
 ELSEIF [cit_action_filed] THEN "CAPE_PHASE_3_CIT_PLAINTIFF"
-ELSEIF [days_since_liq] <= 180 AND ![protest_filed] THEN "PROTEST"
-ELSE "CIT_LITIGATION"
+ELSE "CLASS_MEMBER_CAPE_PHASE_3"
 ENDIF
 ```
 
@@ -47,8 +46,6 @@ ENDIF
 
 ```
 IF [path_id] IN ("CAPE_PHASE_1_RECENT_LIQ","CAPE_AFTER_PROTEST_WITHDRAWAL") THEN DateTimeAdd([liquidation_date],80,"days")
-ELSEIF [path_id] = "PROTEST" THEN DateTimeAdd([liquidation_date],180,"days")
-ELSEIF [path_id] = "CIT_LITIGATION" THEN DateTimeAdd([entry_date],730,"days")
 ELSEIF [path_id] = "REVIEW_OUTSIDE_WINDOW" AND !IsNull([liquidation_date]) THEN DateTimeAdd([liquidation_date],180,"days")
 ELSE Null()
 ENDIF
@@ -61,8 +58,7 @@ The ranking is deadline first, dollars second: an entry due tomorrow must never 
 ```
 route:
 IF StartsWith([path_id], "CAPE") THEN "Claim in CAPE"
-ELSEIF [path_id] = "PROTEST" THEN "File protest"
-ELSEIF [path_id] = "CIT_LITIGATION" THEN "File at CIT"
+ELSEIF [path_id] = "CLASS_MEMBER_CAPE_PHASE_3" THEN "Wait for CAPE class phase"
 ELSE "Review filing first"
 ENDIF
 
@@ -82,12 +78,11 @@ The top rows of the output must match `outputs/refund_action_list.csv` (same `ra
 
 | path_id | entries | IEEPA duty |
 |---|---:|---:|
-| CAPE_AFTER_PROTEST_WITHDRAWAL | 13 | 193,193.90 |
-| CAPE_PHASE_1 | 661 | 13,931,117.83 |
-| CAPE_PHASE_1_RECENT_LIQ | 731 | 16,169,090.65 |
-| CAPE_PHASE_3_CIT_PLAINTIFF | 841 | 22,088,386.51 |
-| CIT_LITIGATION | 870 | 16,346,141.35 |
-| PROTEST | 515 | 9,976,673.65 |
+| CAPE_AFTER_PROTEST_WITHDRAWAL | 20 | 311,378.37 |
+| CAPE_PHASE_1 | 373 | 7,631,621.97 |
+| CAPE_PHASE_1_RECENT_LIQ | 744 | 16,616,098.44 |
+| CAPE_PHASE_3_CIT_PLAINTIFF | 958 | 24,943,032.38 |
+| CLASS_MEMBER_CAPE_PHASE_3 | 1,536 | 29,202,472.73 |
 | REVIEW_OUTSIDE_WINDOW | 177 | 505,323.15 |
 
 These match `outputs/refund_summary.csv` summed over importers. If they do not: check step 6 (duplicate headings inflate duty), the String type on HTS fields, and that `protest_filed` and `cit_action_filed` are Boolean.

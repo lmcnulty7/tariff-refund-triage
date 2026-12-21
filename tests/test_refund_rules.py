@@ -3,9 +3,18 @@ from datetime import date
 
 import pandas as pd
 
-from analytics.refund_triage import BUCKET_ORDER, action_list, assign_path, deadline_bucket, load_rules
+from analytics.refund_triage import (
+    BUCKET_ORDER,
+    CLASS_RULE,
+    action_list,
+    assign_path,
+    deadline_bucket,
+    load_rules,
+    what_moved,
+)
 
 RULES = load_rules()
+BEFORE_ORDER = load_rules(disable=(CLASS_RULE,))  # the rules as they stood before the 2026-12-18 class order
 
 
 def entry(**kw):
@@ -32,11 +41,33 @@ def test_recent_liquidation_cape_deadline():
     assert (dl - date.fromisoformat(RULES["as_of_date"])).days == 50
 
 
-def test_protest_then_litigation():
-    assert assign_path(liq(120), RULES)[0]["id"] == "PROTEST"
-    r, dl = assign_path(liq(200), RULES)
+def test_class_member_past_80_days():
+    """Since the 2026-12-18 order a class member liquidated more than 80 days ago waits for CAPE, with no deadline."""
+    for e in (liq(81), liq(120), liq(200), liq(120, protest_filed=True)):
+        r, dl = assign_path(e, RULES)
+        assert r["id"] == CLASS_RULE and dl is None
+    assert assign_path(liq(80), RULES)[0]["id"] == "CAPE_PHASE_1_RECENT_LIQ"          # still inside CAPE Phase 1
+    assert assign_path(liq(120, cit_action_filed=True), RULES)[0]["id"] == "CAPE_PHASE_3_CIT_PLAINTIFF"  # not a class member
+
+
+def test_protest_then_litigation_is_the_fallback():
+    """With the class rule switched off the routing is what it was before the order."""
+    assert CLASS_RULE not in [r["id"] for r in BEFORE_ORDER["recovery_paths"]]
+    assert assign_path(liq(120), BEFORE_ORDER)[0]["id"] == "PROTEST"
+    r, dl = assign_path(liq(200), BEFORE_ORDER)
     assert r["id"] == "CIT_LITIGATION" and dl == date(2027, 9, 1)
-    assert assign_path(liq(120, protest_filed=True), RULES)[0]["id"] == "CIT_LITIGATION"
+    assert assign_path(liq(120, protest_filed=True), BEFORE_ORDER)[0]["id"] == "CIT_LITIGATION"
+
+
+def test_what_moved_keeps_every_entry_and_dollar():
+    before = pd.DataFrame({"entry_number": ["a", "b", "c"], "route": ["File protest", "File at CIT", "Claim in CAPE"],
+                           "ieepa_duty": [10.0, 20.0, 5.0]})
+    after = pd.DataFrame({"entry_number": ["a", "b", "c"],
+                          "route": ["Wait for CAPE class phase", "Wait for CAPE class phase", "Claim in CAPE"]})
+    w = what_moved(before, after)
+    assert w.entries.sum() == 3 and w.ieepa_duty.sum() == 35.0
+    moved = w[w.route_before != w.route_after]
+    assert set(moved.route_before) == {"File protest", "File at CIT"} and moved.ieepa_duty.sum() == 30.0
 
 
 def test_cit_plaintiff_phase3():

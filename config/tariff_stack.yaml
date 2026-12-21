@@ -1,0 +1,202 @@
+# The 2026 duty stack: every additional-duty program modeled on top of the column 1 (base) duty.
+# Researched 2026-12-20 from the primary documents cached in data/raw/tariff_stack/ (index in its README.md);
+# notes in data/reference/stack_notes.md; sources listed in docs/_sources/tariff_stack.md.
+#
+# How to read a program:
+#   window       first and last entry date the program applies (inclusive; null end = still in force)
+#   duty         the heading and rate charged, by country tier
+#   all_in_caps  "net of column 1" tiers: if the column 1 rate is below cap_pct the additional duty is
+#                cap_pct minus the column 1 rate (heading_below); at or above it the duty is zero and the
+#                zero-duty heading is filed (heading_at_or_above)
+#   exemptions   tested in order; the first that matches replaces the duty with a zero-duty filing heading
+#                when: s232_goods      the line carries a Section 232 heading listed for that exemption
+#                      annex_list      the product is on the program's annex list (data/reference/stack_scope.csv)
+#                      usmca_duty_free product of Canada or Mexico entered free of duty under USMCA (SPI "S")
+# Section 232 is not a country program: it is decided by product (stack_scope.csv) and sits in its own block.
+# Every rule carries source_url and confidence; tests/test_stack_reference.py fails if one is missing or if a
+# heading here cannot be found in the cached source it cites.
+version: 1
+verification_note: >-
+  The USITC HTS API returned HTTP 403 to this project on 2026-12-20, so these headings are verified against
+  the CBP CSMS message and Federal Register document that announce them (cached), not against the live HTS.
+  data/reference/stack_ch99.csv records the document each heading was found in.
+
+# Order of Chapter 99 rows on an entry line. CBP: Chapter 99 additional duties, then trade remedies in the
+# order Section 301, Section 122, Section 232, then the Chapter 1 to 97 number (CSMS 67844987; CSMS 69668138
+# lists 301, 338, 232, 201 after Section 122 expired). IEEPA keeps its place from round 1.
+reporting_order: [SECTION_301_CN, SECTION_301_BR, SECTION_301_FL, IEEPA, SECTION_122, SECTION_232_AUTO_PARTS, SECTION_232_METALS]
+reporting_order_source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4270d2a"
+
+eu_member_states: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE]
+
+programs:
+  - id: IEEPA
+    label: "IEEPA duties (fentanyl, reciprocal, Brazil, India)"
+    rates_file: config/ieepa_synth_schedule.csv      # unchanged from round 1; src/synth/schedule.py reads it
+    window: {start: "2025-02-04", end: "2026-02-23"}
+    drawback_eligible: false
+    drawback_note: "Recovered through the refund routes; fentanyl orders bar drawback (DECISIONS.md D026)."
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b11c9"
+    confidence: high
+
+  - id: SECTION_301_CN
+    label: "Section 301, China (Lists 1 to 4A)"
+    window: {start: null, end: null}
+    countries: [CN]
+    # Simplified by HTS chapter, as in round 1 (DECISIONS.md D013): list membership is not looked up per code.
+    duty_by_chapter:
+      default: {heading: "9903.88.03", rate_pct: 25}
+      "84": {heading: "9903.88.01", rate_pct: 25}
+      "85": {heading: "9903.88.01", rate_pct: 25}
+      "61": {heading: "9903.88.15", rate_pct: 7.5}
+      "62": {heading: "9903.88.15", rate_pct: 7.5}
+      "64": {heading: "9903.88.15", rate_pct: 7.5}
+      "42": {heading: "9903.88.15", rate_pct: 7.5}
+      "65": {heading: "9903.88.15", rate_pct: 7.5}
+      "95": null
+    stacks_with_section_232: true
+    drawback_eligible: true
+    source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/section-301-trade-remedies/faqs"
+    confidence: medium
+    note: "Chapter-level simplification carried over from round 1; rates and headings were verified then."
+
+  - id: SECTION_122
+    label: "Section 122 temporary import surcharge"
+    window: {start: "2026-02-24", end: "2026-07-23"}
+    window_note: "12:01 a.m. EST 2026-02-24 through 12:01 a.m. EDT 2026-07-24, so 2026-07-23 is the last full day."
+    duty: {heading: "9903.03.01", rate_pct: 10, countries: ALL}
+    exemptions:
+      - {when: annex_list, heading: "9903.03.03", scope_column: exempt_s122,
+         note: "Products listed in U.S. note 2(aa)(ii) (Annex II of Proclamation 11012)."}
+      - {when: s232_goods, heading: "9903.03.06",
+         note: "The surcharge does not apply in addition to a Section 232 tariff. Where Section 232 covers only part of the value (the pre-April 2026 metals headings), the surcharge applies to the rest; that split is not modeled."}
+      - {when: usmca_duty_free, countries: [CA], heading: "9903.03.07"}
+      - {when: usmca_duty_free, countries: [MX], heading: "9903.03.08"}
+    not_modeled: ["9903.03.02 in transit", "9903.03.04 agricultural and religious items", "9903.03.05 civil aircraft", "9903.03.09 CAFTA-DR textiles", "9903.03.10 donations", "9903.03.11 informational materials", "Chapter 98"]
+    drawback_eligible: true
+    refund_status: >-
+      Under challenge: the Court of International Trade held the surcharge unlawful for named plaintiffs
+      (reported for 2026-05-07, stayed on appeal; not yet read from the opinion). No refund process for
+      other importers. Recorded as a watch item, not sized as recoverable.
+    refund_status_confidence: low
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b"
+    legal_source_url: "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems"
+    confidence: high
+
+  - id: SECTION_301_BR
+    label: "Section 301, Brazil"
+    window: {start: "2026-07-22", end: null}
+    duty: {heading: "9903.05.01", rate_pct: 25, countries: [BR]}
+    exemptions:
+      - {when: annex_list, heading: "9903.05.03", scope_column: exempt_s301_br}
+      - {when: s232_goods, heading: "9903.05.07"}
+    not_modeled: ["9903.05.02 in transit", "9903.05.04 agricultural and religious items", "9903.05.05 civil aircraft", "9903.05.06 pharmaceutical use", "9903.05.08 donations", "9903.05.09 informational materials", "Chapter 98"]
+    stacks_with: [SECTION_301_FL]
+    stacks_note: "Each notice says its products stay subject to other duties; neither exempts the other."
+    drawback_eligible: true
+    drawback_source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42582e3"
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42178c8"
+    legal_source_url: "https://www.federalregister.gov/documents/2026/07/20/2026-14542/notice-of-action-brazils-acts-policies-and-practices-related-to-digital-trade-and-electronic-payment"
+    confidence: high
+
+  - id: SECTION_301_FL
+    label: "Section 301, forced labor (60 economies)"
+    window: {start: "2026-07-24", end: null}
+    tiers:
+      flat_10:
+        rate_pct: 10
+        headings: {AR: "9903.05.22", BD: "9903.05.26", KH: "9903.05.28", CA: "9903.05.29", EC: "9903.05.35",
+                   SV: "9903.05.37", GT: "9903.05.40", HN: "9903.05.42", IN: "9903.05.44", ID: "9903.05.45",
+                   JO: "9903.05.50", MY: "9903.05.54", MX: "9903.05.55", PK: "9903.05.62", LK: "9903.05.72",
+                   TT: "9903.05.78", GB: "9903.05.81"}
+      flat_12_5:
+        rate_pct: 12.5
+        headings: {DZ: "9903.05.20", AO: "9903.05.21", AU: "9903.05.23", BS: "9903.05.24", BH: "9903.05.25",
+                   BR: "9903.05.27", CL: "9903.05.30", CN: "9903.05.31", CO: "9903.05.32", CR: "9903.05.33",
+                   DO: "9903.05.34", EG: "9903.05.36", GY: "9903.05.41", HK: "9903.05.43", IQ: "9903.05.46",
+                   IL: "9903.05.47", KZ: "9903.05.51", KW: "9903.05.52", LY: "9903.05.53", MA: "9903.05.56",
+                   NZ: "9903.05.57", NI: "9903.05.58", NG: "9903.05.59", "NO": "9903.05.60", OM: "9903.05.61",
+                   PE: "9903.05.63", PH: "9903.05.64", QA: "9903.05.65", RU: "9903.05.66", SA: "9903.05.67",
+                   SG: "9903.05.68", ZA: "9903.05.69", TH: "9903.05.77", TR: "9903.05.79", AE: "9903.05.80",
+                   UY: "9903.05.82", VE: "9903.05.83", VN: "9903.05.84"}
+    all_in_caps:
+      - {countries: EU, cap_pct: 10, heading_at_or_above: "9903.05.38", heading_below: "9903.05.39"}
+      - {countries: [JP], cap_pct: 12.5, heading_at_or_above: "9903.05.48", heading_below: "9903.05.49"}
+      - {countries: [KR], cap_pct: 12.5, heading_at_or_above: "9903.05.70", heading_below: "9903.05.71"}
+      - {countries: [CH], cap_pct: 12.5, heading_at_or_above: "9903.05.73", heading_below: "9903.05.74"}
+      - {countries: [TW], cap_pct: 10, heading_at_or_above: "9903.05.75", heading_below: "9903.05.76"}
+    cap_filing_note: >-
+      Filed here as column 1 duty on the Chapter 1 to 97 row and the difference on the Chapter 99 row, the
+      form CBP describes for the same structure on deal-partner auto parts when drawback may be claimed.
+    exemptions:
+      - {when: annex_list, heading: "9903.05.86", scope_column: exempt_s301_fl,
+         note: "Listed HTS provisions exempt for every economy (CBP Forced Labor HTS List)."}
+      - {when: s232_goods, heading: "9903.05.90",
+         note: "Goods provided for in the Section 232 headings named in U.S. note 52(f). The zero-rate metals headings 9903.82.01 and 9903.82.03 are not in that list."}
+      - {when: usmca_duty_free, countries: [CA], heading: "9903.05.93"}
+      - {when: usmca_duty_free, countries: [MX], heading: "9903.05.94"}
+    not_modeled: ["9903.05.85 in transit", "9903.05.87 particular articles", "9903.05.88 civil aircraft", "9903.05.89 pharmaceutical use", "9903.05.91 donations", "9903.05.92 informational materials", "9903.05.95 to 9903.06.21 economy-specific product exemptions", "Chapter 98", "textile tariff-rate quotas"]
+    stacks_with: [SECTION_301_CN, SECTION_301_BR]
+    stacks_note: >-
+      U.S. note 52(a): products "shall continue to be subject to antidumping, countervailing or other
+      duties". Neither the notice nor CSMS 69326983 exempts goods already under another Section 301 action.
+    stacks_confidence: medium
+    drawback_eligible: true
+    drawback_source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42582e3"
+    refund_status: "Under challenge at the Court of International Trade (reported; no opinion read). Watch item only."
+    refund_status_confidence: low
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887"
+    legal_source_url: "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies"
+    confidence: high
+
+section_232:
+  scope_file: data/reference/stack_scope.csv        # built by src/refdata/stack_scope.py from CBP's lists
+  modeled_from: "2026-02-24"                        # DECISIONS.md D064: earlier entries carry no Section 232
+  exempts: [SECTION_122, SECTION_301_BR, SECTION_301_FL]
+  auto_parts:
+    id: SECTION_232_AUTO_PARTS
+    label: "Section 232, parts of passenger vehicles and light trucks"
+    in_force_since: "2025-05-03"
+    window: {start: "2026-02-24", end: null}
+    # Headings of the auto parts importer's product lines. The list in U.S. note 33(g) names provisions; the
+    # tariff applies only to vehicle parts, so listed provisions outside these headings (8471, 8507.60) are
+    # treated as not vehicle parts.
+    vehicle_part_headings: ["4011", "8409", "8421", "8482", "8483", "8511", "8512", "8544", "8708"]
+    duty: {heading: "9903.94.05", rate_pct: 25, countries: ALL}
+    usmca: {heading: "9903.94.06", rate_pct: 0, countries: [CA, MX], when: usmca_claimed,
+            note: "Parts eligible for USMCA treatment are not subject to the auto parts tariff."}
+    all_in_caps:
+      - {countries: [JP], cap_pct: 15, heading_at_or_above: "9903.94.42", heading_below: "9903.94.43",
+         source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f2c91c"}
+      - {countries: EU, cap_pct: 15, heading_at_or_above: "9903.94.52", heading_below: "9903.94.53",
+         source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f4360e"}
+      - {countries: [KR], cap_pct: 15, heading_at_or_above: "9903.94.62", heading_below: "9903.94.63",
+         source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3fe2566"}
+    not_modeled: ["UK parts (9903.94.32, .33, 10% all in)", "Taiwan parts (9903.94.66 to .69)", "Korea's second part group (9903.94.64, .65)", "the import adjustment offset", "9903.94.06 for listed provisions that are not vehicle parts"]
+    excludes_metals: true
+    excludes_source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3e36e5e"
+    drawback_eligible: false
+    drawback_note: "CSMS 64913145: no drawback. A later opening for manufacturing claims is reported, not read; the substitution screen here stays at none."
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3de7ef9"
+    confidence: high
+  metals:
+    id: SECTION_232_METALS
+    label: "Section 232, steel, aluminum and copper articles and derivatives"
+    effective_date: "2026-04-06"                    # Proclamation 11021, duty on the full customs value
+    june_list_effective_date: "2026-06-08"          # Proclamation 11032 additions
+    window: {start: "2026-04-06", end: null}
+    groups:
+      METALS_50: {heading: "9903.82.02", rate_pct: 50, note: "Annex I-A articles and derivatives, including Chapter 73 fasteners."}
+      METALS_25: {heading: "9903.82.09", rate_pct: 25, note: "Annex I-B derivatives. Outside Chapters 72, 73, 74 and 76 the duty applies only when the metal is at least 15 percent of the weight; the synthetic parts are assumed to meet that."}
+    before_effective_date: >-
+      From 2026-02-24 to 2026-04-05 the earlier steel and aluminum headings (9903.81 and 9903.85) charged
+      derivatives on the value of their metal content, which the synthetic data does not carry, and list
+      membership differed. Those weeks are NOT modeled: metals goods carry no Section 232 row and pay the
+      Section 122 surcharge on full value. This understates duty on steel content.
+    before_effective_date_confidence: low
+    not_modeled: ["9903.82.01 and .03 zero-rate headings", "UK, Russia and column 2 headings", "US-melted metal rates (9903.82.06 to .08)", "Annex III 15 percent all-in headings (9903.82.10, .11)", "USMCA content headings 9903.82.20 and .21", "9903.82.22"]
+    drawback_eligible: false
+    drawback_note: "Proclamation 11021 clauses 13 and 14: manufacturing drawback only, under conditions; no other drawback claims."
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d"
+    legal_source_url: "https://www.federalregister.gov/documents/full_text/html/2026/04/09/2026-06960.html"
+    confidence: medium

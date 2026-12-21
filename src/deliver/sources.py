@@ -8,7 +8,8 @@ from common.paths import ROOT
 SRC = ROOT / "docs" / "_sources"
 TOPICS = {"refunds": "IEEPA ruling and refund paths", "ieepa_ch99": "IEEPA Chapter 99 reference table",
           "domain": "Domain primers", "classification": "Classification exercises",
-          "project": "Project data pulls and generator settings"}
+          "project": "Project data pulls and generator settings",
+          "tariff_stack": "2026 tariff stack (Section 122, Section 301, Section 232)"}
 
 
 def rows(path):

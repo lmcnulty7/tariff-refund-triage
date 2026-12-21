@@ -23,6 +23,8 @@ pathed AS (
                  THEN 'CAPE_AFTER_PROTEST_WITHDRAWAL'
             WHEN liquidation_status IN ('LIQUIDATED') AND days_since_liquidation >= 81 AND COALESCE(CAST(cit_action_filed AS INTEGER), 0) = 1
                  THEN 'CAPE_PHASE_3_CIT_PLAINTIFF'
+            WHEN liquidation_status IN ('LIQUIDATED') AND days_since_liquidation >= 81 AND COALESCE(CAST(cit_action_filed AS INTEGER), 0) = 0
+                 THEN 'CLASS_MEMBER_CAPE_PHASE_3'
             WHEN liquidation_status IN ('LIQUIDATED') AND days_since_liquidation >= 81 AND days_since_liquidation <= 180 AND COALESCE(CAST(protest_filed AS INTEGER), 0) = 0 AND COALESCE(CAST(cit_action_filed AS INTEGER), 0) = 0
                  THEN 'PROTEST'
             WHEN liquidation_status IN ('LIQUIDATED') AND days_since_liquidation >= 81 AND COALESCE(CAST(cit_action_filed AS INTEGER), 0) = 0
@@ -65,6 +67,7 @@ SELECT
             WHEN 'CAPE_PHASE_1_RECENT_LIQ' THEN 'Claim in CAPE'
             WHEN 'CAPE_AFTER_PROTEST_WITHDRAWAL' THEN 'Claim in CAPE'
             WHEN 'CAPE_PHASE_3_CIT_PLAINTIFF' THEN 'Claim in CAPE'
+            WHEN 'CLASS_MEMBER_CAPE_PHASE_3' THEN 'Wait for CAPE class phase'
             WHEN 'PROTEST' THEN 'File protest'
             WHEN 'CIT_LITIGATION' THEN 'File at CIT'
             WHEN 'NOT_ELIGIBLE' THEN 'Review filing first'
@@ -75,6 +78,7 @@ SELECT
             WHEN 'CAPE_PHASE_1_RECENT_LIQ' THEN 'CAPE (Phase 1): liquidated within the last 80 days'
             WHEN 'CAPE_AFTER_PROTEST_WITHDRAWAL' THEN 'CAPE (Phase 1): liquidated within 80 days, IEEPA protest on file'
             WHEN 'CAPE_PHASE_3_CIT_PLAINTIFF' THEN 'CAPE Phase 3: CIT plaintiff, liquidated more than 80 days (incl. finally liquidated)'
+            WHEN 'CLASS_MEMBER_CAPE_PHASE_3' THEN 'CAPE Phase 3 for class members: liquidated more than 80 days, no court case of its own (not open yet)'
             WHEN 'PROTEST' THEN 'Protest window open (liquidated 81 to 180 days, no protest, no CIT action)'
             WHEN 'CIT_LITIGATION' THEN 'CIT litigation (liquidated over 80 days with a protest on file, or protest window closed)'
             WHEN 'NOT_ELIGIBLE' THEN 'Not eligible or not modeled'
@@ -84,7 +88,8 @@ SELECT
             WHEN 'CAPE_PHASE_1' THEN 'high'
             WHEN 'CAPE_PHASE_1_RECENT_LIQ' THEN 'high'
             WHEN 'CAPE_AFTER_PROTEST_WITHDRAWAL' THEN 'high'
-            WHEN 'CAPE_PHASE_3_CIT_PLAINTIFF' THEN 'medium'
+            WHEN 'CAPE_PHASE_3_CIT_PLAINTIFF' THEN 'high'
+            WHEN 'CLASS_MEMBER_CAPE_PHASE_3' THEN 'medium'
             WHEN 'PROTEST' THEN 'medium'
             WHEN 'CIT_LITIGATION' THEN 'medium'
             WHEN 'NOT_ELIGIBLE' THEN 'medium'

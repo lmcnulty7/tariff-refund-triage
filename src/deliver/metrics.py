@@ -11,6 +11,7 @@ from common.labels import (
     IMPORTER_NAMES,
     ROUTE_CAPE,
     ROUTE_CIT,
+    ROUTE_CLASS,
     ROUTE_ORDER,
     ROUTE_PROTEST,
     ROUTE_REVIEW,
@@ -19,9 +20,10 @@ from common.labels import (
 from common.paths import CONFIG, OUTPUTS
 
 __all__ = ["IMPORTER_NAMES", "ROUTE_ORDER", "build", "headline_sentence", "pct", "usd"]
-# Detail inside the CAPE route, for prose that needs the phase (Phase 3 is medium confidence).
+# Detail inside the CAPE route, for prose that needs the phase (Phase 3 for an importer with its own case).
 CAPE_NOW_PATHS = ("CAPE_PHASE_1", "CAPE_PHASE_1_RECENT_LIQ", "CAPE_AFTER_PROTEST_WITHDRAWAL")
-ROUTE_KEYS = [("cape", ROUTE_CAPE), ("protest", ROUTE_PROTEST), ("cit", ROUTE_CIT), ("review", ROUTE_REVIEW)]
+ROUTE_KEYS = [("cape", ROUTE_CAPE), ("class", ROUTE_CLASS), ("protest", ROUTE_PROTEST), ("cit", ROUTE_CIT),
+              ("review", ROUTE_REVIEW)]
 
 
 def usd(x: float, digits: int = 1) -> str:
@@ -98,14 +100,40 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     out["trust_sentence"] = (f"{out['checks']} automated checks caught {out['pooled_recall']} of planted filing errors "
                              f"with {out['pooled_precision']} precision.")
     out["also_found_sentence"] = (
-        f"Also found: {out['fta_overpaid']} of duty overpaid on USMCA-eligible goods filed without the claim "
+        f"Also found: an estimated {out['drawback']} of duty drawback on goods re-exported outside North America, "
+        f"and {out['fta_overpaid']} of duty overpaid on USMCA-eligible goods filed without the claim "
         f"({out['fta_recoverable']} still claimable).")
     # sourced notes kept in config so a rule change is a config edit: what moved after the analysis date
-    # (D070), and why the drawback estimate is out of the headline (D069)
+    # (D070), and how the drawback estimate treats exports to Canada and Mexico (D080)
     rules = yaml.safe_load((CONFIG / "refund_rules.yaml").read_text())
-    out["rules_as_of_note"] = " ".join(rules["later_developments"]["reader_note"].split()).format(as_of=out["as_of"])
+    out["rules_as_of_note"] = " ".join(rules["rule_changes"]["reader_note"].split()).format(as_of=out["as_of"])
+    # what the 2026-12-18 class order moved: the same entries routed with and without the class rule (D081)
+    before = {r["route"]: r for r in a["routes_before_class_order"]}
+    rows = ["| Route | Before the order | With the order |", "|---|---:|---:|"]
+    for label in ROUTE_ORDER:
+        b, n = before.get(label, {"entries": 0, "ieepa_duty": 0}), g.get(label, {"entries": 0, "duty": 0})
+        rows.append(f"| {label} | {usd(b['ieepa_duty'])} ({b['entries']:,} entries) | {usd(n['duty'])} ({n['entries']:,} entries) |")
+    out["what_moved_table"] = "\n".join(rows)
+    moved_in = [r for r in a["what_moved"] if r["route_after"] == ROUTE_CLASS and r["route_before"] != ROUTE_CLASS]
+    out["class_moved_duty"] = usd(sum(r["ieepa_duty"] for r in moved_in))
+    out["class_moved_entries"] = f"{sum(r['entries'] for r in moved_in):,}"
+    out["what_moved_sentence"] = (
+        f"The order moved {out['class_moved_entries']} entries ({out['class_moved_duty']} of IEEPA duty) off the "
+        f"File protest and File at CIT routes: those importers no longer need to sue, and wait for CBP to open "
+        f"CAPE Phase 3 to class members.")
+    fbk = t[t.route == ROUTE_CLASS]
+    fb_days = (pd.to_datetime(fbk.fallback_deadline_date) - pd.Timestamp(out["as_of"])).dt.days
+    out["class_fallback_90d_duty"] = usd(fbk[fb_days.between(0, 90)].ieepa_duty.sum())
+    out["class_fallback_90d_entries"] = f"{int(fb_days.between(0, 90).sum()):,}"
     analytics_cfg = yaml.safe_load((CONFIG / "analytics.yaml").read_text())
-    out["drawback_caveat"] = " ".join(analytics_cfg["drawback"]["known_overstatement"]["text"].split())
+    out["drawback_note"] = " ".join(analytics_cfg["drawback"]["method_note"].split())
+    out["drawback_all_exports"] = usd(h["drawback_if_all_exports_counted"])
+    out["drawback_usmca_exports"] = f"{h['drawback_exports_to_usmca']:,}"
+    out["drawback_exports_total"] = f"{h['drawback_exports_total']:,}"
+    out["drawback_bridge_sentence"] = (
+        f"Counting every export would give {out['drawback_all_exports']}; leaving out the "
+        f"{out['drawback_usmca_exports']} of {out['drawback_exports_total']} export shipments that went to Canada "
+        f"or Mexico gives {out['drawback']}.")
     for k, label in ROUTE_KEYS:
         out[f"route_{k}_duty"] = usd(g.get(label, {}).get("duty", 0))
         out[f"route_{k}_entries"] = f"{g.get(label, {}).get('entries', 0):,}"
@@ -170,6 +198,8 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         out[f"imp{k}_drawback"] = usd(r["estimated_drawback"])
         out[f"imp{k}_drawback_ieepa_excluded"] = usd(r["ieepa_excluded"])
         out[f"imp{k}_exports_matched"] = f"{int(r['exports_matched']):,}"
+        out[f"imp{k}_drawback_usmca_exports"] = f"{int(r['exports_to_usmca_excluded']):,}"
+        out[f"imp{k}_drawback_all_exports"] = usd(r["estimate_if_all_exports_counted"])
     for r in a["fta_summary"]:
         k = r["importer_id"][-1].lower()
         out[f"imp{k}_fta_util"] = pct(r["utilization_rate"], 1)

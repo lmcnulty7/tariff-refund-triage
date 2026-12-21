@@ -1,4 +1,6 @@
-# IEEPA refund paths (as of 2026-11-22)
+# IEEPA refund paths (as of 2026-11-22, with the 2026-12-18 class order added on 2026-12-20)
+
+**Update, 2026-12-20.** The Court of International Trade's class relief order of 2026-12-18 (Freestyle World, Slip Op. 26-156, https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf) puts a new rule ahead of rows 5 and 6 of the decision table below: an entry liquidated more than 80 days ago, whose importer has no court case of its own, is a class member's "CAPE Phase 3" entry. CBP must reliquidate it once a CAPE declaration is accepted; CBP has 60 days to program CAPE and 30 more to give notice; individual claims are tolled; the government reserved its appeal rights. The protest and CIT rows remain as the fallback. The rest of this page is as researched on 2026-11-22.
 
 Machine-readable version: `config/refund_rules.yaml`. Sources: `docs/_sources/refunds.md`. Applies only to entries that carried an IEEPA Chapter 99 line, entered 2025-02-04 through 2026-02-23 [4][5].
 

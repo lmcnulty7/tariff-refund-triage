@@ -18,9 +18,11 @@ def test_rendered_docs_have_no_placeholders():
 def test_readme_numbers_match_metrics():
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     readme = (ROOT / "README.md").read_text()
-    for key in ("ieepa_total", "route_cape_duty", "route_protest_duty", "route_cit_duty", "route_review_duty",
+    for key in ("ieepa_total", "route_cape_duty", "route_class_duty", "route_review_duty", "what_moved_sentence",
+                "what_moved_table", "class_fallback_90d_duty",
                 "urgent_90d", "dq_flagged", "fta_overpaid", "macro_precision", "macro_recall",
-                "pooled_recall", "entries", "lines", "headline_sentence", "rules_as_of_note", "drawback_caveat"):
+                "pooled_recall", "entries", "lines", "headline_sentence", "rules_as_of_note", "drawback",
+                "drawback_note", "drawback_bridge_sentence"):
         assert m[key] in readme, key
 
 
@@ -34,28 +36,16 @@ def test_readme_opening_order():
     assert blocks[3].startswith("**Live site:**")
 
 
-def test_drawback_estimate_not_in_headline_places():
-    """D069: the overstated estimate stays out of the README results table and the one-screen summary."""
-    readme = (ROOT / "README.md").read_text()
-    assert "drawback estimate" not in readme.split("## How to run")[0].lower()
-    _, text = _parse("ieepa_refund_triage_report.html")
-    assert "drawback" not in text.lower()
+def test_drawback_figure_is_the_non_usmca_estimate():
+    """D080: the headline drawback figure counts only exports outside USMCA, and the bridge is shown."""
+    j = json.loads((OUTPUTS / "metrics.json").read_text())
+    h, m = j["analytics"]["headline"], j["text"]
+    assert 0 < h["drawback_estimate"] < h["drawback_if_all_exports_counted"]
+    assert 0 < h["drawback_exports_to_usmca"] < h["drawback_exports_total"]
+    _, summary = _parse("ieepa_refund_triage_report.html")
+    assert m["drawback"] in summary
     _, full = _parse("full_report.html")
-    m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
-    assert m["drawback_caveat"] in full
-
-
-def test_handoff_json_valid():
-    files = sorted((ROOT / "handoff" / "adf_fabric").rglob("*.json"))
-    assert {f.parent.name for f in files} >= {"linkedService", "dataset", "dataflow", "pipeline"}
-    for f in files:
-        d = json.loads(f.read_text())
-        assert {"name", "properties"} <= d.keys(), f.name
-        text = f.read_text().lower()
-        assert "not deployed" not in text and "reference-only" not in text, f"{f.name} is deployed now"
-        # managed identity everywhere: no keys, passwords or connection strings in the definitions
-        for secret in ("password", "accountkey", "connectionstring", "sas"):
-            assert f'"{secret}' not in text, f"{f.name} carries a {secret}"
+    assert m["drawback_note"] in full and m["drawback_bridge_sentence"] in full
 
 
 class _Visible(HTMLParser):

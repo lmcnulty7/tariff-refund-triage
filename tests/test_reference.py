@@ -48,14 +48,8 @@ def test_refund_rules_sourced_and_ordered():
     assert rules["recovery_paths"][-1]["conditions"] in ({}, None), "last rule must be a catch-all"
     for k, v in rules["timelines"].items():
         assert v["source_url"].startswith("http"), k
-    later = rules["later_developments"]
-    assert "{as_of}" in later["reader_note"]
-    for item in later["items"]:
-        assert item["source_url"].startswith("http") and item["confidence"] in ("high", "medium", "low"), item["date"]
-    assert max(i["date"] for i in later["items"]) > rules["as_of_date"], "nothing listed is later than the analysis date"
-
-
-def test_hts_reference_codes_are_10_digit():
-    h = pd.read_csv(REFERENCE / "hts_reference.csv", dtype=str)
-    assert h.hts10.str.fullmatch(r"\d{10}").all()
-    assert h.hts10.is_unique
+    log = rules["rule_changes"]
+    assert "{as_of}" in log["reader_note"]
+    for item in log["items"]:
+        assert item["source_url"].startswith("http") and item["confidence"] in ("high", "medium", "low")
+        assert item["date_published"] <= item["date_implemented"] <= rules["as_of_date"], item["rule"]

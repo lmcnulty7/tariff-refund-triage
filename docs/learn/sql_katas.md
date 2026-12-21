@@ -435,7 +435,7 @@ WHERE e.ieepa_duty > 0
 ORDER BY days_left, e.ieepa_duty DESC;
 ```
 
-Expected: 554 row(s). First rows:
+Expected: 511 row(s). First rows:
 
 | entry_number | importer_id | ieepa_duty | protest_deadline | days_left |
 |---|---|---|---|---|

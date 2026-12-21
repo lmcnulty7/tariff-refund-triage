@@ -40,11 +40,20 @@ def main() -> dict:
 
     # 1. refund triage
     t = refund_triage.triage(entries, rules, dq)
+    # the same entries under the rules as they stood before the 2026-12-18 class order (D081): gives each
+    # class-route entry its fallback route and deadline, and the "what moved" table
+    t_before = refund_triage.triage(entries, refund_triage.load_rules(disable=(refund_triage.CLASS_RULE,)), dq)
+    fb = t_before.set_index("entry_number")
+    is_class = t.path_id.eq(refund_triage.CLASS_RULE)
+    t["fallback_route"] = t.entry_number.map(fb.route).where(is_class)
+    t["fallback_deadline_date"] = t.entry_number.map(fb.deadline_date).where(is_class)
     s = refund_triage.summary(t)
     a = refund_triage.action_list(t)
     _save(con, t, "refund_triage", "refund_triage_entries.csv")
     _save(con, s, "refund_summary", "refund_summary.csv")
     _save(con, a.head(500), "refund_action_list", "refund_action_list.csv")
+    moved = refund_triage.what_moved(t_before, t)
+    moved.to_csv(OUTPUTS / "refund_what_moved.csv", index=False)
 
     # 2. drawback
     other8 = set(con.execute("""SELECT DISTINCT hts8 FROM ref.hts
@@ -71,6 +80,9 @@ def main() -> dict:
     run_sql_dir(con, "40_analytics")
     con.close()
     metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
+    metrics["what_moved"] = moved.to_dict("records")
+    metrics["routes_before_class_order"] = (t_before.groupby("route").agg(
+        entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum")).reset_index().to_dict("records"))
     (OUTPUTS / "analytics_metrics.json").write_text(json.dumps(metrics, indent=1, default=str))
     print(json.dumps(metrics["headline"], indent=1, default=str))
     return metrics
@@ -99,6 +111,9 @@ def build_metrics(entries, lines, t, s, ds, fs, by_imp, rules) -> dict:
             "deadline_passed_duty": float(passed.ieepa_duty.sum()), "deadline_passed_entries": int(len(passed)),
             "importers": int(t.importer_id.nunique()),
             "drawback_estimate": float(ds.estimated_drawback.sum()) if len(ds) else 0.0,
+            "drawback_if_all_exports_counted": float(ds.estimate_if_all_exports_counted.sum()) if len(ds) else 0.0,
+            "drawback_exports_to_usmca": int(ds.exports_to_usmca_excluded.sum()) if len(ds) else 0,
+            "drawback_exports_total": int(ds.exports_total.sum()) if len(ds) else 0,
             "fta_base_duty_overpaid": float(fs.base_duty_overpaid.sum()),
             "fta_base_duty_recoverable": float(fs.base_duty_recoverable.sum()),
         },

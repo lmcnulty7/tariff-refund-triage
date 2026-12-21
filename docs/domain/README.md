@@ -12,6 +12,7 @@ Short primers for a data analyst joining a trade and customs advisory team. Each
 | [06_drawback.md](06_drawback.md) | TFTEA drawback types, 8-digit substitution, 99% refund, 5-year windows, IEEPA drawback eligibility by program |
 | [07_foreign_trade_zones.md](07_foreign_trade_zones.md) | Zone basics, privileged vs non-privileged foreign status, inverted tariff, weekly entry, type 06 entries, IEEPA PF mandate |
 | [08_export_controls_basics.md](08_export_controls_basics.md) | EAR vs ITAR, ECCN and EAR99, country chart, EEI in AES, $2,500 threshold, ITN, export data as drawback evidence |
+| [10_tariff_stack_2026.md](10_tariff_stack_2026.md) | The 2026 duty stack: Section 122, Section 301 (forced labor, Brazil), Section 232 auto parts and metals, column 1 inclusive caps, exemption headings, 32 worked examples |
 | [ieepa_ruling_and_refund_paths.md](ieepa_ruling_and_refund_paths.md) | The Supreme Court IEEPA ruling and the refund paths: CAPE phases, protest, Court of International Trade |
 
 All importer, supplier and entry data in this project is synthetic; these primers describe the real rules the synthetic data is modeled on.

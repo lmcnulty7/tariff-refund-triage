@@ -9,11 +9,13 @@ from __future__ import annotations
 IMPORTER_NAMES = {"IMP-A": "Northbridge Auto Components", "IMP-B": "Harborline Home Goods",
                   "IMP-C": "Cedar Ridge Outfitters"}
 
-# Seven detailed recovery paths collapse to four routes a client acts on (DECISIONS.md D040).
-ROUTE_CAPE, ROUTE_PROTEST, ROUTE_CIT, ROUTE_REVIEW = ("Claim in CAPE", "File protest", "File at CIT",
-                                                      "Review filing first")
-ROUTE_ORDER = [ROUTE_CAPE, ROUTE_PROTEST, ROUTE_CIT, ROUTE_REVIEW]
+# The detailed recovery paths collapse to the routes a client acts on (DECISIONS.md D040). The class route was
+# added for the 2026-12-18 class relief order (D081): the claim exists, but CBP has not opened the filing yet.
+ROUTE_CAPE, ROUTE_CLASS, ROUTE_PROTEST, ROUTE_CIT, ROUTE_REVIEW = (
+    "Claim in CAPE", "Wait for CAPE class phase", "File protest", "File at CIT", "Review filing first")
+ROUTE_ORDER = [ROUTE_CAPE, ROUTE_CLASS, ROUTE_PROTEST, ROUTE_CIT, ROUTE_REVIEW]
 ROUTE_OF_PATH = {
+    "CLASS_MEMBER_CAPE_PHASE_3": ROUTE_CLASS,
     "CAPE_PHASE_1": ROUTE_CAPE,
     "CAPE_PHASE_1_RECENT_LIQ": ROUTE_CAPE,
     "CAPE_AFTER_PROTEST_WITHDRAWAL": ROUTE_CAPE,

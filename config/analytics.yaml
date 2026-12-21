@@ -12,14 +12,15 @@ drawback:
     article if imported). IEEPA fentanyl duties carry a no-drawback clause (EOs 14193, 14194, 14195) while
     reciprocal duties are drawback-eligible (CSMS 64680374). IEEPA duty is excluded from the drawback base here
     because it is recovered through the refund paths. Section 301 is eligible (CBP drawback FAQ).
-  known_overstatement:
-    text: >-
-      This estimate is overstated and is kept out of the headline results. Every synthetic export goes to
-      Canada or Mexico, and exporting substituted merchandise to a USMCA country does not count as an
-      exportation for substitution drawback (19 U.S.C. 1313(j)(4)(A)). The correction (export destinations
-      outside USMCA and the lesser-of rule) is scheduled with the drawback workbench.
-    source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
-    confidence: high
+  # Exporting merchandise substituted for the import to a USMCA country "shall not constitute an exportation"
+  # for substitution unused drawback, 19 U.S.C. 1313(j)(4)(A). Such exports are left out of the match.
+  usmca_countries: [CA, MX]
+  usmca_rule_source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+  usmca_rule_confidence: high
+  method_note: >-
+    Substitution claims count only exports to countries outside USMCA: exporting substituted merchandise to
+    Canada or Mexico does not count as an exportation for substitution drawback (19 U.S.C. 1313(j)(4)(A)).
+    Direct identification claims on those exports, and the lesser-of limit, are not modeled.
 fta:
   post_importation_claim_years: 1
   source_url: "https://www.ecfr.gov/current/title-19/section-182.31"

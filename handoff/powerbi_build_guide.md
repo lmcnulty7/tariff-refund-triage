@@ -21,7 +21,7 @@ Get Data > Parquet (preferred; types are preserved) or Text/CSV, from `exports/p
 | dim_hts | 143 | HTS number seen in the data |
 | dim_country | 11 | country of origin |
 | dim_date | 1,827 | day, 2024-01-01 to 2028-12-31 |
-| dim_recovery_path | 8 | recovery path rule |
+| dim_recovery_path | 9 | recovery path rule |
 
 ## 2. Model (Model view)
 
@@ -155,13 +155,12 @@ Refund Duty by recovery path:
 
 | path_id | IEEPA duty |
 |---|---:|
-| CAPE_PHASE_3_CIT_PLAINTIFF | 22,088,386.51 |
-| CIT_LITIGATION | 16,346,141.35 |
-| CAPE_PHASE_1_RECENT_LIQ | 16,169,090.65 |
-| CAPE_PHASE_1 | 13,931,117.83 |
-| PROTEST | 9,976,673.65 |
+| CLASS_MEMBER_CAPE_PHASE_3 | 29,202,472.73 |
+| CAPE_PHASE_3_CIT_PLAINTIFF | 24,943,032.38 |
+| CAPE_PHASE_1_RECENT_LIQ | 16,616,098.44 |
+| CAPE_PHASE_1 | 7,631,621.97 |
 | REVIEW_OUTSIDE_WINDOW | 505,323.15 |
-| CAPE_AFTER_PROTEST_WITHDRAWAL | 193,193.90 |
+| CAPE_AFTER_PROTEST_WITHDRAWAL | 311,378.37 |
 
 Refund Duty by importer:
 

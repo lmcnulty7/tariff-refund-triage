@@ -8,13 +8,13 @@
 
 {{site_line}} In the repo, the same pages are [reports/ieepa_refund_triage_report.html](reports/ieepa_refund_triage_report.html) (one screen: headline, three numbers, deadline chart, top 10 actions) and the [full report](reports/full_report.html).
 
-This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into one of four routes (claim in CAPE, file a protest, file at the Court of International Trade, or review the filing first) and ranks the work by deadline, then dollars. It also screens for drawback, missed USMCA claims and data quality defects, and models tariff scenarios.
+This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into a route (claim in CAPE now, wait for the CAPE class phase, or review the filing first, with protest and Court of International Trade filings kept as the fallback) and ranks the work by deadline, then dollars. It also screens for drawback, missed USMCA claims and data quality defects, and models tariff scenarios.
 
 Built with Claude Code under my direction: I set the scope and rules, reviewed the sources and can explain every part. The reasoning behind each choice is in [DECISIONS.md](DECISIONS.md).
 
 ## Problem
 
-On 2026-02-20 the Supreme Court held in *Learning Resources, Inc. v. Trump* that IEEPA does not authorize tariffs. CBP stopped collecting IEEPA duties for goods entered on or after 2026-02-24 and opened CAPE, a refund process in ACE. Which route an entry takes depends on its liquidation status and timing: CAPE accepts unliquidated entries and entries liquidated within the last 80 days; after that an importer needs a protest (within 180 days of liquidation) and, in practice, a 28 U.S.C. 1581(i) action at the CIT (two years from accrual). Liquidation did not stop, so every Friday more entries cross the 80-day line. An importer needs to know, entry by entry, how much IEEPA duty it paid, which path applies and how many days are left.
+On 2026-02-20 the Supreme Court held in *Learning Resources, Inc. v. Trump* that IEEPA does not authorize tariffs. CBP stopped collecting IEEPA duties for goods entered on or after 2026-02-24 and opened CAPE, a refund process in ACE. Which route an entry takes depends on its liquidation status and timing. CAPE accepts unliquidated entries and entries liquidated within the last 80 days. Past 80 days an importer first needed its own case at the Court of International Trade; since the class relief order of 2026-12-18, importers without a case are class members and wait for CBP to open CAPE to them. Liquidation did not stop, so every Friday more entries cross the 80-day line. An importer needs to know, entry by entry, how much IEEPA duty it paid, which route applies, what is due and what the fallback is.
 
 ## Results
 
@@ -24,16 +24,22 @@ On 2026-02-20 the Supreme Court held in *Learning Resources, Inc. v. Trump* that
 | IEEPA duty paid, all recoverable on paper | **{{ieepa_total}}** on {{ieepa_entries}} entries, {{ieepa_share_of_duty}} of all duty |
 | Deadline within 90 days | **{{urgent_90d}}** ({{urgent_90d_entries}} entries; {{due7_duty}} due within 7 days) |
 | Held up by filing errors (entries with a data-quality flag) | {{dq_flagged}} ({{dq_flagged_entries}} entries) |
+| Substitution drawback estimate (exports outside USMCA, non-IEEPA duty) | {{drawback}} |
 | Duty overpaid on missed USMCA claims | {{fta_overpaid}}, of which {{fta_recoverable}} still inside the 1-year post-importation window |
 
-**By route.** Seven detailed rules in `config/refund_rules.yaml` collapse to four routes a client acts on:
+**By route.** The detailed rules in `config/refund_rules.yaml` collapse to the routes a client acts on:
 
 | Route | IEEPA duty | Entries | When it applies |
 |---|---:|---:|---|
-| Claim in CAPE | {{route_cape_duty}} | {{route_cape_entries}} | unliquidated, or liquidated within 80 days; includes {{cape_p3_duty}} of CAPE Phase 3 for the importer with its own CIT case (medium confidence) |
-| File protest | {{route_protest_duty}} | {{route_protest_entries}} | liquidated 81 to 180 days ago, no protest yet |
-| File at CIT | {{route_cit_duty}} | {{route_cit_entries}} | past the protest window; 28 U.S.C. 1581(i) action within two years |
+| Claim in CAPE | {{route_cape_duty}} | {{route_cape_entries}} | unliquidated, or liquidated within 80 days; includes {{cape_p3_duty}} of CAPE Phase 3 for the importer with its own CIT case |
+| Wait for CAPE class phase | {{route_class_duty}} | {{route_class_entries}} | liquidated more than 80 days ago, importer has no court case of its own; a class member under the 2026-12-18 order, claim opens when CBP gives notice |
 | Review filing first | {{route_review_duty}} | {{route_review_entries}} | IEEPA duty line on an entry dated outside the IEEPA collection window (a filing error) |
+
+**What the 2026-12-18 class order moved.** {{what_moved_sentence}} Same entries, same date, routed with and without the new rule (`outputs/refund_what_moved.csv`); total IEEPA duty is identical in both columns:
+
+{{what_moved_table}}
+
+The government reserved its appeal rights, so every class-route entry keeps its earlier route and deadline as a fallback (`fallback_route`, `fallback_deadline_date`): {{class_fallback_90d_duty}} on {{class_fallback_90d_entries}} entries would have a fallback deadline within 90 days if the order were stayed.
 
 **Ranking.** The action list (`outputs/refund_action_list.csv`) ranks by deadline bucket first (due within 7 days, 8 to 30, 31 to 90, over 90, no deadline yet, deadline passed), then by IEEPA duty within each bucket. A $1K entry due tomorrow ranks above a $900K entry due in 15 days: missing a near deadline pushes an entry onto a slower, costlier route, while the larger refund still has time. {{no_deadline}} has no deadline yet (unliquidated entries and CAPE Phase 3).
 
@@ -59,7 +65,7 @@ Requires Python 3.11+. `make all` creates `.venv` (with `uv` when available) and
 
 ## Azure deployment
 
-The same pipeline runs on Azure: raw files in ADLS Gen2, an Azure Data Factory pipeline (Copy, stored procedure, mapping data flow) using its managed identity, and the transpiled T-SQL executed in Azure SQL Database, whose results match the local run exactly (41 of 41 figures, `outputs/azure_reconciliation.csv`). Architecture, the pipeline run record, costs and a demo script are in [docs/azure_deployment.md](docs/azure_deployment.md).
+The pipeline was deployed and run on Azure on 2026-11-23: raw files in ADLS Gen2, an Azure Data Factory pipeline (Copy, stored procedure, mapping data flow) using its managed identity, and the transpiled T-SQL executed in Azure SQL Database. Its results matched the local run of that date exactly (41 of 41 figures, `outputs/azure_reconciliation.csv`). That is a dated record: the data and rules have changed since, and the deployment was deleted before publication. Architecture, the pipeline run record, costs and a demo script are in [docs/azure_deployment.md](docs/azure_deployment.md).
 
 ## Method
 
@@ -68,15 +74,14 @@ The same pipeline runs on Azure: raw files in ADLS Gen2, an Azure Data Factory p
 3. **Warehouse** (`sql/duckdb/`). DuckDB `raw` to `staging` to `marts`. IEEPA duty is identified by joining the Chapter 99 number to the reference table, as with real ACE data. Every SQL file is transpiled to T-SQL in `sql/tsql/` with sqlglot (patched where SQL Server rejected the output, two hand-tuned files in `sql/tsql_overrides/`) and runs on Azure SQL.
 4. **Validation** (`sql/duckdb/30_validation/`, `src/validation/`). Ten checks write one exception report each to `outputs/exceptions/`; rapidfuzz finds near-duplicate parts classified differently.
 5. **Analytics** (`src/analytics/`). A rule engine applies the YAML recovery paths (first match wins), computes deadlines and ranks the action list (deadline bucket, then duty; mirrored in `sql/duckdb/40_analytics/03_refund_action_rank.sql`); drawback matches exports to imports on 8-digit HTS within five years; USMCA utilization finds missed SPI claims; a scenario model re-prices landed cost.
-6. **Deliverables** (`src/deliver/`, `app/`). Plain labels from `src/common/labels.py` (company names, four routes, issue phrases) on everything a reader sees, while the data keeps its codes. Static plotly summary and full report, Streamlit app, Power BI star schema, and docs rendered from templates with numbers from `outputs/metrics.json`, so this README cannot drift from the outputs.
+6. **Deliverables** (`src/deliver/`, `app/`). Plain labels from `src/common/labels.py` (company names, routes, issue phrases) on everything a reader sees, while the data keeps its codes. Static plotly summary and full report, Streamlit app, Power BI star schema, and docs rendered from templates with numbers from `outputs/metrics.json`, so this README cannot drift from the outputs.
 
 ## Limitations
 
 - Synthetic data. Section 232 duties, IEEPA product carve-outs (energy, potash, Annex II, U.S. content), transshipment rates, FTZ entries and per-year MPF limits are not modeled (DECISIONS.md D013, D014).
-- The CIT accrual date is unsettled; the rules use the deposit date (proxied by entry date), the most conservative choice. CAPE Phase 3 is sourced from law firm and broker alerts that cite CBP court declarations, not from a CSMS message (medium confidence).
+- The class route is not open yet: CBP has about 90 days from 2026-12-18 to accept class members' declarations, and the government reserved its appeal rights. The fallback deadlines use the deposit date (proxied by entry date) for the two-year court limit, the most conservative choice, because the accrual date is unsettled.
 - Refund interest under 19 U.S.C. 1505(c) is paid by CBP but not estimated here.
-- Drawback. The substitution screen runs, but its dollar estimate is not reported above. {{drawback_caveat}}
-- {{rules_as_of_note}}
+- Drawback. {{drawback_note}} {{drawback_bridge_sentence}}
 - Rules change. Every rule lives in `config/refund_rules.yaml` with its source, so an update is a config edit and a rerun.
 
 ## Repo map

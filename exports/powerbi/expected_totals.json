@@ -9,7 +9,7 @@
   "fact_entry_line": 50009,
   "fact_tariff_line": 86064,
   "fact_refund": 3808,
-  "dim_recovery_path": 8
+  "dim_recovery_path": 9
  },
  "entered_value": 1045143340.0,
  "total_duty": 190496458.2,
@@ -18,12 +18,11 @@
  "base_duty": 45551066.19,
  "tariff_duty": 190496458.2,
  "refund_by_path": {
-  "CAPE_AFTER_PROTEST_WITHDRAWAL": 193193.9,
-  "CAPE_PHASE_1": 13931117.83,
-  "CAPE_PHASE_1_RECENT_LIQ": 16169090.65,
-  "CAPE_PHASE_3_CIT_PLAINTIFF": 22088386.51,
-  "CIT_LITIGATION": 16346141.35,
-  "PROTEST": 9976673.65,
+  "CAPE_AFTER_PROTEST_WITHDRAWAL": 311378.37,
+  "CAPE_PHASE_1": 7631621.97,
+  "CAPE_PHASE_1_RECENT_LIQ": 16616098.44,
+  "CAPE_PHASE_3_CIT_PLAINTIFF": 24943032.38,
+  "CLASS_MEMBER_CAPE_PHASE_3": 29202472.73,
   "REVIEW_OUTSIDE_WINDOW": 505323.15
  },
  "refund_by_importer": {

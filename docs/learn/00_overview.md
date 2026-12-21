@@ -44,13 +44,15 @@ Two rules hold the design together:
 1. **Python loads, SQL transforms.** `warehouse/build.py` only reads files into `raw` and `ref`; every staging, mart and validation step is a `.sql` file, so `warehouse/transpile.py` can turn all of it into T-SQL for SQL Server or Fabric (D019).
 2. **Numbers in prose are never typed by hand.** README, memo, one-pager and guides are rendered from `templates/` with values from `outputs/metrics.json` (D005, D029), and `tests/test_deliverables.py` checks that README numbers match.
 
-## Key numbers to remember (as of 2026-11-22)
+## Key numbers to remember (as of 2026-12-20)
 
-10,139 entries, 50,009 lines, 86,064 tariff rows, $1.05B entered value, $190.5M total duty. IEEPA duty $79.2M on 3,808 entries (15,458 lines), 42% of all duty. By route: Claim in CAPE $52.4M (2,246 entries; of which CAPE now $30.3M on 1,405 and CAPE Phase 3 $22.1M on 841), File protest $10.0M (515), File at CIT $16.3M (870), Review filing first $505K (177). Deadline within 90 days (open deadlines only) $26.2M on 1,275 entries, $1.7M of it due within 7 days; no deadline yet $36.4M. Held up by filing errors $15.9M on 876 entries. 4,451 exceptions; 10 checks caught 97.5% of planted errors with 99.4% precision (mean per-check precision 0.996, recall 0.950).
+10,139 entries, 50,009 lines, $1.05B entered value, $190.5M total duty. IEEPA duty $79.2M on 3,808 entries (15,458 lines), 42% of all duty. By route: Claim in CAPE $49.5M (2,095 entries; of which CAPE now $24.6M on 1,137 and CAPE Phase 3 for the importer with its own case $24.9M on 958), Wait for CAPE class phase $29.2M (1,536), Review filing first $505K (177). Deadline within 90 days (open deadlines only) $16.9M on 764 entries, $1.2M of it due within 7 days; no deadline yet $62.1M. Held up by filing errors $15.9M on 876 entries. 4,451 exceptions; 10 checks caught 97.5% of planted errors with 99.4% precision (mean per-check precision 0.996, recall 0.950). Drawback $2.0M counting only exports outside Canada and Mexico ($4.4M if every export counted).
 
-The headline sentence on the summary report: "$79.2M of IEEPA duty is recoverable across three importers; $26.2M has a filing deadline within 90 days."
+The headline sentence on the summary report: "$79.2M of IEEPA duty is recoverable across three importers; $16.9M has a filing deadline within 90 days."
 
-These numbers changed once already: fixing the HTS parser (`01_refdata.md`) changed base rates for some codes, the regenerated data shifted every total, and the 90-day metric now excludes passed deadlines. That is the point of rendering docs from `outputs/metrics.json`: the README followed automatically; only these hand-written study notes had to be updated.
+**What the 2026-12-18 class order moved.** The order moved 1,536 entries ($29.2M of IEEPA duty) off the File protest and File at CIT routes: those importers no longer need to sue, and wait for CBP to open CAPE Phase 3 to class members. Before the order, on the same data and date: File protest 473 entries, File at CIT 1,063 entries. Total IEEPA duty is the same either way.
+
+These numbers have changed twice. On 2026-12-20 the analysis date moved from 2026-11-22 and the class-member rule was added, which re-sorted the routes without changing the IEEPA total. Before that, fixing the HTS parser (`01_refdata.md`) changed base rates for some codes, the regenerated data shifted every total, and the 90-day metric now excludes passed deadlines. That is the point of rendering docs from `outputs/metrics.json`: the README followed automatically; only these hand-written study notes had to be updated.
 
 ## Reading order
 

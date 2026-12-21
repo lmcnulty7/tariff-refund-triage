@@ -38,8 +38,7 @@ ELSEIF [liquidation_status] IN ("UNLIQUIDATED","EXTENDED","SUSPENDED") THEN "CAP
 ELSEIF [days_since_liq] <= 80 AND ![protest_filed] THEN "CAPE_PHASE_1_RECENT_LIQ"
 ELSEIF [days_since_liq] <= 80 AND [protest_filed] THEN "CAPE_AFTER_PROTEST_WITHDRAWAL"
 ELSEIF [cit_action_filed] THEN "CAPE_PHASE_3_CIT_PLAINTIFF"
-ELSEIF [days_since_liq] <= 180 AND ![protest_filed] THEN "PROTEST"
-ELSE "CIT_LITIGATION"
+ELSE "CLASS_MEMBER_CAPE_PHASE_3"
 ENDIF
 ```
 
@@ -47,8 +46,6 @@ ENDIF
 
 ```
 IF [path_id] IN ("CAPE_PHASE_1_RECENT_LIQ","CAPE_AFTER_PROTEST_WITHDRAWAL") THEN DateTimeAdd([liquidation_date],80,"days")
-ELSEIF [path_id] = "PROTEST" THEN DateTimeAdd([liquidation_date],180,"days")
-ELSEIF [path_id] = "CIT_LITIGATION" THEN DateTimeAdd([entry_date],730,"days")
 ELSEIF [path_id] = "REVIEW_OUTSIDE_WINDOW" AND !IsNull([liquidation_date]) THEN DateTimeAdd([liquidation_date],180,"days")
 ELSE Null()
 ENDIF
@@ -61,8 +58,7 @@ The ranking is deadline first, dollars second: an entry due tomorrow must never 
 ```
 route:
 IF StartsWith([path_id], "CAPE") THEN "Claim in CAPE"
-ELSEIF [path_id] = "PROTEST" THEN "File protest"
-ELSEIF [path_id] = "CIT_LITIGATION" THEN "File at CIT"
+ELSEIF [path_id] = "CLASS_MEMBER_CAPE_PHASE_3" THEN "Wait for CAPE class phase"
 ELSE "Review filing first"
 ENDIF
 

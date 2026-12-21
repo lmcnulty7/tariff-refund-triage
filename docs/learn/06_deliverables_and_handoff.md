@@ -1,9 +1,11 @@
 # 06 Deliverables and handoff: `src/deliver`, `templates/`, `app/`, `exports/powerbi`, `handoff/`, `csharp/`, `src/azure_deploy`
 
+> **Dated figures.** This walkthrough was written on the 2026-11-22 run (git tag `v1-2026-11-22`). On 2026-12-20 the analysis date moved, a class-member route was added for the court order of 2026-12-18 and the drawback screen began excluding Canada and Mexico exports (DECISIONS.md D079 to D081). Figures marked 2026-11-22 below are from the earlier run; current figures are in the README and `outputs/metrics.json`.
+
 ## What this module does
 
 - Turns `outputs/` into things people read: a one-screen static summary plus a full report (plotly), a two-page Streamlit app, a client memo, a one-pager, the README, and `SOURCES.md`.
-- Puts plain language on everything a reader sees: company names instead of `IMP-A`, four routes instead of seven path ids, short phrases instead of check ids. The data keeps the codes.
+- Puts plain language on everything a reader sees: company names instead of `IMP-A`, a handful of routes instead of eight path ids, short phrases instead of check ids. The data keeps the codes.
 - Exports the warehouse as a Power BI star schema (CSV and parquet) with exact expected totals, and renders build guides for Power BI, Alteryx and Power Automate.
 - Runs the pipeline on Azure for real (ADLS Gen2, Azure SQL, Data Factory, reconciled exactly to the local run) and reproduces one validation check in C# with LINQ. Fabric stays a reference layout.
 - Every number in prose comes from `outputs/metrics.json` through templates, so docs cannot drift from the data. All entry-level data is synthetic and every deliverable says so.
@@ -12,16 +14,17 @@
 
 **What it does.** The one place that turns codes into words: `IMPORTER_NAMES`, `ROUTE_OF_PATH` with `ROUTE_ORDER` (`labels.py:13-25`), and `CHECK_PHRASES` (`labels.py:28-39`), plus `route()`, `issue_text()` and `count_word()`.
 
-**The four routes (D040).** Seven detailed paths collapse to what a client does next:
+**The reader routes (D040, D081).** The detailed paths collapse to what a client does next:
 
 | route | paths |
 |---|---|
 | Claim in CAPE | CAPE_PHASE_1, CAPE_PHASE_1_RECENT_LIQ, CAPE_AFTER_PROTEST_WITHDRAWAL, CAPE_PHASE_3_CIT_PLAINTIFF |
-| File protest | PROTEST |
-| File at CIT | CIT_LITIGATION |
+| Wait for CAPE class phase | CLASS_MEMBER_CAPE_PHASE_3 (added 2026-12-20 for the class relief order) |
+| File protest | PROTEST (fallback only since the order) |
+| File at CIT | CIT_LITIGATION (fallback only since the order) |
 | Review filing first | REVIEW_OUTSIDE_WINDOW, NOT_ELIGIBLE |
 
-Phase 3 sits under "Claim in CAPE" because the action is the same (file a CAPE Declaration); prose that needs the distinction (README, memo, full report) quotes the Phase 3 amount separately because it is medium confidence. NOT_ELIGIBLE never fires on this data; if it did, a person should look, so it maps to review.
+Phase 3 for the importer with its own case sits under "Claim in CAPE" because the action is the same (file a CAPE Declaration). The class entries get their own route because nothing can be filed for them yet. NOT_ELIGIBLE never fires on this data; if it did, a person should look, so it maps to review.
 
 **Why it lives in `src/common/` and not in `deliver/`.** `analytics/refund_triage.py` writes `importer_name`, `route` and `issue` into the triage output, so the labels must be importable by analytics without depending on the deliverables layer. The data keeps `importer_id`, `path_id` and `dq_review_flags` next to them, so joins, filters and tests stay exact.
 

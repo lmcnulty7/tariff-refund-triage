@@ -1,10 +1,11 @@
-# IEEPA refund rules. Researched 2026-11-22 from fetched sources (see docs/_sources/refunds.md).
+# IEEPA refund rules. Researched 2026-11-22 from fetched sources (see docs/_sources/refunds.md); refreshed
+# 2026-12-20 for the class relief order of 2026-12-18 (rule_changes below).
 # Recovery paths are evaluated top to bottom; first match wins. Only entries carrying at least one
 # IEEPA Chapter 99 line should be evaluated. days_since_liquidation = as_of_date - liquidation_date
 # and is only defined for LIQUIDATED entries; rules that use day-count conditions are restricted to
 # LIQUIDATED so that no rule depends on a null liquidation date.
 version: 1
-as_of_date: "2026-11-22"
+as_of_date: "2026-12-20"
 ieepa_collection_window:
   start: "2025-02-04"
   end: "2026-02-23"
@@ -20,24 +21,28 @@ ieepa_collection_window:
     CIT class in Freestyle World uses payment dates 2025-02-01 to 2026-02-19, which is a class
     definition, not the collection window. The replacement Section 122 surcharge (10%, effective
     2026-02-24, scheduled to end 2026-07-24 after 150 days) is NOT an IEEPA duty and is NOT refunded through CAPE.
-# Developments after as_of_date that the recovery paths below do NOT yet reflect (DECISIONS.md D070). The
-# reader_note is rendered into the README, both report pages, the memo and the one-pager; {as_of} is filled in.
-later_developments:
+# Dated log of rule changes: when the source was published and when this file took it in. reader_note is
+# rendered into the README, both report pages, the memo, the one-pager and the app; {as_of} is filled in.
+rule_changes:
   reader_note: >-
-    Refund routes reflect the rules as of {as_of}, and the rules have changed since. After certifying a class
-    of IEEPA importers on 2026-10-08, the Court of International Trade on 2026-12-18 ordered CBP to reliquidate
-    class members' entries liquidated more than 80 days ago once a CAPE declaration is accepted (Freestyle
-    World, Slip Op. 26-156). CBP has 60 days to program CAPE and 30 more to announce it is ready, and the
-    government reserved its appeal rights. The File protest and File at CIT routes predate that order and are
-    not yet updated for it.
+    Refund routes reflect the rules as of {as_of}, including the Court of International Trade's class relief
+    order of 2026-12-18 (Freestyle World, Slip Op. 26-156). Importers without their own court case no longer
+    need to sue for entries liquidated more than 80 days ago: CBP must reliquidate them once it opens CAPE
+    Phase 3 to class members, which the order requires within about 90 days. The government reserved its
+    appeal rights, so the earlier protest and court deadlines are kept on each entry as a fallback.
   items:
-    - date: "2026-10-08"
+    - date_published: "2026-10-08"
+      date_implemented: "2026-11-22"
+      rule: "PROTEST and CIT_LITIGATION notes"
       what: >-
         CIT certified the class: importers of record that paid IEEPA duties, excluding any entity with its
-        own action (Freestyle World, Inc. v. U.S. Customs and Border Protection, Court No. 26-01088).
+        own action (Freestyle World, Inc. v. U.S. Customs and Border Protection, Court No. 26-01088). Noted
+        in the rules; no class-wide relief existed yet.
       source_url: "https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf"
       confidence: high
-    - date: "2026-12-18"
+    - date_published: "2026-12-18"
+      date_implemented: "2026-12-20"
+      rule: "CLASS_MEMBER_CAPE_PHASE_3 added ahead of PROTEST and CIT_LITIGATION; CAPE_PHASE_3_CIT_PLAINTIFF raised to high confidence"
       what: >-
         Slip Op. 26-156, stipulated class relief order: CBP shall reliquidate, without regard to IEEPA duties,
         class members' entries liquidated more than 80 days on which IEEPA duty was paid and not yet refunded,
@@ -145,9 +150,13 @@ recovery_paths:
       min_days_since_liquidation: 81
       cit_action_filed: true
     action: "Obtain the importer-specific CIT reliquidation order, have counsel give CBP the IOR number, withdraw any open protest, and file a Phase 3 CAPE Declaration."
-    source_url: "https://www.dwt.com/insights/2026/10/cit-certifies-ieepa-duty-refund-importer-class"
-    confidence: medium
+    source_url: "https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf"
+    confidence: high
     note: >-
+      Confirmed by the court: Slip Op. 26-156 (2026-12-18) describes "CAPE Phase 3" as the process CBP
+      "implemented and has employed to issue refunds for plaintiffs who have brought direct claims", and
+      quotes the standard order reliquidating plaintiffs' entries liquidated more than 80 days. Details
+      below are from practitioner alerts (https://www.dwt.com/insights/2026/10/cit-certifies-ieepa-duty-refund-importer-class).
       Phase 3 opened 2026-10-06 on a rolling basis for plaintiffs in pending CIT IEEPA cases whose
       entries are covered by court-ordered reliquidation (Judge Eaton's mid-July 2026 order directing
       reliquidation of plaintiffs' entries liquidated more than 80 days, including finally liquidated
@@ -155,8 +164,29 @@ recovery_paths:
       biweekly (Troutman 2026-10-02). CBP issued no CSMS and did not update cbp.gov for Phase 3 (DWT);
       the cbp.gov page (modified 2026-11-02) still lists final-liquidation entries as a later
       deployment. Sources are law firm and broker alerts citing CBP court declarations.
+  - id: CLASS_MEMBER_CAPE_PHASE_3
+    label: "CAPE Phase 3 for class members: liquidated more than 80 days, no court case of its own (not open yet)"
+    enabled: true
+    launch_date: null
+    conditions:
+      liquidation_status_in: [LIQUIDATED]
+      min_days_since_liquidation: 81
+      cit_action_filed: false
+    action: "No lawsuit is needed. Prepare the CAPE Phase 3 declaration and confirm ACH refund enrollment now; file when CBP gives notice that CAPE accepts class members (due within about 90 days of 2026-12-18). Keep the fallback protest or court date on the calendar while the government's appeal rights are open."
+    source_url: "https://www.cit.uscourts.gov/sites/cit/files/26-156.pdf"
+    confidence: medium
+    note: >-
+      Added 2026-12-20. The class is every importer of record that paid IEEPA duty and has no separately
+      filed action. The order covers entries liquidated for more than 80 days where the duty has not been
+      refunded and a CAPE declaration is accepted; CBP has 60 days to program CAPE and 30 more to post
+      notice of readiness, so there is no filing date yet and no deadline is set here. Confidence is
+      medium because the order is not yet implemented in CAPE, the government reserved its appeal rights,
+      and how CBP will treat an entry under an open protest in this phase is not stated. Set enabled to
+      false to return these entries to the PROTEST and CIT_LITIGATION rules below (the position before the
+      order), which is also how outputs/refund_what_moved.csv is computed.
   - id: PROTEST
     label: "Protest window open (liquidated 81 to 180 days, no protest, no CIT action)"
+    fallback_only_since: "2026-12-20"
     launch_date: null
     conditions:
       liquidation_status_in: [LIQUIDATED]
@@ -179,6 +209,7 @@ recovery_paths:
       Federal Circuit appeal on non-litigant relief is pending.
   - id: CIT_LITIGATION
     label: "CIT litigation (liquidated over 80 days with a protest on file, or protest window closed)"
+    fallback_only_since: "2026-12-20"
     launch_date: null
     conditions:
       liquidation_status_in: [LIQUIDATED]

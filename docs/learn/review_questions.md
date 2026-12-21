@@ -1,11 +1,11 @@
 # Review questions
 
-Fifty-seven questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
+59 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
 
 ## A. Domain
 
 **1. In one minute, what does this project do?**
-It takes an importer's customs entry data, finds the IEEPA duty on every line by its Chapter 99 number, decides for every entry which refund route applies (CAPE, protest, or Court of International Trade) and how many days are left, and ranks the work by deadline first, dollars second. The result: $79.2M of IEEPA duty is recoverable across three importers, and $26.2M has a filing deadline within 90 days. Around that it checks data quality, screens drawback and missed USMCA claims, and models tariff scenarios.
+It takes an importer's customs entry data, finds the IEEPA duty on every line by its Chapter 99 number, decides for every entry which refund route applies (CAPE now, the CAPE class phase ordered by the court on 2026-12-18, or a filing review) and how many days are left, and ranks the work by deadline first, dollars second. The result as of 2026-12-20: $79.2M of IEEPA duty is recoverable across three importers, and $16.9M has a filing deadline within 90 days. Around that it checks data quality, screens drawback and missed USMCA claims, and models tariff scenarios.
 
 **2. What did the Supreme Court decide, and when?**
 *Learning Resources, Inc. v. Trump*, decided 2026-02-20 together with *V.O.S. Selections*: IEEPA does not authorize tariffs (6 to 3). The majority said nothing about refunds. CBP stopped collecting IEEPA duties for goods entered on or after 12:00 a.m. ET on 2026-02-24 (CSMS 67834313), so the last entry date with IEEPA duty is 2026-02-23.
@@ -133,7 +133,7 @@ Because the cost of missing a deadline is not the same as the cost of filing a w
 IEEPA duty is recovered through the refund paths, so it is excluded from the drawback base and reported only as context in the USMCA analysis. Each dollar is counted once, in the place it will actually be recovered.
 
 **41. How is the drawback estimate built?**
-Exports and imports are matched on importer and 8-digit HTS (10 digits for "Other" lines), import on or before export and within five years, and inside the five-year claim window as of the analysis date. Within a match set the highest duty-per-unit lines are designated first, quantities are drawn down so no import is used twice, and the estimate is 99% of designated duty. Known flaw: the synthetic exports all go to Canada or Mexico, and under 19 U.S.C. 1313(j)(4)(A) those do not count as exports for substitution drawback, so the estimate is overstated and is not reported as a headline figure (D069).
+Exports and imports are matched on importer and 8-digit HTS (10 digits for "Other" lines), import on or before export and within five years, and inside the five-year claim window as of the analysis date. Within a match set the highest duty-per-unit lines are designated first, quantities are drawn down so no import is used twice, and the estimate is 99% of designated duty. Exports to Canada and Mexico are left out, because under 19 U.S.C. 1313(j)(4)(A) exporting substituted merchandise to a USMCA country is not an exportation for substitution drawback; the summary shows the figure with and without them (D080).
 
 **42. What does the scenario model assume?**
 Baseline is the post-ruling regime: base duty, Section 301 and allocated MPF on the last 12 months of entries. A scenario adds a rate by country and/or chapter, optionally exempting USMCA-claimed lines, or re-applies the IEEPA schedule as of a date, including the 15% top-up computed from each line's actual base rate. Quantities do not respond to price; it is a first-order cost view.
@@ -186,4 +186,10 @@ A free account with $200 of credit, and a target under $5. Azure SQL uses the fr
 
 **57. What is LINQ, and what does your C# check do with it?**
 Language Integrated Query: SQL-shaped queries over in-memory collections in C#. `from l in lines join p in parts on l.PartKey equals p.PartKey where l.CountryOfOrigin != p.OriginCountry orderby ... select new ExceptionRow(...)` is check V03: join each entry line to the ERP part master and keep lines whose declared origin differs. Execution is deferred until the query is enumerated (`.ToList()` runs it once), and the join builds a hash lookup, so it is linear, not a nested loop. Money is `decimal`. A pytest test requires the C# output to equal the SQL check row for row (621 rows).
+
+**58. A court order changed the refund rules on a Friday. What did you do?**
+On 2026-12-18 the Court of International Trade ordered class relief: importers without their own case no longer need to sue for entries liquidated more than 80 days ago, and wait for CBP to open CAPE Phase 3 to them. I read the order, added one rule to the YAML ahead of the protest and court rules, and reran. To show the effect of the rule alone I ran the triage twice on the same data and date, with and without it: 1,536 entries and $29.2M moved off the protest and court routes, and total IEEPA duty was identical in both runs. Because the government reserved its appeal rights, each moved entry keeps its earlier route and deadline as a fallback.
+
+**59. Why is the class route separate from "Claim in CAPE"?**
+Because nothing can be filed for it yet. CBP has 60 days from the order to program CAPE and 30 more to give notice. A route name should say what the client does this week; for these entries that is prepare the declaration, confirm ACH enrollment and keep the fallback dates, not file.
 

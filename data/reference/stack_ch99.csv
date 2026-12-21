@@ -1,0 +1,91 @@
+heading,program,kind,countries,rate_pct,effective_date,end_date,source_url,confidence,note,found_in,in_live_hts
+9903.03.01,SECTION_122,DUTY,ALL,10.0,2026-02-24,2026-07-23,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b,high,,csms_67844987_s122.html,not_checked
+9903.03.03,SECTION_122,EXEMPTION,ALL,0.0,2026-02-24,2026-07-23,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b,high,annex_list,text/s122_annex1.txt,not_checked
+9903.03.06,SECTION_122,EXEMPTION,ALL,0.0,2026-02-24,2026-07-23,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b,high,s232_goods,csms_67844987_s122.html,not_checked
+9903.03.07,SECTION_122,EXEMPTION,CA,0.0,2026-02-24,2026-07-23,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b,high,usmca_duty_free,csms_67844987_s122.html,not_checked
+9903.03.08,SECTION_122,EXEMPTION,MX,0.0,2026-02-24,2026-07-23,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b,high,usmca_duty_free,csms_67844987_s122.html,not_checked
+9903.94.05,SECTION_232_AUTO_PARTS,DUTY,ALL,25.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3de7ef9,high,,csms_64913145_s232_autoparts.html,not_checked
+9903.94.06,SECTION_232_AUTO_PARTS,EXEMPTION,CA;MX,0.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3de7ef9,high,usmca_claimed,csms_64913145_s232_autoparts.html,not_checked
+9903.94.42,SECTION_232_AUTO_PARTS,ZERO_AT_CAP,JP,0.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f2c91c,high,no additional duty: column 1 rate is at or above the cap,csms_66242844_japan.html,not_checked
+9903.94.43,SECTION_232_AUTO_PARTS,CAPPED_DUTY,JP,15.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f2c91c,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_66242844_japan.html,not_checked
+9903.94.52,SECTION_232_AUTO_PARTS,ZERO_AT_CAP,EU:AT;BE;BG;HR;CY;CZ;DK;EE;FI;FR;DE;GR;HU;IE;IT;LV;LT;LU;MT;NL;PL;PT;RO;SK;SI;ES;SE,0.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f4360e,high,no additional duty: column 1 rate is at or above the cap,csms_66336270_eu.html,not_checked
+9903.94.53,SECTION_232_AUTO_PARTS,CAPPED_DUTY,EU:AT;BE;BG;HR;CY;CZ;DK;EE;FI;FR;DE;GR;HU;IE;IT;LV;LT;LU;MT;NL;PL;PT;RO;SK;SI;ES;SE,15.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3f4360e,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_66336270_eu.html,not_checked
+9903.94.62,SECTION_232_AUTO_PARTS,ZERO_AT_CAP,KR,0.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3fe2566,high,no additional duty: column 1 rate is at or above the cap,csms_66987366_korea.html,not_checked
+9903.94.63,SECTION_232_AUTO_PARTS,CAPPED_DUTY,KR,15.0,2026-02-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3fe2566,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_66987366_korea.html,not_checked
+9903.82.02,SECTION_232_METALS,DUTY,ALL,50.0,2026-04-06,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d,medium,,csms_68855869_s232_metals_adj.html,not_checked
+9903.82.09,SECTION_232_METALS,DUTY,ALL,25.0,2026-04-06,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d,medium,,csms_68855869_s232_metals_adj.html,not_checked
+9903.05.01,SECTION_301_BR,DUTY,BR,25.0,2026-07-22,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42178c8,high,,csms_69302472_s301_brazil.html,not_checked
+9903.05.03,SECTION_301_BR,EXEMPTION,ALL,0.0,2026-07-22,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42178c8,high,annex_list,text/s301_brazil_hts_list.txt,not_checked
+9903.05.07,SECTION_301_BR,EXEMPTION,ALL,0.0,2026-07-22,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42178c8,high,s232_goods,csms_69302472_s301_brazil.html,not_checked
+9903.88.01,SECTION_301_CN,DUTY,CN,25.0,,,https://www.cbp.gov/trade/programs-administration/entry-summary/section-301-trade-remedies/faqs,medium,assigned by HTS chapter (D013),,not_checked
+9903.88.03,SECTION_301_CN,DUTY,CN,25.0,,,https://www.cbp.gov/trade/programs-administration/entry-summary/section-301-trade-remedies/faqs,medium,assigned by HTS chapter (D013),,not_checked
+9903.88.15,SECTION_301_CN,DUTY,CN,7.5,,,https://www.cbp.gov/trade/programs-administration/entry-summary/section-301-trade-remedies/faqs,medium,assigned by HTS chapter (D013),,not_checked
+9903.05.20,SECTION_301_FL,DUTY,DZ,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.21,SECTION_301_FL,DUTY,AO,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.22,SECTION_301_FL,DUTY,AR,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.23,SECTION_301_FL,DUTY,AU,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.24,SECTION_301_FL,DUTY,BS,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.25,SECTION_301_FL,DUTY,BH,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.26,SECTION_301_FL,DUTY,BD,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.27,SECTION_301_FL,DUTY,BR,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.28,SECTION_301_FL,DUTY,KH,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.29,SECTION_301_FL,DUTY,CA,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.30,SECTION_301_FL,DUTY,CL,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.31,SECTION_301_FL,DUTY,CN,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.32,SECTION_301_FL,DUTY,CO,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.33,SECTION_301_FL,DUTY,CR,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.34,SECTION_301_FL,DUTY,DO,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.35,SECTION_301_FL,DUTY,EC,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.36,SECTION_301_FL,DUTY,EG,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.37,SECTION_301_FL,DUTY,SV,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.38,SECTION_301_FL,ZERO_AT_CAP,EU:AT;BE;BG;HR;CY;CZ;DK;EE;FI;FR;DE;GR;HU;IE;IT;LV;LT;LU;MT;NL;PL;PT;RO;SK;SI;ES;SE,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,no additional duty: column 1 rate is at or above the cap,csms_69326983_s301fl.html,not_checked
+9903.05.39,SECTION_301_FL,CAPPED_DUTY,EU:AT;BE;BG;HR;CY;CZ;DK;EE;FI;FR;DE;GR;HU;IE;IT;LV;LT;LU;MT;NL;PL;PT;RO;SK;SI;ES;SE,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_69326983_s301fl.html,not_checked
+9903.05.40,SECTION_301_FL,DUTY,GT,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.41,SECTION_301_FL,DUTY,GY,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.42,SECTION_301_FL,DUTY,HN,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.43,SECTION_301_FL,DUTY,HK,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.44,SECTION_301_FL,DUTY,IN,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.45,SECTION_301_FL,DUTY,ID,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.46,SECTION_301_FL,DUTY,IQ,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.47,SECTION_301_FL,DUTY,IL,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.48,SECTION_301_FL,ZERO_AT_CAP,JP,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,no additional duty: column 1 rate is at or above the cap,csms_69326983_s301fl.html,not_checked
+9903.05.49,SECTION_301_FL,CAPPED_DUTY,JP,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_69326983_s301fl.html,not_checked
+9903.05.50,SECTION_301_FL,DUTY,JO,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.51,SECTION_301_FL,DUTY,KZ,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.52,SECTION_301_FL,DUTY,KW,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.53,SECTION_301_FL,DUTY,LY,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.54,SECTION_301_FL,DUTY,MY,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.55,SECTION_301_FL,DUTY,MX,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.56,SECTION_301_FL,DUTY,MA,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.57,SECTION_301_FL,DUTY,NZ,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.58,SECTION_301_FL,DUTY,NI,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.59,SECTION_301_FL,DUTY,NG,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.60,SECTION_301_FL,DUTY,NO,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.61,SECTION_301_FL,DUTY,OM,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.62,SECTION_301_FL,DUTY,PK,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.63,SECTION_301_FL,DUTY,PE,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.64,SECTION_301_FL,DUTY,PH,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.65,SECTION_301_FL,DUTY,QA,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.66,SECTION_301_FL,DUTY,RU,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.67,SECTION_301_FL,DUTY,SA,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.68,SECTION_301_FL,DUTY,SG,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.69,SECTION_301_FL,DUTY,ZA,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.70,SECTION_301_FL,ZERO_AT_CAP,KR,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,no additional duty: column 1 rate is at or above the cap,csms_69326983_s301fl.html,not_checked
+9903.05.71,SECTION_301_FL,CAPPED_DUTY,KR,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_69326983_s301fl.html,not_checked
+9903.05.72,SECTION_301_FL,DUTY,LK,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.73,SECTION_301_FL,ZERO_AT_CAP,CH,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,no additional duty: column 1 rate is at or above the cap,csms_69326983_s301fl.html,not_checked
+9903.05.74,SECTION_301_FL,CAPPED_DUTY,CH,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_69326983_s301fl.html,not_checked
+9903.05.75,SECTION_301_FL,ZERO_AT_CAP,TW,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,no additional duty: column 1 rate is at or above the cap,csms_69326983_s301fl.html,not_checked
+9903.05.76,SECTION_301_FL,CAPPED_DUTY,TW,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,"additional duty = cap minus column 1 rate, when column 1 is below the cap",csms_69326983_s301fl.html,not_checked
+9903.05.77,SECTION_301_FL,DUTY,TH,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.78,SECTION_301_FL,DUTY,TT,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.79,SECTION_301_FL,DUTY,TR,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.80,SECTION_301_FL,DUTY,AE,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.81,SECTION_301_FL,DUTY,GB,10.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.82,SECTION_301_FL,DUTY,UY,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.83,SECTION_301_FL,DUTY,VE,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.84,SECTION_301_FL,DUTY,VN,12.5,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,,csms_69326983_s301fl.html,not_checked
+9903.05.86,SECTION_301_FL,EXEMPTION,ALL,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,annex_list,text/fl_hts_list.txt,not_checked
+9903.05.90,SECTION_301_FL,EXEMPTION,ALL,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,s232_goods,csms_69326983_s301fl.html,not_checked
+9903.05.93,SECTION_301_FL,EXEMPTION,CA,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,usmca_duty_free,csms_69326983_s301fl.html,not_checked
+9903.05.94,SECTION_301_FL,EXEMPTION,MX,0.0,2026-07-24,,https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887,high,usmca_duty_free,csms_69326983_s301fl.html,not_checked

@@ -1,5 +1,7 @@
 # Azure deployment
 
+> **Dated record.** This page describes the deployment and run of 2026-11-23 on the dataset with analysis date 2026-11-22 (git tag `v1-2026-11-22`). The figures below matched that dataset exactly. The data and rules have changed since (DECISIONS.md D079 to D081) and the Azure resources were deleted before the repository was published; `make azure-up` recreates them.
+
 **The pipeline runs on Azure and gives the same answer as the local run, to the cent.** The ADF pipeline loaded 11 files from ADLS Gen2 into Azure SQL, rebuilt the warehouse with the transpiled T-SQL, and computed IEEPA duty per line in a mapping data flow: 15,458 lines and $79,209,927.04, the same as `outputs/metrics.json`. All 41 reconciled figures match exactly. Estimated spend: about $0.45 of the $200 free credit. All entry-level data is synthetic.
 
 ## Architecture

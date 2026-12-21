@@ -29,8 +29,15 @@ DEADLINE_PASSED = "6: deadline passed"
 BUCKET_ORDER = [label for _, label in DEADLINE_BUCKETS] + [NO_DEADLINE, DEADLINE_PASSED]
 
 
-def load_rules(path=None) -> dict:
+CLASS_RULE = "CLASS_MEMBER_CAPE_PHASE_3"  # added for the 2026-12-18 class relief order (D081)
+
+
+def load_rules(path=None, disable: tuple[str, ...] = ()) -> dict:
+    """Rules in file order. A rule with `enabled: false`, or named in `disable`, is left out: that is how the
+    position before a rule change is recomputed on the same data (refund_what_moved.csv)."""
     rules = yaml.safe_load((path or CONFIG / "refund_rules.yaml").read_text())
+    rules["recovery_paths"] = [r for r in rules["recovery_paths"]
+                               if r.get("enabled", True) and r["id"] not in disable]
     for r in rules["recovery_paths"]:
         bad = set(r.get("conditions") or {}) - ALLOWED_CONDITIONS
         if bad:
@@ -155,6 +162,15 @@ def action_list(t: pd.DataFrame) -> pd.DataFrame:
     a = t.sort_values(cols, ascending=asc, na_position="last", kind="mergesort").reset_index(drop=True)
     a.insert(0, "rank", a.index + 1)
     return a
+
+
+def what_moved(before: pd.DataFrame, after: pd.DataFrame) -> pd.DataFrame:
+    """Entries and IEEPA duty by (route before, route after) for the same entries under two rule sets."""
+    j = before[["entry_number", "route", "ieepa_duty"]].merge(
+        after[["entry_number", "route"]], on="entry_number", suffixes=("_before", "_after"), validate="1:1")
+    return (j.groupby(["route_before", "route_after"], as_index=False)
+             .agg(entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum"))
+             .sort_values(["route_before", "route_after"]).reset_index(drop=True))
 
 
 def summary(t: pd.DataFrame) -> pd.DataFrame:

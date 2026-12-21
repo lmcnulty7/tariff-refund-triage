@@ -13,7 +13,7 @@ import pandas as pd
 
 from common.http import fetch_json, now_iso
 from common.paths import CONFIG, RAW, REFERENCE
-from refdata import hts, trade_flows
+from refdata import hts, stack_headings, stack_scope, trade_flows
 
 
 def verify_ch99() -> tuple[pd.DataFrame, str]:
@@ -38,6 +38,10 @@ def main() -> dict:
     log["trade_flows"] = {"rows": len(t), "status": s}
     v, s = verify_ch99()
     log["ch99_verification"] = {"headings": len(v), "in_live_hts": int(v.in_live_hts.sum()), "status": s}
+    # 2026 tariff stack reference tables, built offline from the cached CBP lists (data/raw/tariff_stack/)
+    sc, hd = stack_scope.build(), stack_headings.build()
+    log["tariff_stack"] = {"scope_codes": len(sc), "headings": len(hd),
+                           "headings_found_in_cached_source": int((hd.found_in != "").sum())}
     (RAW / "fetch_log.json").write_text(json.dumps(log, indent=1))
     print(json.dumps({k: (v if k == "run_at" else {kk: vv for kk, vv in v.items() if kk != "status"})
                       for k, v in log.items()}, indent=1))

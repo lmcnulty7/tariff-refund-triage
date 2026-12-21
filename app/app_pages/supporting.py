@@ -67,10 +67,10 @@ with dq_tab:
                      width="stretch")
 
 with db_tab:
-    st.markdown("**Substitution drawback screen (19 U.S.C. 1313(j)(2)).** Exports matched to imports of the same "
-                "8-digit HTS within 5 years, 99% of designated duty. IEEPA duty is excluded because it is recovered "
-                "through the refund routes.")
-    st.warning(tx["drawback_caveat"])
+    st.markdown(f"**About {tx['drawback']} of duty drawback.** Substitution drawback (19 U.S.C. 1313(j)(2)): "
+                "exports outside USMCA matched to imports of the same 8-digit HTS within 5 years, 99% of designated "
+                "duty. IEEPA duty is excluded because it is recovered through the refund routes.")
+    st.caption(f"{tx['drawback_note']} {tx['drawback_bridge_sentence']}")
     s = csv("drawback_summary.csv")
     st.dataframe(s.assign(importer=s.importer_id.map(IMPORTER_NAMES))[
                      ["importer", "exports_matched", "exports_total", "designated_import_lines", "designated_duty",

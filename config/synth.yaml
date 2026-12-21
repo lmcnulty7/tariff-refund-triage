@@ -69,7 +69,7 @@ importers:
     origins: {MX: 0.32, CA: 0.14, CN: 0.24, JP: 0.10, DE: 0.10, KR: 0.06, IN: 0.04}
     usmca_eligible_share: 0.80       # of CA and MX origin parts
     exports_share_of_import_qty: 0.04
-    export_destinations: {CA: 0.6, MX: 0.4}
+    export_destinations: {CA: 0.35, MX: 0.25, DE: 0.15, GB: 0.10, JP: 0.10, AU: 0.05}
     products:
       - {stem: "BRAKE PAD SET", hts6: "870830", price: [18, 60], unit: "SET"}
       - {stem: "BRAKE ROTOR", hts6: "870830", price: [25, 90], unit: "PCS"}
@@ -106,7 +106,7 @@ importers:
     origins: {CN: 0.46, VN: 0.24, MX: 0.08, TW: 0.08, KR: 0.05, IN: 0.06, BR: 0.03}
     usmca_eligible_share: 0.60
     exports_share_of_import_qty: 0.02
-    export_destinations: {CA: 1.0}
+    export_destinations: {CA: 0.5, GB: 0.25, AU: 0.25}
     products:
       - {stem: "USB-C WALL CHARGER", hts6: "850440", price: [4, 18], unit: "PCS"}
       - {stem: "WIRELESS EARBUDS", hts6: "851830", price: [8, 45], unit: "PCS"}

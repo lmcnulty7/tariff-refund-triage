@@ -10,7 +10,7 @@ Create a list with these columns (import `outputs/refund_action_list.csv` with "
 |---|---|---|
 | Title | single line | `entry_number` |
 | Importer | choice (the three company names) | `importer_name` |
-| Route | choice: Claim in CAPE, File protest, File at CIT, Review filing first | `route` |
+| Route | choice: Claim in CAPE, Wait for CAPE class phase, File protest, File at CIT, Review filing first | `route` |
 | PathId | single line (detail, for the filing team) | `path_id` |
 | Rank | number | `rank` (deadline first, then dollars) |
 | IeepaDuty | currency | `ieepa_duty` |

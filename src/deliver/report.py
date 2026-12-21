@@ -150,8 +150,9 @@ rules are real and sourced.</p>
 <div class="card"><h2>Refund dollars by deadline month and route</h2>{chart}</div>
 <div class="card side" id="no-deadline" aria-label="Entries without a deadline">
 <h2>No deadline yet</h2><div class="v">{esc(tx['no_deadline'])}</div>
-<p>{esc(tx['no_deadline_entries'])} entries. Unliquidated entries (the 80-day CAPE clock starts at liquidation)
-and the CAPE Phase 3 entries of the importer with its own CIT case.</p>
+<p>{esc(tx['no_deadline_entries'])} entries. Unliquidated entries (the 80-day CAPE clock starts at liquidation),
+the CAPE Phase 3 entries of the importer with its own CIT case, and {esc(tx['route_class_duty'])} waiting for CBP to
+open CAPE to class members under the 2026-12-18 court order.</p>
 <hr><h2>Deadline passed</h2><div class="v2">{esc(tx['deadline_passed'])}</div>
 <p>{esc(tx['deadline_passed_entries'])} entries filed with an IEEPA duty line outside the IEEPA dates; the
 protest window has closed.</p>
@@ -260,15 +261,27 @@ def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
         "Planted": sc.injected.map("{:,}".format), "Caught": sc.true_positives.map("{:,}".format),
         "Precision": sc.precision.map("{:.3f}".format), "Recall": sc.recall.map("{:.3f}".format)}),
         numeric=("Flagged", "Planted", "Caught", "Precision", "Recall"))
+    before = {r["route"]: r for r in m["analytics"]["routes_before_class_order"]}
+    now = m["by_route"]
+    moved_tbl = table(pd.DataFrame({
+        "Route": ROUTE_ORDER,
+        "Before the order": [usd(before.get(r, {}).get("ieepa_duty", 0)) for r in ROUTE_ORDER],
+        "Entries before": [f"{before.get(r, {}).get('entries', 0):,}" for r in ROUTE_ORDER],
+        "With the order": [usd(now.get(r, {}).get("duty", 0)) for r in ROUTE_ORDER],
+        "Entries with": [f"{now.get(r, {}).get('entries', 0):,}" for r in ROUTE_ORDER]}),
+        numeric=("Before the order", "Entries before", "With the order", "Entries with"))
     exc = m["validation"]["exceptions_by_check"]
     exc_tbl = table(pd.DataFrame({"Check": [CHECK_PHRASES.get(k, k) for k in exc],
                                   "Exceptions": [f"{v:,}" for v in exc.values()]}), numeric=("Exceptions",))
     db = pd.read_csv(OUTPUTS / "drawback_summary.csv")
     db_tbl = table(pd.DataFrame({
         "Importer": db.importer_id.map(IMPORTER_NAMES), "Exports matched": db.exports_matched.map("{:,}".format),
+        "Exports to Canada or Mexico (left out)": db.exports_to_usmca_excluded.map("{:,}".format),
+        "If every export counted": db.estimate_if_all_exports_counted.map(usd),
         "Designated duty": db.designated_duty.map(usd), "Estimated drawback": db.estimated_drawback.map(usd),
         "IEEPA duty excluded": db.ieepa_excluded.map(usd)}),
-        numeric=("Exports matched", "Designated duty", "Estimated drawback", "IEEPA duty excluded"))
+        numeric=("Exports matched", "Exports to Canada or Mexico (left out)", "If every export counted",
+                 "Designated duty", "Estimated drawback", "IEEPA duty excluded"))
     fta = pd.read_csv(OUTPUTS / "fta_summary.csv")
     fta_tbl = table(pd.DataFrame({
         "Importer": fta.importer_id.map(IMPORTER_NAMES), "Utilization": fta.utilization_rate.map("{:.1%}".format),
@@ -288,15 +301,20 @@ def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
 <p class="headline">{esc(tx['headline_sentence'])}</p>
 <p><b>{esc(tx['ieepa_total'])} of IEEPA duty</b> was paid on {esc(tx['ieepa_entries'])} entries
 ({esc(tx['ieepa_share_of_duty'])} of all duty). Claim in CAPE: {esc(tx['route_cape_duty'])}, of which
-{esc(tx['cape_p3_duty'])} is CAPE Phase 3 for the importer with its own CIT case. File protest:
-{esc(tx['route_protest_duty'])}. File at CIT: {esc(tx['route_cit_duty'])}. Review filing first:
-{esc(tx['route_review_duty'])}.</p>
+{esc(tx['cape_p3_duty'])} is CAPE Phase 3 for the importer with its own CIT case. Wait for CAPE class phase:
+{esc(tx['route_class_duty'])}. Review filing first: {esc(tx['route_review_duty'])}.</p>
 <h2>Refund triage</h2>
 <p>Each entry with IEEPA duty is routed by the first matching rule in <code>config/refund_rules.yaml</code>:
-unliquidated or liquidated within 80 days goes to CAPE; liquidated 81 to 180 days without a protest goes to a protest
-plus a CIT filing; older entries need a 28 U.S.C. 1581(i) action within two years of deposit, unless the importer is a
-CIT plaintiff (CAPE Phase 3). Entries with an IEEPA duty line dated outside the IEEPA collection window are filing
-errors and go to review.</p>
+unliquidated or liquidated within 80 days goes to CAPE; liquidated longer than that goes to CAPE Phase 3, open now
+for an importer with its own CIT case and ordered on 2026-12-18 for every other importer as a class member, once CBP
+gives notice. Entries with an IEEPA duty line dated outside the IEEPA collection window are filing errors and go to
+review.</p>
+<h3>What the 2026-12-18 class order moved</h3>
+<p>{esc(tx['what_moved_sentence'])} The same entries on the same date, routed with and without the new rule. The
+government reserved its appeal rights, so each class-route entry keeps its earlier route and deadline as a fallback:
+{esc(tx['class_fallback_90d_duty'])} on {esc(tx['class_fallback_90d_entries'])} entries would have a fallback
+deadline within 90 days.</p>
+<div class="card" id="what-moved">{moved_tbl}</div>
 <div class="card">{d[0]}</div>
 <div class="card">{d[1]}</div>
 <h3>By importer, route and detailed rule</h3>
@@ -318,9 +336,9 @@ score alone would flag {esc(tx['fuzzy_only_pairs'])} pairs at {esc(tx['fuzzy_onl
 <div class="card">{score_tbl}</div>
 <div class="card">{exc_tbl}</div>
 <h2>Duty drawback (substitution, 19 U.S.C. 1313(j)(2))</h2>
-<p>Exports matched to imports of the same 8-digit HTS within five years; IEEPA duty excluded because it is recovered
-through the refund routes.</p>
-<p id="drawback-caveat"><b>Read this figure with care.</b> {esc(tx['drawback_caveat'])}</p>
+<p>Exports to countries outside USMCA matched to imports of the same 8-digit HTS within five years; IEEPA duty
+excluded because it is recovered through the refund routes.</p>
+<p id="drawback-note">{esc(tx['drawback_note'])} {esc(tx['drawback_bridge_sentence'])}</p>
 <div class="card">{db_tbl}</div>
 <h2>USMCA utilization</h2>
 <p>USMCA-eligible Canadian and Mexican lines filed without the preference claim. Base duty is recoverable by a

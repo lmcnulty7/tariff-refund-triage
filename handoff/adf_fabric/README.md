@@ -1,5 +1,7 @@
 # Azure Data Factory (deployed) and Fabric (reference)
 
+> **Dated record.** These definitions are what was deployed and run on 2026-11-23 against the 2026-11-22 dataset. The deployment has since been deleted; the figures quoted here are from that run.
+
 **The ADF definitions here are deployed and have run.** They are the JSON read back from factory `adf-trt-460db6` after deployment, in the folder layout ADF Git integration uses. Pipeline run `f8f683c3-276a-4eb9-b463-92e057a2d086` succeeded on 2026-11-23 in 265 seconds, and its output reconciles exactly to the local run (`outputs/azure_pipeline_run.json`, `outputs/azure_reconciliation.csv`). Architecture, costs and a demo script: [../../docs/azure_deployment.md](../../docs/azure_deployment.md). All entry-level data is synthetic.
 
 **Fabric is not deployed.** `fabric_lakehouse_layout.md` stays a reference layout (Fabric needs a work or school account and a Fabric capacity, so it was out of scope for this deployment).

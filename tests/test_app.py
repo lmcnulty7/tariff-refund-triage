@@ -37,10 +37,10 @@ def test_action_list_headline_and_filters(con):
     df = at.dataframe[0].value
     assert list(df["rank"][:3]) == [1, 2, 3]
     assert not any(RAW_ID.search(str(v)) for col in ("importer_name", "route", "issue") for v in df[col])
-    at.pills(key="f_route").set_value(["File protest"]).run()
+    at.pills(key="f_route").set_value(["Wait for CAPE class phase"]).run()
     assert not at.exception
     df = at.dataframe[0].value
-    assert len(df) > 0 and set(df.route) == {"File protest"}
+    assert len(df) > 0 and set(df.route) == {"Wait for CAPE class phase"}
     assert df["rank"].is_monotonic_increasing  # filtering keeps the global ranking order
 
 

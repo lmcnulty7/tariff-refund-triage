@@ -19,7 +19,7 @@ Layers: `raw` (generator output, as delivered) -> `ref` (researched reference da
 | port_code | text | 4-digit CBP port of entry (for example 2704 Los Angeles, 2304 Laredo). |
 | mode_of_transport | text | `truck` for Canada and Mexico land ports, otherwise `ocean`. |
 | country_of_export | text | ISO 3166 alpha-2. |
-| liquidation_status | text | `UNLIQUIDATED`, `LIQUIDATED` or `EXTENDED` as of the analysis date (2026-11-22). |
+| liquidation_status | text | `UNLIQUIDATED`, `LIQUIDATED` or `EXTENDED` as of the analysis date (2026-12-20). |
 | liquidation_date | date | Set only when liquidated. Entry date + about 314 days, posted on a Friday; + 365 days if extended. |
 | extension_flag | bool | Liquidation extended one year. |
 | protest_filed / protest_date | bool / date | Protest filed after liquidation (synthetic share per importer). |
@@ -80,11 +80,11 @@ No program label is provided: IEEPA rows are identified by joining `hts_number` 
 | `dim_importer`, `dim_part`, `dim_hts`, `dim_country`, `dim_date` | one row per member | `dim_hts.duty_program` labels BASE, SECTION_301, IEEPA program or OTHER_CH99; `dim_date.in_ieepa_window`. |
 | `fct_entry_tariff` | tariff row | `is_chapter99`, `is_ieepa`, `duty_program`, `ieepa_program`, `rate_pct`, `duty_amount`. |
 | `fct_entry_line` | entry line | header context plus `base_duty`, `s301_duty`, `ieepa_duty`, `total_duty`, `ieepa_line_count`. |
-| `fct_entry` | entry | totals, `days_since_liquidation` (as of 2026-11-22), `cit_action_filed`, `header_line_mismatch`. |
+| `fct_entry` | entry | totals, `days_since_liquidation` (as of 2026-12-20), `cit_action_filed`, `header_line_mismatch`. |
 | `dq_exceptions` | exception | `check_id`, entry, line, part, `detail`, `duty_at_stake`. |
 | `dq_scorecard` | check | flagged, injected, true positives, precision, recall. |
 | `dq_near_dup_pairs` | part pair | fuzzy score, both HTS numbers. |
-| `refund_triage` | entry with IEEPA duty | `importer_id` and `importer_name` (fictional company name); `ieepa_duty`; `path_id` (detailed rule) and `route` (Claim in CAPE, File protest, File at CIT, Review filing first); `deadline_date`; `days_remaining` and `days_since_liquidation` (whole days, blank when there is no deadline or no liquidation); `deadline_bucket` (1: due within 7 days, 2: 8 to 30, 3: 31 to 90, 4: over 90, 5: no deadline yet, 6: deadline passed); `action`; `dq_review_flags` (check ids) and `issue` (the same flags as plain phrases). |
+| `refund_triage` | entry with IEEPA duty | `importer_id` and `importer_name` (fictional company name); `ieepa_duty`; `path_id` (detailed rule) and `route` (Claim in CAPE, Wait for CAPE class phase, Review filing first; File protest and File at CIT only as fallback values); `fallback_route` and `fallback_deadline_date` (class-route entries only: the route and deadline under the rules before the 2026-12-18 class order); `deadline_date`; `days_remaining` and `days_since_liquidation` (whole days, blank when there is no deadline or no liquidation); `deadline_bucket` (1: due within 7 days, 2: 8 to 30, 3: 31 to 90, 4: over 90, 5: no deadline yet, 6: deadline passed); `action`; `dq_review_flags` (check ids) and `issue` (the same flags as plain phrases). |
 | `refund_action_list` | entry (top 500) | `refund_triage` plus `rank`: deadline bucket first, then `ieepa_duty` descending. |
 | `refund_action_rank` | entry | the same ranking computed in SQL (`action_rank`, `bucket_order`); a test checks it matches `refund_action_list`. |
 | `refund_summary`, `refund_by_path_deadline`, `ieepa_by_program_month` | rollups | see `src/analytics/` and `sql/duckdb/40_analytics/`. |

@@ -1,5 +1,7 @@
 # 05 Analytics: `src/analytics`, `config/refund_rules.yaml`, `config/analytics.yaml`, `sql/duckdb/40_analytics`
 
+> **Dated figures.** This walkthrough was written on the 2026-11-22 run (git tag `v1-2026-11-22`). On 2026-12-20 the analysis date moved, a class-member route was added for the court order of 2026-12-18 and the drawback screen began excluding Canada and Mexico exports (DECISIONS.md D079 to D081). Figures marked 2026-11-22 below are from the earlier run; current figures are in the README and `outputs/metrics.json`.
+
 ## What this module does
 
 - **Refund triage**: routes each of the 3,808 entries that paid IEEPA duty ($79.2M) to a recovery path from `config/refund_rules.yaml`, computes its deadline and deadline bucket, maps it to one of four reader-facing routes, and ranks an action list (deadline bucket first, then IEEPA duty).
@@ -84,9 +86,26 @@ Note that `cape_any_phase_duty` in `build_metrics` uses `path_id.str.startswith(
 
 `build_metrics` also writes the new summary figures: `dq_flagged_duty` ($15.9M on 876 entries with at least one data-quality flag, the "held up by filing errors" KPI), `no_deadline_duty`, `deadline_passed_duty`, and totals by route and by bucket.
 
+## The class-member rule and "what moved" (added 2026-12-20, D081)
+
+**What happened.** On Friday 2026-12-18 the Court of International Trade ordered class relief (Freestyle World, Slip Op. 26-156): CBP must reliquidate class members' entries liquidated more than 80 days ago once a CAPE declaration is accepted. Before that, an importer without its own court case had two routes for those entries: a protest inside 180 days and a 1581(i) action inside two years.
+
+**What changed in the project.** One rule in `config/refund_rules.yaml`, `CLASS_MEMBER_CAPE_PHASE_3`, placed ahead of `PROTEST` and `CIT_LITIGATION`: liquidated, more than 80 days, no CIT action of its own. It has no deadline because CBP has not opened the filing (the order gives it 60 days to program CAPE and 30 more to give notice). No engine code changed for the routing itself.
+
+**Three small additions around it.**
+- `load_rules(disable=...)` and an `enabled` flag per rule (`refund_triage.py`). Switching the class rule off gives the routing as it stood before the order.
+- `what_moved(before, after)` joins the two triage results on entry number and groups by route before and after. `run.py` writes `outputs/refund_what_moved.csv`. The test `test_class_order_moved_routes_not_dollars` requires the same entries and the same dollars in both.
+- Each class-route entry keeps `fallback_route` and `fallback_deadline_date` from the "before" run, because the government reserved its appeal rights.
+
+**Result on this data (2026-12-20).** The order moved 1,536 entries ($29.2M of IEEPA duty) off the File protest and File at CIT routes: those importers no longer need to sue, and wait for CBP to open CAPE Phase 3 to class members. $11.4M on 617 of those entries would have a fallback deadline within 90 days if the order were stayed.
+
+**Why a fifth reader route.** "Claim in CAPE" means a filing is open today. The class entries have a claim but nothing to file yet, so they read "Wait for CAPE class phase" (`common/labels.py`). Putting them under "Claim in CAPE" would overstate what can be done this week.
+
+**Questions to expect.** "Why keep the old rules in the file?" They are the fallback if the order is stayed or reversed, and they are what the comparison runs. "Is the class route certain?" No: confidence is medium in the rules file because the order is not implemented yet and can be appealed. "How do you know nothing else changed?" The total IEEPA duty is identical under both rule sets, to the cent.
+
 ## `src/analytics/drawback.py`
 
-**Known flaw, stated up front (D069).** Every synthetic export goes to Canada or Mexico, and 19 U.S.C. 1313(j)(4)(A) says exporting substituted merchandise to a USMCA country is not an exportation for substitution drawback. The dollar estimate below is therefore overstated; it is kept out of the README results and the one-screen summary, and labeled in the full report, the app and the memo. The code is unchanged in this round: the correction (destinations outside USMCA, the lesser-of rule in 1313(l)(2)(B)) belongs to the drawback workbench. If asked, say this first.
+**USMCA destinations are left out (D080).** 19 U.S.C. 1313(j)(4)(A) says exporting substituted merchandise to a USMCA country is not an exportation for substitution drawback. `screen` drops exports whose destination is in `usmca_countries` (config) before matching, then runs the same matching once more with every export, so the summary shows both the estimate and what it would have been (`estimate_if_all_exports_counted`). The first version of this project sent every synthetic export to Canada or Mexico and reported the larger figure; a review caught it. If asked about drawback, lead with this rule.
 
 **Designation logic** (`drawback.py:23-75`). Import pool: formal (type 01) lines with quantity, `eligible_duty = base_duty + s301_duty` (line 33, IEEPA excluded, D026), `duty_per_unit`, and imports still inside the 5-year claim window from `as_of` (line 40). Sorted by `duty_per_unit` descending (line 41), grouped by `(importer_id, match_key)`. Exports are processed in date order; for each, walk the group and draw quantity from import lines entered on or before the export date (line 51) and within 5 years before it (line 53), decrementing `remaining` so no import unit is designated twice. Highest duty per unit first is what claimants do: it maximizes the refund. Refund = 99% x designated duty (line 62).
 

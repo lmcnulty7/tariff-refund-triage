@@ -45,3 +45,6 @@ data/reference/us_imports_by_chapter_country.csv
 .private_terms
 # second private planning note
 docs/EXTENSION_IDEAS.md
+# duplicate files that iCloud sync creates ("name 2.ext"); never part of the project
+* [2-9].*
+* [2-9]
