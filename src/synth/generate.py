@@ -414,9 +414,13 @@ def generate(seed: int | None = None, target_lines: int | None = None) -> dict[s
                     "entry_summary_date": entry_date + timedelta(rng.randint(cfg["entry_summary_lag_days"]["min"],
                                                                              cfg["entry_summary_lag_days"]["max"])),
                     "port_code": port, "mode_of_transport": "truck" if port in ("2304", "3801", "0901") else "ocean",
+                    "broker_id": cfg["brokers"][iid]["truck" if port in ("2304", "3801", "0901") else "ocean"]["broker_id"],
                     "country_of_export": origin,
                     "liquidation_status": "LIQUIDATED" if liquidated else ("EXTENDED" if extended else "UNLIQUIDATED"),
                     "liquidation_date": sched_liq if liquidated else None, "extension_flag": extended,
+                    # the date ACE has scheduled the entry to liquidate (ACE report ES-010 shows it); the PSC
+                    # window is counted back from it. Equal to liquidation_date once the entry has liquidated.
+                    "scheduled_liquidation_date": sched_liq,
                     "protest_filed": False, "protest_date": None,
                     "header_total_entered_value": total_value, "header_total_duty": total_duty,
                     "mpf_amount": 0.0 if informal else round(min(max(total_value * mpf["rate_pct"] / 100,
@@ -468,7 +472,9 @@ def generate(seed: int | None = None, target_lines: int | None = None) -> dict[s
     importers = importers[["importer_id", "name", "importer_number", "filer_code", "industry",
                            "cit_action_filed", "cit_action_date"]]
     dl = pd.DataFrame(log.rows)
-    return {"importer": importers, "part_master": pm_out, "entry_header": eh, "entry_line": el,
+    brokers = pd.DataFrame([{"broker_id": b["broker_id"], "broker_name": b["name"], "importer_id": iid, "mode_of_transport": mode}
+                            for iid, modes in cfg["brokers"].items() for mode, b in modes.items()])
+    return {"importer": importers, "broker": brokers, "part_master": pm_out, "entry_header": eh, "entry_line": el,
             "entry_tariff": et, "invoices": inv, "exports": exports, "defect_log": dl}
 
 

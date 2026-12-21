@@ -1,0 +1,135 @@
+# Post-entry corrections: which tool fixes a filing error, who files it and by when.
+# Researched 2026-12-20 from the sources cached in data/raw/corrections/ (see docs/_sources/corrections.md and
+# docs/domain/11_post_entry_corrections.md). The router in src/analytics/corrections.py reads this file; a rule
+# change is an edit here.
+version: 1
+
+windows:
+  psc_days_after_entry:
+    value: 300
+    source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/post-summary-correction"
+    confidence: high
+    note: >-
+      "within 300 days from the date of entry and up to 15 days of the scheduled liquidation date, whichever
+      date is earlier" (CBP PSC page, modified 2026-08-06).
+  psc_days_before_scheduled_liquidation:
+    value: 15
+    source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/post-summary-correction"
+    confidence: high
+    note: >-
+      With an approved liquidation extension the 300-day limit no longer applies, but the PSC must still be
+      filed 15 days before the scheduled liquidation date. Suspended AD/CVD entries have their own exception
+      (CSMS 69428352); none are modeled.
+  protest_days_after_liquidation:
+    value: 180
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1514"
+    confidence: high
+    note: "19 U.S.C. 1514(c)(3): within 180 days after but not before the date of liquidation or reliquidation."
+  cbp_reliquidation_days_after_liquidation:
+    value: 90
+    source_url: "https://www.law.cornell.edu/cfr/text/19/173.3"
+    confidence: high
+    note: >-
+      19 CFR 173.3: within 90 days of liquidation the Center director may reliquidate on CBP's own initiative
+      or when an interested party brings an error to its attention. It is CBP's action, not a filing right,
+      so it appears as a note on underpayments, not as a tool.
+  post_importation_claim_days:
+    value: 365
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1520"
+    confidence: high
+    note: >-
+      19 U.S.C. 1520(d): a claim for preferential treatment not made at importation may be filed within 1 year
+      after the date of importation (USMCA through section 4531); it returns excess duties and merchandise
+      processing fees. Entry date stands in for the date of importation.
+
+# What each validation check means for a correction. Checks not listed are not entry corrections:
+# V06 and V07 (IEEPA lines) stay with the refund triage, because a PSC may not be used for an IEEPA refund
+# (CSMS 68340863); V09 (header totals) is the same event as a duplicate line (V04); V10 (near-duplicate parts)
+# is a part-master fix.
+checks:
+  V01_MULTI_HTS_PART:      {error_class: revenue, field: "HTS number", fix: "file the part master's HTS number"}
+  V03_ORIGIN_MISMATCH:     {error_class: revenue, field: "country of origin", fix: "file the part master's origin"}
+  V04_DUPLICATE_LINE:      {error_class: revenue, field: "line", fix: "remove the duplicate line"}
+  V05_VALUE_MISMATCH:      {error_class: revenue, field: "entered value", fix: "file the invoice value"}
+  V11_S232_S301FL_STACKED: {error_class: revenue, field: "Chapter 99 heading", fix: "replace the forced-labor Section 301 duty with exemption heading 9903.05.90"}
+  V12_S122_OUT_OF_WINDOW:  {error_class: revenue, field: "Chapter 99 heading", fix: "remove 9903.03.01 (entered outside the Section 122 window)"}
+  V13_S301FL_CAP_IGNORED:  {error_class: revenue, field: "Chapter 99 rate", fix: "apply the cap that includes the column 1 rate"}
+  V14_S301FL_MISSING:      {error_class: revenue, field: "Chapter 99 heading", fix: "add the forced-labor Section 301 heading and pay the duty"}
+  V08_USMCA_NO_SPI:        {error_class: preference, field: "special program indicator", fix: "claim USMCA (SPI S) with a certification of origin"}
+  V02_MISSING_MID:         {error_class: non_revenue, field: "manufacturer ID", fix: "file the supplier's manufacturer ID"}
+
+# Tool by error direction and entry state. States:
+#   IN_PSC_WINDOW      not liquidated, on or before the last PSC day
+#   PAST_PSC_WINDOW    not liquidated, after the last PSC day
+#   LIQUIDATED_PROTESTABLE  liquidated, within the protest period
+#   LIQUIDATED_FINAL   liquidated, protest period over
+routing:
+  overpayment:   {IN_PSC_WINDOW: PSC, PAST_PSC_WINDOW: EXTENSION_THEN_PSC, LIQUIDATED_PROTESTABLE: PROTEST, LIQUIDATED_FINAL: CLOSED}
+  underpayment:  {IN_PSC_WINDOW: PSC, PAST_PSC_WINDOW: PRIOR_DISCLOSURE, LIQUIDATED_PROTESTABLE: PRIOR_DISCLOSURE, LIQUIDATED_FINAL: PRIOR_DISCLOSURE}
+  non_revenue:   {IN_PSC_WINDOW: PSC, PAST_PSC_WINDOW: FIX_AT_SOURCE, LIQUIDATED_PROTESTABLE: FIX_AT_SOURCE, LIQUIDATED_FINAL: FIX_AT_SOURCE}
+  # a preference claim not made at entry is never a PSC: the 1520(d) indicator cannot be changed by PSC
+  preference:    {OPEN: CLAIM_1520D, EXPIRED: CLOSED}
+
+tools:
+  PSC:
+    label: "Post summary correction"
+    owner: "Broker files; importer approves"
+    action: "Send the broker the corrected value; the PSC must be filed, and any added duty paid by ACH, on or before the last day."
+    source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/post-summary-correction"
+    confidence: high
+    note: >-
+      A PSC is a new entry summary and is not processed until fully paid; since 2026-08-05 increases are paid
+      by ACH at filing or billed at liquidation, and no further PSC can be filed on the entry until then
+      (CSMS 69428352, 91 FR 41053). Another broker may file it if authorized by the same importer of record.
+  EXTENSION_THEN_PSC:
+    label: "Extension request, then PSC"
+    owner: "Importer requests the extension; broker files the PSC"
+    action: "The PSC window has closed but the entry has not liquidated: ask CBP in writing to extend liquidation before it liquidates, then file the PSC; if the entry liquidates first, protest within 180 days."
+    source_url: "https://www.law.cornell.edu/cfr/text/19/159.12"
+    confidence: medium
+    note: >-
+      19 CFR 159.12: the importer may request an extension in writing before the period expires, for good
+      cause; each extension is up to 1 year, 3 years in total. CBP's PSC page: with an approved extension the
+      300-day limit no longer applies. Whether CBP grants an extension to make room for a PSC is its
+      discretion, hence medium confidence. The deadline shown is the day before scheduled liquidation.
+  PROTEST:
+    label: "Protest"
+    owner: "Importer, through its broker or counsel"
+    action: "The entry has liquidated: file a protest under 19 U.S.C. 1514 within 180 days of liquidation to recover the overpayment."
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1514"
+    confidence: high
+  PRIOR_DISCLOSURE:
+    label: "Prior disclosure"
+    owner: "Importer, with its adviser or counsel"
+    action: "Duty is owed and a PSC is no longer possible: disclose the error and tender the duty before CBP opens a formal investigation."
+    source_url: "https://www.law.cornell.edu/cfr/text/19/162.74"
+    confidence: medium
+    note: >-
+      19 CFR 162.74. CBP's PSC page names prior disclosure or protest as the options once an entry has
+      liquidated. For an unliquidated entry past the PSC window it is the remaining way to pay, which is an
+      inference from those two sources. There is no filing deadline: the benefit ends when CBP starts a formal
+      investigation, so sooner is safer. In the first 90 days after liquidation CBP may also reliquidate.
+  CLAIM_1520D:
+    label: "Post-importation USMCA claim"
+    owner: "Broker files; importer supplies the certification of origin"
+    action: "File a 19 U.S.C. 1520(d) claim with the certification of origin within one year of importation."
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1520"
+    confidence: high
+  FIX_AT_SOURCE:
+    label: "Fix at source"
+    owner: "Importer master data; broker instructions"
+    action: "No duty changes and the entry can no longer take a PSC: correct the part master or the broker's standing instructions so later entries are right."
+    source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/post-summary-correction"
+    confidence: medium
+  CLOSED:
+    label: "Closed"
+    owner: ""
+    action: "No correction route remains: the protest period or the one-year claim period has ended."
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1514"
+    confidence: high
+
+sequencing:
+  psc_before_cape:
+    text: "This entry also has an IEEPA refund to claim in CAPE: file the PSC first. CBP asks that PSCs for other issues be filed before the CAPE declaration, and an accepted declaration sets the entry to liquidate in 45 days."
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/412cc7f"
+    confidence: high

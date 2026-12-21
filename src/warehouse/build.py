@@ -13,8 +13,8 @@ import yaml
 
 from common.paths import CONFIG, REFERENCE, SQL_DUCKDB, SYNTH, WAREHOUSE
 
-RAW_TABLES = ["importer", "part_master", "entry_header", "entry_line", "entry_tariff", "invoices", "exports",
-              "defect_log"]
+RAW_TABLES = ["importer", "broker", "part_master", "entry_header", "entry_line", "entry_tariff", "invoices",
+              "exports", "defect_log"]
 COUNTRIES = {"CA": "Canada", "MX": "Mexico", "CN": "China", "VN": "Vietnam", "DE": "Germany", "JP": "Japan",
              "IN": "India", "KR": "Korea, South", "TW": "Taiwan", "BR": "Brazil", "HK": "Hong Kong"}
 

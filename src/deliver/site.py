@@ -2,6 +2,7 @@
 
 site/index.html        the one-screen summary (reports/ieepa_refund_triage_report.html)
 site/full_report.html  every chart and table (reports/full_report.html)
+site/corrections.html  the correction router: what to fix, with which tool, by when (reports/corrections_report.html)
 site/_headers          response headers Cloudflare Pages applies to every path
 
 Nothing is re-computed and no number is typed here. The only edits are to links: the reports link to
@@ -18,10 +19,10 @@ import re
 import yaml
 
 from common.paths import CONFIG, REPORTS, ROOT
-from deliver.report import FULL_FILE, SUMMARY_FILE
+from deliver.report import CORRECTIONS_FILE, FULL_FILE, SUMMARY_FILE
 
 SITE = ROOT / "site"
-PAGES = {SUMMARY_FILE: "index.html", FULL_FILE: "full_report.html"}
+PAGES = {SUMMARY_FILE: "index.html", FULL_FILE: "full_report.html", CORRECTIONS_FILE: "corrections.html"}
 REPO_RELATIVE = re.compile(r'<a href="\.\./([^"]+)">(.*?)</a>')
 EYEBROW = '<p class="eyebrow">Portfolio project'
 HEADERS = """/*
@@ -64,7 +65,8 @@ def to_site(page: str, site: dict) -> str:
 
     page = REPO_RELATIVE.sub(repo_link, page)
     assert "../" not in page, "a repo-relative link survived"
-    page = page.replace(f'href="{SUMMARY_FILE}"', f'href="{PAGES[SUMMARY_FILE]}"')
+    for src, dest in PAGES.items():  # links between the report pages follow their site names
+        page = page.replace(f'href="{src}"', f'href="{dest}"')
     assert page.count(EYEBROW) == 1, "report header changed; update deliver/site.py"
     if repo:
         page = page.replace(EYEBROW, f'<p class="eyebrow"><a href="{html.escape(repo)}">Code on GitHub</a> '

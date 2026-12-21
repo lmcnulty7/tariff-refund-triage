@@ -17,8 +17,9 @@ from deliver.metrics import usd
 
 QUERIES = {
     "dim_importer": "SELECT importer_id, importer_name, importer_number, industry, cit_action_filed FROM marts.dim_importer",
-    "dim_entry": """SELECT entry_number, importer_id, entry_type, entry_date, port_code, mode_of_transport,
-                    liquidation_status, liquidation_date, extension_flag, protest_filed, days_since_liquidation
+    "dim_entry": """SELECT entry_number, importer_id, broker_id, entry_type, entry_date, port_code,
+                    mode_of_transport, liquidation_status, liquidation_date, scheduled_liquidation_date,
+                    extension_flag, protest_filed, days_since_liquidation
                     FROM marts.fct_entry""",
     "dim_date": """SELECT date_key, year, quarter, month, year_month, in_ieepa_window FROM marts.dim_date
                    WHERE date_key BETWEEN DATE '2024-01-01' AND DATE '2028-12-31'""",
@@ -35,13 +36,18 @@ QUERIES = {
                            t.tariff_seq, t.hts_number, t.duty_program, t.filing_kind, t.ieepa_program, t.rate_pct,
                            t.duty_amount
                            FROM marts.fct_entry_tariff AS t""",
+    "dim_broker": "SELECT broker_id, broker_name, importer_id, mode_of_transport FROM marts.dim_broker",
+    "fact_correction": """SELECT entry_number || '|' || CAST(line_number AS VARCHAR) AS line_key, entry_number,
+                          line_number, importer_id, broker_id, check_id, issue, field, value_filed, corrected_value,
+                          duty_impact, direction, tool, tool_label, owner, deadline_date, days_remaining,
+                          deadline_bucket FROM marts.correction_candidates""",
     "fact_refund": """SELECT entry_number, importer_id, entry_date, path_id, route, deadline_date, days_remaining,
                       deadline_bucket, ieepa_duty, entered_value, dq_review_flags, issue, fallback_route,
                       fallback_deadline_date FROM marts.refund_triage""",
 }
 
 
-ORDER = {'dim_importer': 'importer_id', 'dim_entry': 'entry_number', 'dim_date': 'date_key', 'dim_hts': 'hts_number', 'dim_country': 'country_code', 'dim_part': 'part_key', 'fact_entry_line': 'line_key', 'fact_tariff_line': 'line_key, tariff_seq', 'fact_refund': 'entry_number'}
+ORDER = {'dim_importer': 'importer_id', 'dim_entry': 'entry_number', 'dim_date': 'date_key', 'dim_hts': 'hts_number', 'dim_country': 'country_code', 'dim_part': 'part_key', 'fact_entry_line': 'line_key', 'fact_tariff_line': 'line_key, tariff_seq', 'fact_refund': 'entry_number', 'dim_broker': 'broker_id', 'fact_correction': 'line_key, check_id'}
 
 
 def recovery_path_dim() -> pd.DataFrame:

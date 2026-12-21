@@ -22,6 +22,10 @@ from common.paths import CONFIG, ROOT, SYNTH
 FIXTURE = ROOT / "tests" / "fixtures" / "round1_fingerprint.json"
 # Chapter 99 subheadings of programs that did not exist in round 1 (Section 122, 2026 Section 301, Section 232)
 NEW_PROGRAM_PREFIXES = ("990303", "990305", "990306", "990382", "990394")
+ROUND1_HEADER_COLUMNS = ["entry_number", "entry_type", "importer_id", "importer_number", "filer_code", "entry_date",
+                         "entry_summary_date", "port_code", "mode_of_transport", "country_of_export",
+                         "liquidation_status", "liquidation_date", "extension_flag", "protest_filed", "protest_date",
+                         "header_total_entered_value", "mpf_amount"]   # header_total_duty: see the module docstring
 ROUND1_DEFECTS = ("MULTI_HTS_PART", "NEAR_DUP_PART", "MISSING_MID", "ORIGIN_MISMATCH", "DUPLICATE_LINE",
                   "VALUE_MISMATCH", "CH99_MISSING", "CH99_OUT_OF_WINDOW", "USMCA_NO_SPI")
 
@@ -54,7 +58,7 @@ def compute(tables: dict[str, pd.DataFrame] | None = None, export_rows: int | No
         "round1_end_date": str(end.date()), "entries": int(len(eh)), "lines": int(len(el)),
         "tariff_rows": int(len(et)), "export_rows": int(len(ex)), "protests": int(eh.protest_filed.sum()),
         "ieepa_duty_filed": round(float(ieepa.duty_amount.sum()), 2),
-        "entry_header": _hash(eh.drop(columns=["header_total_duty"]), ["entry_number"]),
+        "entry_header": _hash(eh[ROUND1_HEADER_COLUMNS], ["entry_number"]),
         "entry_line": _hash(el, ["entry_number", "line_number"]),
         "entry_tariff": _hash(et[["entry_number", "line_number", "hts_number", "rate_pct", "duty_amount"]],
                               ["entry_number", "line_number", "hts_number"]),

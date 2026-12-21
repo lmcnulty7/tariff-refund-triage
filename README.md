@@ -6,9 +6,9 @@
 >
 > **Rules as of 2026-12-20.** Refund routes reflect the rules as of 2026-12-20, including the Court of International Trade's class relief order of 2026-12-18 (Freestyle World, Slip Op. 26-156). Importers without their own court case no longer need to sue for entries liquidated more than 80 days ago: CBP must reliquidate them once it opens CAPE Phase 3 to class members, which the order requires within about 90 days. The government reserved its appeal rights, so the earlier protest and court deadlines are kept on each entry as a fallback.
 
-**Live site:** [tariff-refund-triage.pages.dev](https://tariff-refund-triage.pages.dev) (the one-screen summary and the full report, nothing to install). In the repo, the same pages are [reports/ieepa_refund_triage_report.html](reports/ieepa_refund_triage_report.html) (one screen: headline, three numbers, deadline chart, top 10 actions) and the [full report](reports/full_report.html).
+**Live site:** [tariff-refund-triage.pages.dev](https://tariff-refund-triage.pages.dev) (the one-screen summary and the full report, nothing to install). In the repo, the same pages are [reports/ieepa_refund_triage_report.html](reports/ieepa_refund_triage_report.html) (one screen: headline, three numbers, deadline chart, top 10 actions), [corrections due](reports/corrections_report.html) and the [full report](reports/full_report.html).
 
-This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into a route (claim in CAPE now, wait for the CAPE class phase, or review the filing first, with protest and Court of International Trade filings kept as the fallback) and ranks the work by deadline, then dollars. It then follows the same entries into the duties that replaced IEEPA in 2026 (the Section 122 surcharge, two Section 301 actions and Section 232), prices every line from one rules file, and checks the filings against it. It also screens for drawback, missed USMCA claims and data quality defects, and models tariff scenarios against today's stack.
+This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into a route (claim in CAPE now, wait for the CAPE class phase, or review the filing first, with protest and Court of International Trade filings kept as the fallback) and ranks the work by deadline, then dollars. It then follows the same entries into the duties that replaced IEEPA in 2026 (the Section 122 surcharge, two Section 301 actions and Section 232), prices every line from one rules file, and checks the filings against it. Every filing error it finds is routed to the correction that can still fix it (post summary correction, protest, USMCA claim or prior disclosure) with an owner and a deadline. It also screens for drawback and missed USMCA claims, and models tariff scenarios against today's stack.
 
 Built with Claude Code under my direction: I set the scope and rules, reviewed the sources and can explain every part. The reasoning behind each choice is in [DECISIONS.md](DECISIONS.md).
 
@@ -68,6 +68,27 @@ The government reserved its appeal rights, so every class-route entry keeps its 
 | Section 301 cap not applied | 22 | $30K |
 | Section 301 duty line missing | 42 | $99K |
 
+**Corrections due.** $1.8M of overpaid duty can still be recovered and $1.8M of underpaid duty still has to be put right, on 3,369 entry lines; 153 of them have a filing deadline within 30 days. Each of the 4,596 correctable filing errors is priced (the line as filed against the line with that one field corrected, using the duty stack engine) and sent to the tool that can still fix it, with an owner and a last day. $1.7M of overpaid duty on 1,227 lines can no longer be recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended. IEEPA duty is not in these figures. The page is [reports/corrections_report.html](reports/corrections_report.html); the rules are `config/correction_rules.yaml` and [docs/domain/11_post_entry_corrections.md](docs/domain/11_post_entry_corrections.md).
+
+| Tool | Lines | Overpaid, to recover | Underpaid, owed | Earliest deadline |
+|---|---:|---:|---:|---|
+| Post summary correction | 1,078 | $1.1M | $915K | 2026-12-20 |
+| Extension request, then PSC | 33 | $54K | $0 | 2026-12-24 |
+| Protest | 117 | $268K | $0 | 2026-12-23 |
+| Post-importation USMCA claim | 492 | $402K | $0 | 2026-12-23 |
+| Prior disclosure | 456 | $0 | $926K | none |
+| Fix at source | 1,193 | $0 | $0 | none |
+| Closed | 1,227 | $1.7M | $0 | none |
+
+| Broker (fictional) | Open candidates | PSC lines | Overpaid | Underpaid | Due within 30 days |
+|---|---:|---:|---:|---:|---:|
+| Quillfeather Border Brokerage | 843 | 162 | $357K | $67K | 45 |
+| Marrowstone Ocean Brokerage | 569 | 213 | $311K | $674K | 18 |
+| Copperline Border Services | 144 | 32 | $24K | $2K | 7 |
+| Brightwater Quay Brokerage | 1,019 | 382 | $434K | $733K | 47 |
+| Larkhaven Border Brokerage | 179 | 50 | $225K | $13K | 9 |
+| Tamsin Vale Customs Brokers | 615 | 239 | $432K | $352K | 27 |
+
 **Ranking.** The action list (`outputs/refund_action_list.csv`) ranks by deadline bucket first (due within 7 days, 8 to 30, 31 to 90, over 90, no deadline yet, deadline passed), then by IEEPA duty within each bucket. A $1K entry due tomorrow ranks above a $900K entry due in 15 days: missing a near deadline pushes an entry onto a slower, costlier route, while the larger refund still has time. $62.1M has no deadline yet (unliquidated entries and CAPE Phase 3).
 
 **Data quality.** 14 automated checks caught 97.8% of the 5,197 planted filing errors with 99.4% precision (5,457 exceptions in all). Per check, scored against the generator's ground-truth defect log (mean precision 0.993, mean recall 0.966):
@@ -114,7 +135,7 @@ The pipeline was deployed and run on Azure on 2026-11-23: raw files in ADLS Gen2
 2. **Synthetic data** (`src/synth/`). Seeded generator for three importers, 59,252 lines from 2024-01 to 2026-12-18, shaped like ACE entry summary data (header, line, one tariff row per HTS number) plus ERP part master, invoices and exports. Chapter 99 rows come from the duty stack engine (`src/common/tariff_stack.py`): IEEPA with stacking for China and the 15% all-in structure for the EU, Japan and Korea, then Section 122, Section 301 and Section 232 with their exemption and cap headings. The first date range (to 2026-06) is fixed: later months are appended on a separate random stream, and a test compares the original entries with a recorded fingerprint. Defects are injected with a ground-truth log.
 3. **Warehouse** (`sql/duckdb/`). DuckDB `raw` to `staging` to `marts`. IEEPA duty is identified by joining the Chapter 99 number to the reference table, as with real ACE data. Every SQL file is transpiled to T-SQL in `sql/tsql/` with sqlglot (patched where SQL Server rejected the output, two hand-tuned files in `sql/tsql_overrides/`) and runs on Azure SQL.
 4. **Validation** (`sql/duckdb/30_validation/`, `src/validation/`). 14 checks write one exception report each to `outputs/exceptions/`; rapidfuzz finds near-duplicate parts classified differently; four checks compare filings with the 2026 duty stack.
-5. **Analytics** (`src/analytics/`). A rule engine applies the YAML recovery paths (first match wins), computes deadlines and ranks the action list (deadline bucket, then duty; mirrored in `sql/duckdb/40_analytics/03_refund_action_rank.sql`); drawback matches exports to imports on 8-digit HTS within five years; USMCA utilization finds missed SPI claims; a scenario model re-prices landed cost against the duty stack in force on the analysis date.
+5. **Analytics** (`src/analytics/`). A rule engine applies the YAML recovery paths (first match wins), computes deadlines and ranks the action list (deadline bucket, then duty; mirrored in `sql/duckdb/40_analytics/03_refund_action_rank.sql`); drawback matches exports to imports on 8-digit HTS within five years; USMCA utilization finds missed SPI claims; a scenario model re-prices landed cost against the duty stack in force on the analysis date; a correction router (`src/analytics/corrections.py`) prices each filing error and picks the tool, owner and last day from `config/correction_rules.yaml`.
 6. **Deliverables** (`src/deliver/`, `app/`). Plain labels from `src/common/labels.py` (company names, routes, issue phrases) on everything a reader sees, while the data keeps its codes. Static plotly summary and full report, Streamlit app, Power BI star schema, and docs rendered from templates with numbers from `outputs/metrics.json`, so this README cannot drift from the outputs.
 
 ## Limitations
@@ -123,6 +144,7 @@ The pipeline was deployed and run on Azure on 2026-11-23: raw files in ADLS Gen2
 - The 2026 duty stack was verified against the CBP messages and Federal Register documents that announce each heading, not against the live HTS, because the USITC API refused requests on 2026-12-20 (D074). The China Section 301 duty is assigned by HTS chapter. Stacking the forced-labor duty on the China and Brazil Section 301 duties is medium confidence.
 - The class route is not open yet: CBP has about 90 days from 2026-12-18 to accept class members' declarations, and the government reserved its appeal rights. The fallback deadlines use the deposit date (proxied by entry date) for the two-year court limit, the most conservative choice, because the accrual date is unsettled.
 - Refund interest under 19 U.S.C. 1505(c) is paid by CBP but not estimated here.
+- Corrections. Entry date stands in for the date of importation, every entry is treated as paid, and prior disclosure carries no deadline. Rejected or reverted PSCs, reason codes, reconciliation entries and suspended AD/CVD entries are not modeled; the two brokers of an importer share its entry-number prefix.
 - Drawback. Substitution claims count only exports to countries outside USMCA: exporting substituted merchandise to Canada or Mexico does not count as an exportation for substitution drawback (19 U.S.C. 1313(j)(4)(A)). Direct identification claims on those exports, and the lesser-of limit, are not modeled. Counting every export would give $4.9M; leaving out the 1,633 of 2,759 export shipments that went to Canada or Mexico gives $2.2M.
 - Rules change. Every rule lives in `config/refund_rules.yaml` with its source, so an update is a config edit and a rerun.
 
@@ -130,13 +152,13 @@ The pipeline was deployed and run on Azure on 2026-11-23: raw files in ADLS Gen2
 
 | path | what |
 |---|---|
-| `config/` | `refund_rules.yaml` (recovery paths), `tariff_stack.yaml` (the 2026 duty stack), `ieepa_synth_schedule.csv`, `synth.yaml`, `analytics.yaml`, `site.yaml` |
+| `config/` | `refund_rules.yaml` (recovery paths), `tariff_stack.yaml` (the 2026 duty stack), `correction_rules.yaml` (PSC, protest, 1520(d), prior disclosure), `ieepa_synth_schedule.csv`, `synth.yaml`, `analytics.yaml`, `site.yaml` |
 | `data/reference/` | IEEPA Chapter 99 table and notes, refund paths summary, HTS pull, duty stack headings (`stack_ch99.csv`) and product scope (`stack_scope.csv`) |
 | `data/raw/` | cached API responses (offline fallback); `tariff_stack/` holds the CBP messages, product lists and Federal Register texts behind the duty stack |
 | `src/` | `refdata`, `synth`, `warehouse`, `validation`, `analytics`, `deliver`, `azure_deploy` |
 | `sql/duckdb/`, `sql/tsql/`, `sql/tsql_overrides/` | staging, marts, validation, triage and analytics SQL; T-SQL transpiles; hand-tuned T-SQL for Azure SQL |
 | `app/` | Streamlit app (`main.py`, two pages in `app_pages/`) |
-| `reports/` | one-screen summary and full static report |
+| `reports/` | one-screen summary, corrections due, and the full static report |
 | `deliverables/` | client memo, one-pager |
 | `exports/powerbi/`, `handoff/` | star schema exports; Power BI, Alteryx and Power Automate build guides; deployed ADF definitions and a Fabric reference layout |
 | `scripts/` | `azure_up.sh` (create and load the Azure deployment, idempotent), `azure_down.sh` (delete it) |

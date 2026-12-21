@@ -22,6 +22,7 @@ from deliver.charts import GRID, ROUTE_COLORS, SERIES, SERIES_DARK, SURFACE, cha
 from deliver.metrics import build, usd
 
 SUMMARY_FILE, FULL_FILE = "ieepa_refund_triage_report.html", "full_report.html"
+CORRECTIONS_FILE = "corrections_report.html"
 
 
 # ---------- formatting helpers ----------
@@ -138,6 +139,8 @@ rules are real and sourced.</p>
 <p class="notice" id="rules-note">{esc(tx['rules_as_of_note'])}</p>
 </header>
 <p class="headline" id="headline">{esc(tx['headline_sentence'])}</p>
+<p class="note" id="corrections-link" style="margin:0 0 12px"><a href="{CORRECTIONS_FILE}"><b>Corrections due</b></a>:
+{esc(tx['corr_headline_sentence'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['ieepa_total'])}</div><div class="l">recoverable IEEPA duty</div>
 <div class="s">{esc(tx['ieepa_entries'])} entries</div></div>
@@ -171,7 +174,8 @@ then by IEEPA duty within each group. Full list: <code>outputs/refund_action_lis
 Synthetic data: the importers, entries, parts, invoices and exports are fictional. HTS numbers, Chapter 99
 headings, rates and refund rules are real and sourced. Not legal advice; not affiliated with any firm.<br>
 <a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
-<a href="{FULL_FILE}">Full report (every chart and table)</a>
+<a href="{FULL_FILE}">Full report (every chart and table)</a> &middot;
+<a href="{CORRECTIONS_FILE}">Corrections due</a>
 </footer>
 </main>"""
 
@@ -395,13 +399,142 @@ post-importation claim within one year of importation.</p>
 </main>"""
 
 
+# ---------- corrections page ----------
+
+TOOL_ORDER = ["Post summary correction", "Extension request, then PSC", "Protest", "Post-importation USMCA claim"]
+TOOL_COLORS = dict(zip(TOOL_ORDER, SERIES, strict=False))
+
+
+CORRECTIONS_CHART_DAYS = 365  # the chart shows the next 12 months; later dates belong to extended entries
+
+
+def chart_corrections(a: pd.DataFrame, height: int = 300) -> go.Figure:
+    """Duty to correct by deadline month and tool, for candidates with a filing date in the next 12 months."""
+    d = a[a.days_remaining.notna() & a.days_remaining.between(0, CORRECTIONS_CHART_DAYS)].copy()
+    d["month"] = pd.to_datetime(d.deadline_date).dt.to_period("M")
+    d["amount"] = d.duty_impact.abs()
+    p = d.pivot_table(index="month", columns="tool_label", values="amount", aggfunc="sum").fillna(0)
+    if len(p):
+        p = p.reindex(pd.period_range(p.index.min(), p.index.max(), freq="M"), fill_value=0)
+    x = [m.strftime("%b %Y") for m in p.index]
+    fig = go.Figure()
+    for tool in [c for c in TOOL_ORDER if c in p.columns]:
+        fig.add_bar(x=x, y=p[tool], name=tool, customdata=[usd(v) for v in p[tool]],
+                    marker={"color": TOOL_COLORS[tool], "line": {"color": SURFACE, "width": 2}},
+                    hovertemplate="%{x}<br>" + tool + ": %{customdata}<extra></extra>")
+    fig.update_layout(barmode="stack")
+    return style(fig, None, height)
+
+
+def correction_table(a: pd.DataFrame) -> str:
+    def signed(v):
+        return ("+" if v > 0 else "-" if v < 0 else "") + usd(abs(v))
+    d = pd.DataFrame({
+        "Rank": a["rank"].map(str), "Entry, line": a.entry_number + ", " + a.line_number.map(str),
+        "Broker": a.broker_name, "Issue": a.issue, "Tool": a.tool_label, "Duty": a.duty_impact.map(signed),
+        "Deadline": a.deadline_date.fillna("none"), "Days left": a.days_remaining.map(days_text)})
+    return table(d, numeric=("Rank", "Duty", "Days left"))
+
+
+def corrections_page(m: dict, a: pd.DataFrame) -> str:
+    tx, c = m["text"], m["analytics"]["corrections"]
+    chart = figure_divs([chart_corrections(a)], "corrections-chart")[0]
+    order = ["PSC", "EXTENSION_THEN_PSC", "PROTEST", "CLAIM_1520D", "PRIOR_DISCLOSURE", "FIX_AT_SOURCE", "CLOSED"]
+    bt = pd.DataFrame(c["by_tool"]).set_index("tool").reindex([k for k in order if k in {r["tool"] for r in c["by_tool"]}])
+    tool_tbl = table(pd.DataFrame({
+        "Tool": bt.tool_label, "Lines": bt.lines.map("{:,}".format), "Entries": bt.entries.map("{:,}".format),
+        "Overpaid, to recover": bt.overpaid.map(usd), "Underpaid, owed": bt.underpaid.map(usd),
+        "Earliest deadline": bt.earliest_deadline.map(lambda v: v if isinstance(v, str) else "none")}),
+        numeric=("Lines", "Entries", "Overpaid, to recover", "Underpaid, owed"))
+    bb = pd.DataFrame(c["by_broker"])
+    broker_tbl = table(pd.DataFrame({
+        "Broker (fictional)": bb.broker_name, "Open candidates": bb.candidates.map("{:,}".format),
+        "PSC lines": bb.psc_lines.map("{:,}".format), "Overpaid": bb.overpaid.map(usd),
+        "Underpaid": bb.underpaid.map(usd), "Due within 30 days": bb.due_30d.map("{:,}".format)}),
+        numeric=("Open candidates", "PSC lines", "Overpaid", "Underpaid", "Due within 30 days"))
+    rates = pd.read_csv(OUTPUTS / "broker_error_rates.csv")
+    top = rates.sort_values(["broker_id", "per_1000_lines"], ascending=[True, False]).groupby("broker_id").head(2)
+    rate_tbl = table(pd.DataFrame({
+        "Broker (fictional)": top.broker_name, "Most frequent issue": top.issue,
+        "Per 1,000 lines filed": top.per_1000_lines.map("{:.1f}".format), "Candidates": top.candidates.map("{:,}".format)}),
+        numeric=("Per 1,000 lines filed", "Candidates"))
+    pd_row = bt.loc["PRIOR_DISCLOSURE"] if "PRIOR_DISCLOSURE" in bt.index else None
+    later = a[a.days_remaining.notna() & (a.days_remaining > CORRECTIONS_CHART_DAYS)]
+    later_text = (f"Not shown: {usd(later.duty_impact.abs().sum())} on {len(later):,} lines whose last filing day is "
+                  f"more than 12 months away (entries with extended liquidation).") if len(later) else ""
+    return f"""
+<main>
+<header id="report-header">
+<p class="eyebrow">Portfolio project &middot; analysis date {esc(tx['as_of'])} &middot;
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{FULL_FILE}">full report</a></p>
+<h1>Corrections due</h1>
+<p class="notice">All entry-level data is synthetic: three fictional importers and six fictional brokers. The
+correction rules (PSC window, protest, 19 U.S.C. 1520(d), prior disclosure) are real and sourced.</p>
+</header>
+<p class="headline" id="headline">{esc(tx['corr_headline_sentence'])}</p>
+<section class="tiles" id="kpis" aria-label="Key figures">
+<div class="tile"><div class="v">{esc(tx['corr_overpaid'])}</div><div class="l">overpaid, still recoverable</div>
+<div class="s">{esc(tx['corr_overpaid_lines'])} lines: PSC, protest or USMCA claim</div></div>
+<div class="tile"><div class="v">{esc(tx['corr_underpaid'])}</div><div class="l">underpaid, to put right</div>
+<div class="s">{esc(tx['corr_underpaid_lines'])} lines: PSC with payment, or prior disclosure</div></div>
+<div class="tile"><div class="v">{esc(tx['corr_due30_lines'])}</div><div class="l">lines due within 30 days</div>
+<div class="s">{esc(tx['corr_due30_duty'])} of duty; {esc(tx['corr_psc_30d_lines'])} of the lines are PSCs</div></div>
+</section>
+<section class="row" id="deadlines">
+<div class="card"><h2>Duty to correct by deadline month and tool, next 12 months</h2>{chart}
+<p class="note" style="margin:4px 0 0">{esc(later_text)}</p></div>
+<div class="card side" id="no-deadline" aria-label="Candidates without a filing date">
+<h2>No filing date</h2><div class="v">{esc(usd(pd_row.underpaid) if pd_row is not None else usd(0))}</div>
+<p>Underpaid duty on entries that can no longer take a PSC. The route is a prior disclosure: no deadline, but it
+only helps before CBP opens a formal investigation.</p>
+<hr><h2>Closed</h2><div class="v2">{esc(tx['corr_closed_overpaid'])}</div>
+<p>{esc(tx['corr_closed_lines'])} lines overpaid on entries past the 180-day protest period or the one-year
+USMCA claim period.</p>
+</div>
+</section>
+<section class="card" id="actions">
+<h2>Top 10 corrections</h2>
+<p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90, none), then by
+duty. A plus sign is duty to recover, a minus sign is duty owed. Full list:
+<code>outputs/correction_action_list.csv</code>; the sheet to send each broker:
+<code>outputs/psc_requests_by_broker.csv</code>.</p>
+{correction_table(a.head(10))}
+</section>
+<section class="card" id="by-tool" style="margin-top:14px">
+<h2>Which tool applies</h2>
+<p class="note" style="margin:0 0 6px">A post summary correction is possible until the earlier of 300 days after
+entry and 15 days before scheduled liquidation. After liquidation an overpayment needs a protest within 180 days and
+an underpayment a prior disclosure. A USMCA claim that was not made is a 19 U.S.C. 1520(d) claim within one year of
+importation, never a PSC. IEEPA duty is not in these figures: it is recovered through the refund routes.</p>
+{tool_tbl}
+</section>
+<section class="card" id="by-broker" style="margin-top:14px">
+<h2>By broker</h2>
+<p class="note" style="margin:0 0 6px">Each importer uses one broker for land-border entries and one for ocean
+entries. {esc(tx['corr_psc_before_cape'])} PSC lines sit on entries that also have an IEEPA refund to claim in
+CAPE: CBP asks for the PSC first.</p>
+{broker_tbl}
+<h2 style="margin-top:14px">Where the errors come from</h2>
+{rate_tbl}
+</section>
+<footer id="report-footer">
+Synthetic data: the importers, brokers, entries, parts and invoices are fictional. The correction rules are real and
+sourced. Not legal advice; not affiliated with any firm.<br>
+<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{FULL_FILE}">Full report</a>
+</footer>
+</main>"""
+
+
 def main() -> None:
     m = build()
     t = pd.read_csv(OUTPUTS / "refund_triage_entries.csv")
     a = pd.read_csv(OUTPUTS / "refund_action_list.csv")
     REPORTS.mkdir(exist_ok=True)
+    ca = pd.read_csv(OUTPUTS / "correction_action_list.csv")
     for name, title, body in [(SUMMARY_FILE, "IEEPA Refund Triage", summary_page(m["text"], t, a)),
-                              (FULL_FILE, "IEEPA Refund Triage Full Report", full_page(m, t, a))]:
+                              (FULL_FILE, "IEEPA Refund Triage Full Report", full_page(m, t, a)),
+                              (CORRECTIONS_FILE, "Corrections Due", corrections_page(m, ca))]:
         out = REPORTS / name
         out.write_text(page(title, body))
         print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")

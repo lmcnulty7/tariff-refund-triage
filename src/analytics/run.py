@@ -7,7 +7,7 @@ from datetime import date
 import pandas as pd
 import yaml
 
-from analytics import drawback, fta, refund_triage, scenario
+from analytics import corrections, drawback, fta, refund_triage, scenario
 from common.paths import CONFIG, OUTPUTS
 from common.tariff_stack import Stack
 from warehouse.build import connect, run_sql_dir
@@ -84,6 +84,18 @@ def main() -> dict:
     _save(con, by_imp, "scenario_by_importer", "scenario_by_importer.csv")
     _save(con, by_ctry, "scenario_by_country", "scenario_by_country.csv")
 
+    # 5. correction router: every routable exception gets a tool, an owner, a deadline and a signed duty impact
+    exc_all = con.execute("SELECT * FROM marts.dq_exceptions ORDER BY check_id, entry_number, line_number").df()
+    invoices = con.execute("SELECT invoice_number, invoice_line, invoice_value FROM staging.stg_invoices").df()
+    brokers = con.execute("SELECT * FROM marts.dim_broker ORDER BY broker_id").df()
+    cand = corrections.build(exc_all, lines.copy(), entries.copy(), parts, invoices, brokers, t, hts, as_of, stack=stack)
+    cact = corrections.action_list(cand)
+    _save(con, cand.drop(columns=["abs_impact"]), "correction_candidates", "correction_candidates.csv")
+    _save(con, cact.drop(columns=["abs_impact"]).head(1000), "correction_action_list", "correction_action_list.csv")
+    _save(con, corrections.summary(cand), "corrections_summary", "corrections_summary.csv")
+    _save(con, corrections.psc_requests(cact), "psc_requests_by_broker", "psc_requests_by_broker.csv")
+    _save(con, corrections.broker_error_rates(cand, entries, lines), "broker_error_rates", "broker_error_rates.csv")
+
     run_sql_dir(con, "40_analytics")
     by_prog = con.execute("""SELECT entry_month, duty_program, SUM(duty) AS duty, SUM(tariff_rows) AS tariff_rows
                              FROM marts.duty_by_program_month GROUP BY entry_month, duty_program
@@ -96,6 +108,7 @@ def main() -> dict:
                                   GROUP BY check_id ORDER BY check_id""").df()
     con.close()
     metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
+    metrics["corrections"] = corrections_metrics(cand, cact)
     metrics["duty_by_program"] = by_prog.groupby("duty_program").duty.sum().round(2).to_dict()
     metrics["stack_checks"] = stack_checks.to_dict("records")
     metrics["scenario_window"] = {"start": str(w0), "end": str(w1)}
@@ -106,6 +119,36 @@ def main() -> dict:
     (OUTPUTS / "analytics_metrics.json").write_text(json.dumps(metrics, indent=1, default=str))
     print(json.dumps(metrics["headline"], indent=1, default=str))
     return metrics
+
+
+def corrections_metrics(c: pd.DataFrame, a: pd.DataFrame) -> dict:
+    """Totals for the corrections page and the docs. Dollars are duty other than IEEPA."""
+    open_ = c[c.tool.ne("CLOSED")]
+    over, under = open_[open_.direction == "overpayment"], open_[open_.direction == "underpayment"]
+    closed = c[c.tool.eq("CLOSED")]
+    psc = a[a.tool.eq("PSC")]
+    psc30 = psc[psc.days_remaining.between(0, 30)]
+    due30 = a[a.days_remaining.between(0, 30)]
+    by_tool = (c.groupby(["tool", "tool_label"]).agg(
+        lines=("line_number", "size"), entries=("entry_number", "nunique"),
+        overpaid=("duty_impact", lambda s: float(s[s > 0].sum())), underpaid=("duty_impact", lambda s: float(abs(s[s < 0].sum()))),
+        earliest_deadline=("deadline_date", "min")).reset_index())
+    by_broker = (a.groupby(["broker_id", "broker_name"]).agg(
+        candidates=("line_number", "size"), psc_lines=("tool", lambda s: int((s == "PSC").sum())),
+        overpaid=("duty_impact", lambda s: float(s[s > 0].sum())), underpaid=("duty_impact", lambda s: float(abs(s[s < 0].sum()))),
+        due_30d=("days_remaining", lambda s: int(s.between(0, 30).sum()))).reset_index())
+    return {
+        "candidates": int(len(c)), "entries": int(c.entry_number.nunique()),
+        "open_lines": int(len(open_)), "open_entries": int(open_.entry_number.nunique()),
+        "overpaid_open": float(over.duty_impact.sum()), "overpaid_open_lines": int(len(over)),
+        "underpaid_open": float(-under.duty_impact.sum()), "underpaid_open_lines": int(len(under)),
+        "closed_overpaid": float(closed[closed.duty_impact > 0].duty_impact.sum()), "closed_lines": int(len(closed)),
+        "psc_lines": int(len(psc)), "psc_entries": int(psc.entry_number.nunique()),
+        "psc_30d_lines": int(len(psc30)), "psc_30d_duty": float(psc30.duty_impact.abs().sum()),
+        "due_30d_lines": int(len(due30)), "due_30d_duty": float(due30.duty_impact.abs().sum()),
+        "psc_before_cape_lines": int(a.note.str.contains("CAPE", na=False).sum()),
+        "by_tool": by_tool.to_dict("records"), "by_broker": by_broker.to_dict("records"),
+    }
 
 
 def build_metrics(entries, lines, t, s, ds, fs, by_imp, rules) -> dict:

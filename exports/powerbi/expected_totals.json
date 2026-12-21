@@ -8,6 +8,8 @@
   "dim_part": 510,
   "fact_entry_line": 59252,
   "fact_tariff_line": 120670,
+  "dim_broker": 6,
+  "fact_correction": 4596,
   "fact_refund": 3808,
   "dim_recovery_path": 9
  },

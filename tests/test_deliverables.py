@@ -19,7 +19,8 @@ def test_readme_numbers_match_metrics():
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     readme = (ROOT / "README.md").read_text()
     for key in ("ieepa_total", "route_cape_duty", "route_class_duty", "route_review_duty", "what_moved_sentence",
-                "what_moved_table", "class_fallback_90d_duty",
+                "what_moved_table", "class_fallback_90d_duty", "corr_headline_sentence", "corr_by_tool_table",
+                "corr_by_broker_table", "corr_closed_sentence",
                 "urgent_90d", "dq_flagged", "fta_overpaid", "macro_precision", "macro_recall",
                 "pooled_recall", "entries", "lines", "headline_sentence", "rules_as_of_note", "drawback",
                 "drawback_note", "drawback_bridge_sentence"):
@@ -81,8 +82,8 @@ def _parse(name):
 
 def test_summary_report_order_and_plain_labels():
     p, text = _parse("ieepa_refund_triage_report.html")
-    order = ["report-header", "headline", "kpis", "deadlines", "no-deadline", "actions", "trust", "also-found",
-             "report-footer"]
+    order = ["report-header", "headline", "corrections-link", "kpis", "deadlines", "no-deadline", "actions", "trust",
+             "also-found", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     assert not RAW_ID.search(text), RAW_ID.findall(text)
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
@@ -92,6 +93,19 @@ def test_summary_report_order_and_plain_labels():
     assert "All entry-level data is synthetic" in text and "will be lost" not in text
     html = (ROOT / "reports" / "ieepa_refund_triage_report.html").read_text()
     assert 'href="full_report.html"' in html and "../README.md" in html and "../SOURCES.md" in html
+
+
+def test_corrections_report_order_and_plain_labels():
+    p, text = _parse("corrections_report.html")
+    order = ["report-header", "headline", "kpis", "deadlines", "no-deadline", "actions", "by-tool", "by-broker",
+             "report-footer"]
+    assert [i for i in p.ids if i in order] == order
+    assert not RAW_ID.search(text), RAW_ID.findall(text)
+    m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
+    for key in ("corr_headline_sentence", "corr_overpaid", "corr_underpaid", "corr_due30_lines", "corr_closed_overpaid"):
+        assert m[key] in text, key
+    assert "All entry-level data is synthetic" in text and "fictional brokers" in text
+    assert "$-0" not in text and "EXTENSION_THEN_PSC" not in text and "CLAIM_1520D" not in text
 
 
 def test_full_report_built_with_plain_labels():

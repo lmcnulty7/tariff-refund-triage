@@ -1,0 +1,7 @@
+broker_id,broker_name,importer_id,mode_of_transport
+BRK-A1,Quillfeather Border Brokerage,IMP-A,truck
+BRK-A2,Marrowstone Ocean Brokerage,IMP-A,ocean
+BRK-B1,Copperline Border Services,IMP-B,truck
+BRK-B2,Brightwater Quay Brokerage,IMP-B,ocean
+BRK-C1,Larkhaven Border Brokerage,IMP-C,truck
+BRK-C2,Tamsin Vale Customs Brokers,IMP-C,ocean

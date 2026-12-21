@@ -50,6 +50,14 @@ stack_defect_rates:
   S301FL_CAP_IGNORED: 0.05     # capped economy (EU, Taiwan, Japan, Korea) charged the full rate on top of column 1
   S232_S301FL_STACKED: 0.03    # Section 232 goods also charged the forced-labor duty
   S122_OUT_OF_WINDOW: 0.03     # 9903.03.01 filed within 45 days before or after the Section 122 window
+# Customs brokers (round 2). Fictional names. Each importer uses one broker for land-border entries (truck) and
+# another for ocean entries, so the broker of an entry follows from its port: no random draw, and no existing
+# value changes. Both brokers of an importer keep its entry-number prefix (a simplification: a real second
+# broker would file under its own filer code).
+brokers:
+  IMP-A: {truck: {broker_id: BRK-A1, name: "Quillfeather Border Brokerage"}, ocean: {broker_id: BRK-A2, name: "Marrowstone Ocean Brokerage"}}
+  IMP-B: {truck: {broker_id: BRK-B1, name: "Copperline Border Services"}, ocean: {broker_id: BRK-B2, name: "Brightwater Quay Brokerage"}}
+  IMP-C: {truck: {broker_id: BRK-C1, name: "Larkhaven Border Brokerage"}, ocean: {broker_id: BRK-C2, name: "Tamsin Vale Customs Brokers"}}
 ports:
   "2704": {name: "Los Angeles, CA", mode: ocean}
   "2709": {name: "Long Beach, CA", mode: ocean}

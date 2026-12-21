@@ -33,7 +33,40 @@ require_warehouse()
 tx = metrics()["text"]
 st.title("Supporting analysis")
 banner()
-dq_tab, db_tab, fta_tab, sc_tab = st.tabs(["Data quality", "Drawback", "USMCA", "Scenario model"])
+co_tab, dq_tab, db_tab, fta_tab, sc_tab = st.tabs(["Corrections", "Data quality", "Drawback", "USMCA",
+                                                   "Scenario model"])
+
+with co_tab:
+    st.markdown(f"**{tx['corr_headline_sentence']}** Each filing error is priced and sent to the tool that can "
+                "still fix it: a post summary correction until the earlier of 300 days after entry and 15 days before "
+                "scheduled liquidation, then a protest (overpayment) or a prior disclosure (underpayment); a missed "
+                "USMCA claim is a 19 U.S.C. 1520(d) claim. IEEPA duty is not included.")
+    ca = csv("correction_action_list.csv")
+    f = st.columns(3)
+    tools = f[0].pills("Tool", sorted(ca.tool_label.unique()), selection_mode="multi", key="c_tool")
+    brokers = f[1].pills("Broker", sorted(ca.broker_name.unique()), selection_mode="multi", key="c_broker")
+    direction = f[2].pills("Direction", sorted(ca.direction_label.unique()), selection_mode="multi", key="c_dir")
+    v = ca  # an empty filter shows everything; filtering keeps the global rank
+    for col, chosen in (("tool_label", tools), ("broker_name", brokers), ("direction_label", direction)):
+        if chosen:
+            v = v[v[col].isin(chosen)]
+    with st.container(horizontal=True):
+        st.metric("Lines", f"{len(v):,}", border=True)
+        st.metric("To recover", usd(v[v.duty_impact > 0].duty_impact.sum()), border=True)
+        st.metric("Owed", usd(-v[v.duty_impact < 0].duty_impact.sum()), border=True)
+        st.metric("Due within 30 days", f"{int(v.days_remaining.between(0, 30).sum()):,}", border=True)
+    st.dataframe(v[["rank", "entry_number", "line_number", "importer_name", "broker_name", "issue", "field",
+                    "value_filed", "corrected_value", "tool_label", "owner", "duty_impact", "deadline_date",
+                    "days_remaining", "note"]],
+                 hide_index=True, width="stretch",
+                 column_config={"rank": "Rank", "entry_number": "Entry", "line_number": "Line",
+                                "importer_name": "Importer", "broker_name": "Broker (fictional)", "issue": "Issue",
+                                "field": "Field", "value_filed": "Filed", "corrected_value": "Corrected",
+                                "tool_label": "Tool", "owner": "Who acts",
+                                "duty_impact": st.column_config.NumberColumn("Duty (+ recover, - owed)", format="dollar"),
+                                "deadline_date": "Last day", "days_remaining": "Days left", "note": "Note"})
+    st.caption("The full list is outputs/correction_action_list.csv (first 1,000 by rank); the sheet for each broker is "
+               "outputs/psc_requests_by_broker.csv.")
 
 with dq_tab:
     st.markdown(f"**{tx['trust_sentence']}** Each check is scored against the generator's log of planted defects. "

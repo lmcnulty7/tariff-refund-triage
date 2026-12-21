@@ -160,6 +160,37 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         f"({out['s301fl_total']} and {out['s301br_total']}) and Section 232 on auto parts and metals "
         f"({out['s232_auto_total']} and {out['s232_metals_total']}). Four stacking checks found "
         f"{out['stack_exceptions']} lines carrying {out['stack_duty_not_owed']} of duty that was not owed or not filed.")
+    # correction router (config/correction_rules.yaml): what can still be fixed, by which tool and by when
+    c = a["corrections"]
+    out.update({
+        "corr_candidates": f"{c['candidates']:,}", "corr_open_lines": f"{c['open_lines']:,}",
+        "corr_open_entries": f"{c['open_entries']:,}", "corr_overpaid": usd(c["overpaid_open"]),
+        "corr_overpaid_lines": f"{c['overpaid_open_lines']:,}", "corr_underpaid": usd(c["underpaid_open"]),
+        "corr_underpaid_lines": f"{c['underpaid_open_lines']:,}", "corr_closed_overpaid": usd(c["closed_overpaid"]),
+        "corr_closed_lines": f"{c['closed_lines']:,}", "corr_psc_lines": f"{c['psc_lines']:,}",
+        "corr_psc_entries": f"{c['psc_entries']:,}", "corr_psc_30d_lines": f"{c['psc_30d_lines']:,}",
+        "corr_due30_lines": f"{c['due_30d_lines']:,}", "corr_due30_duty": usd(c["due_30d_duty"]),
+        "corr_psc_before_cape": f"{c['psc_before_cape_lines']:,}",
+    })
+    out["corr_headline_sentence"] = (
+        f"{out['corr_overpaid']} of overpaid duty can still be recovered and {out['corr_underpaid']} of underpaid "
+        f"duty still has to be put right, on {out['corr_open_lines']} entry lines; {out['corr_due30_lines']} of them "
+        f"have a filing deadline within 30 days.")
+    out["corr_closed_sentence"] = (
+        f"{out['corr_closed_overpaid']} of overpaid duty on {out['corr_closed_lines']} lines can no longer be "
+        f"recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended.")
+    tools = ["PSC", "EXTENSION_THEN_PSC", "PROTEST", "CLAIM_1520D", "PRIOR_DISCLOSURE", "FIX_AT_SOURCE", "CLOSED"]
+    bt = {r["tool"]: r for r in c["by_tool"]}
+    out["corr_by_tool_table"] = "\n".join(
+        ["| Tool | Lines | Overpaid, to recover | Underpaid, owed | Earliest deadline |", "|---|---:|---:|---:|---|"]
+        + [f"| {bt[k]['tool_label']} | {bt[k]['lines']:,} | {usd(bt[k]['overpaid'])} | {usd(bt[k]['underpaid'])} | "
+           f"{bt[k]['earliest_deadline'] if isinstance(bt[k]['earliest_deadline'], str) else 'none'} |"
+           for k in tools if k in bt])
+    out["corr_by_broker_table"] = "\n".join(
+        ["| Broker (fictional) | Open candidates | PSC lines | Overpaid | Underpaid | Due within 30 days |",
+         "|---|---:|---:|---:|---:|---:|"]
+        + [f"| {r['broker_name']} | {r['candidates']:,} | {r['psc_lines']:,} | {usd(r['overpaid'])} | "
+           f"{usd(r['underpaid'])} | {r['due_30d']:,} |" for r in c["by_broker"]])
     out["drawback_note"] = " ".join(analytics_cfg["drawback"]["method_note"].split())
     out["drawback_all_exports"] = usd(h["drawback_if_all_exports_counted"])
     out["drawback_usmca_exports"] = f"{h['drawback_exports_to_usmca']:,}"
@@ -219,6 +250,18 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         dq = ti[ti.dq_review_flags.fillna("").ne("")]
         out[f"imp{k}_dq_entries"] = f"{len(dq):,}"
         out[f"imp{k}_dq_duty"] = usd(dq.ieepa_duty.sum())
+    cc = pd.read_csv(OUTPUTS / "correction_candidates.csv")
+    for imp in ("IMP-A", "IMP-B", "IMP-C"):
+        k, ci = imp[-1].lower(), cc[cc.importer_id == imp]
+        op = ci[ci.tool != "CLOSED"]
+        out[f"imp{k}_corr_overpaid"] = usd(op[op.duty_impact > 0].duty_impact.sum())
+        out[f"imp{k}_corr_underpaid"] = usd(-op[op.duty_impact < 0].duty_impact.sum())
+        out[f"imp{k}_corr_open_lines"] = f"{len(op):,}"
+        out[f"imp{k}_corr_psc_lines"] = f"{int((op.tool == 'PSC').sum()):,}"
+        out[f"imp{k}_corr_due30_lines"] = f"{int(op.days_remaining.between(0, 30).sum()):,}"
+        out[f"imp{k}_corr_1520d"] = usd(op[op.tool == "CLAIM_1520D"].duty_impact.sum())
+        out[f"imp{k}_corr_prior_disclosure"] = usd(-op[(op.tool == "PRIOR_DISCLOSURE")].duty_impact.sum())
+        out[f"imp{k}_corr_closed"] = usd(ci[(ci.tool == "CLOSED") & (ci.duty_impact > 0)].duty_impact.sum())
     exc_dir = OUTPUTS / "exceptions"
     for f in sorted(exc_dir.glob("*.csv")):
         e = pd.read_csv(f)

@@ -1,6 +1,6 @@
 # Review questions
 
-63 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
+66 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
 
 ## A. Domain
 
@@ -204,4 +204,13 @@ The original date range runs on the original random stream; the new months run o
 
 **63. Where did the Chapter 99 headings come from, and how were they checked?**
 From the CBP CSMS message and Federal Register notice that create each one, cached in the repo. A script locates each of the 87 new headings in the cached document for its program, and a test parses CBP's forced-labor message and requires each economy's rate to equal the rules file. The live HTS could not be queried that day (the API refused requests), and the reference table says so in a column.
+
+**64. You found a filing error. What happens next?**
+It depends on which way the duty moves and where the entry is. Before liquidation and inside the window, a post summary correction: the last day is the earlier of 300 days after entry and 15 days before scheduled liquidation. After liquidation an overpayment needs a protest within 180 days and an underpayment a prior disclosure. A USMCA claim that was not made is a 19 U.S.C. 1520(d) claim within a year of importation, never a PSC. On this data: $1.8M of overpaid duty can still be recovered and $1.8M of underpaid duty still has to be put right, on 3,369 entry lines; 153 of them have a filing deadline within 30 days.
+
+**65. How do you size a correction?**
+Price the line twice with the duty stack engine, as filed and with the one field corrected, and take the difference. Plus is an overpayment, minus an underpayment. IEEPA duty is left out because it is recovered through CAPE, and a PSC cannot be used to ask for it.
+
+**66. Why does the order of filings matter?**
+CBP asks that a PSC for any other issue be filed before a CAPE declaration, and an accepted declaration sets an unliquidated entry to liquidate 45 days later, which shortens the PSC window. The list flags 55 PSC lines on entries that also have a CAPE claim.
 

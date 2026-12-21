@@ -137,3 +137,17 @@ All entry data is synthetic; the rules are real and sourced (`docs/domain/10_tar
 - `drawback_summary`: `exports_to_usmca_excluded`, `estimate_if_all_exports_counted`. The eligible base is column 1 duty plus the duty of every program marked `drawback_eligible` in the rules file.
 - `fta_summary`: `stack_duty_avoidable` (Section 122, forced-labor Section 301 and Section 232 auto parts duty a USMCA claim would have avoided; context only).
 - `scenario_by_importer`, `scenario_by_country`: `scenario_key`; the baseline is the duty stack on the analysis date over the 12 months ending on it.
+
+## Correction router (round 2)
+
+All entry data is synthetic and the brokers are fictional; the rules are real and sourced (`docs/domain/11_post_entry_corrections.md`).
+
+- `broker` (raw) and `marts.dim_broker`: `broker_id`, `broker_name`, `importer_id`, `mode_of_transport`. Each importer uses one broker for land-border entries and one for ocean entries.
+- `entry_header`, `stg_entry_header`, `fct_entry`: `broker_id`; `scheduled_liquidation_date` (the date ACE has scheduled the entry to liquidate; equal to `liquidation_date` once liquidated).
+- `config/correction_rules.yaml`: windows (PSC, protest, 1520(d), CBP reliquidation), what each check means for a correction, the tool by error direction and entry state, and each tool's owner, action and source.
+- `outputs/correction_candidates.csv` and `marts.correction_candidates`: one row per correctable exception. `check_id` and `issue`; `field`, `value_filed`, `corrected_value`, `fix`; `duty_impact` (duty other than IEEPA; plus is overpaid, minus is underpaid) and `direction`; `entry_date`, `liquidation_status`, `liquidation_date`, `scheduled_liquidation_date`; `tool` and `tool_label`; `owner`; `deadline_date`, `days_remaining`, `deadline_bucket` (the same buckets as the refund list); `action`; `note` (for example PSC before CAPE); `confidence`; `source_url`.
+- `outputs/correction_action_list.csv`: the candidates that are not closed, ranked by deadline bucket, then absolute duty (`rank`); the first 1,000.
+- `outputs/corrections_summary.csv`: lines, entries and duty impact by importer, broker, tool and direction.
+- `outputs/psc_requests_by_broker.csv`: the PSC rows as a request sheet per broker, soonest last day first.
+- `outputs/broker_error_rates.csv`: candidates per 1,000 lines filed, by broker and issue.
+- Not candidates: IEEPA checks (the refund triage handles them), header totals (the same event as a duplicate line) and near-duplicate parts (a part-master fix).

@@ -44,6 +44,10 @@ def test_action_list_headline_and_filters(con):
     assert df["rank"].is_monotonic_increasing  # filtering keeps the global ranking order
 
 
-def test_supporting_has_four_tabs(con):
+def test_supporting_tabs(con):
     at = run_page("supporting")
-    assert [t.label for t in at.tabs] == ["Data quality", "Drawback", "USMCA", "Scenario model"]
+    assert [t.label for t in at.tabs] == ["Corrections", "Data quality", "Drawback", "USMCA", "Scenario model"]
+    at.pills(key="c_tool").set_value(["Post summary correction"]).run()
+    assert not at.exception
+    df = at.dataframe[0].value
+    assert len(df) > 0 and set(df.tool_label) == {"Post summary correction"} and df["rank"].is_monotonic_increasing

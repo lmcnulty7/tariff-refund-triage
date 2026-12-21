@@ -40,13 +40,25 @@ def test_site_page(name):
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     assert '<meta name="viewport" content="width=device-width, initial-scale=1">' in html  # phone layout
     assert "All entry-level data is synthetic" in text
-    assert m["headline_sentence"] in text and m["rules_as_of_note"] in text  # numbers come from the outputs
+    # numbers come from the outputs: each page carries its own headline sentence
+    if name == "corrections.html":
+        assert m["corr_headline_sentence"] in text and m["corr_overpaid"] in text
+    else:
+        assert m["headline_sentence"] in text and m["rules_as_of_note"] in text
     assert "../" not in html, "a repo-relative link would be broken on the web host"
     repo = load_site()["repo_url"]
     if repo:
         assert f'href="{repo}"' in html, "every page links back to the code"
     for href in re.findall(r'href="([^"#]+)"', html):
         assert href.startswith("https://") or (SITE / href).exists(), href
+
+
+def test_pages_link_to_each_other():
+    index = (SITE / "index.html").read_text()
+    assert 'href="corrections.html"' in index and 'href="full_report.html"' in index
+    corr = (SITE / "corrections.html").read_text()
+    assert 'href="index.html"' in corr and 'href="full_report.html"' in corr
+    assert "corrections_report.html" not in index + corr              # report file names do not leak onto the site
 
 
 def test_site_matches_reports_except_links():
