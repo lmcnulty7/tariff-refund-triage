@@ -21,7 +21,8 @@ def test_readme_numbers_match_metrics():
     for key in ("ieepa_total", "route_cape_duty", "route_class_duty", "route_review_duty", "what_moved_sentence",
                 "what_moved_table", "class_fallback_90d_duty", "corr_headline_sentence", "corr_by_tool_table",
                 "corr_by_broker_table", "corr_closed_sentence", "dbk_headline_sentence", "dbk_bridge_table",
-                "dbk_program_table", "dbk_gaps_sentence", "dbk_limits_note",
+                "dbk_program_table", "dbk_gaps_sentence", "dbk_limits_note", "s122_headline_sentence",
+                "s122_status_note", "s122_by_step_table", "s122_options_table", "s122_limits_note",
                 "urgent_90d", "dq_flagged", "fta_overpaid", "macro_precision", "macro_recall",
                 "pooled_recall", "entries", "lines", "headline_sentence", "rules_as_of_note", "drawback",
                 "drawback_note", "drawback_bridge_sentence"):
@@ -49,6 +50,22 @@ def test_drawback_figure_is_the_claimable_total():
     assert m["drawback"] in summary and m["dbk_headline_sentence"] in summary
     _, full = _parse("full_report.html")
     assert m["drawback_note"] in full and m["drawback_bridge_sentence"] in full
+
+
+def test_s122_report_says_what_it_is():
+    """The page is a calendar, not a refund estimate, and says where the litigation stands."""
+    p, text = _parse("s122_report.html")
+    order = ["report-header", "status-note", "headline", "kpis", "by-month", "alternatives", "actions", "by-step",
+             "options", "status", "report-footer"]
+    assert [i for i in p.ids if i in order] == order
+    m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
+    for key in ("s122_status_note", "s122_headline_sentence", "s122_in_dispute", "s122_liq30_entries",
+                "s122_outside_sentence", "s122_drawback_alt", "s122_limits_note"):
+        assert m[key] in text, key
+    assert "All entry-level data is synthetic" in text and "not a refund estimate" in text
+    assert "Slip Op. 26-47" in text and "three importers only" in m["s122_status_note"]
+    for raw in ("NOT_LIQUIDATED", "OUTSIDE_WINDOW", "CORRECT_FILING", "COURT_ACTION", "$-"):
+        assert raw not in text, raw
 
 
 def test_drawback_report_order_and_plain_labels():
@@ -98,7 +115,7 @@ def _parse(name):
 
 def test_summary_report_order_and_plain_labels():
     p, text = _parse("ieepa_refund_triage_report.html")
-    order = ["report-header", "headline", "corrections-link", "drawback-link", "kpis", "deadlines", "no-deadline", "actions", "trust",
+    order = ["report-header", "headline", "corrections-link", "drawback-link", "s122-link", "kpis", "deadlines", "no-deadline", "actions", "trust",
              "also-found", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     assert not RAW_ID.search(text), RAW_ID.findall(text)

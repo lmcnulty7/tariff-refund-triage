@@ -164,3 +164,12 @@ All entry and export data is synthetic; the rules are real and sourced (`docs/do
 - `outputs/drawback_proof_gaps.csv`: one row per designation and gap (`LOT_REFERENCE_MISSING`, `OPEN_CORRECTION`, `CAPE_FIRST`) with what to do.
 - `outputs/drawback_calendar.csv`: refund by the year its claim deadline falls in.
 - `outputs/drawback_unplaced_exports.csv`: shipment quantity that found no import line, with the reason.
+
+## Section 122 calendar (round 2)
+
+All entry data is synthetic; the rulings and deadlines are real and sourced (`docs/domain/12_section_122_refunds.md`, `config/s122_rules.yaml`). This is a calendar of dates, not a refund estimate.
+
+- `outputs/s122_calendar.csv` and `marts.s122_calendar`: one row per entry with Section 122 duty. `entry_number`, `importer_id`, `importer_name`, `broker_id`, `broker_name`, `entry_date`, `liquidation_status`, `liquidation_date`, `scheduled_liquidation_date`; `s122_duty`; `in_dispute` (true when the entry date is inside the surcharge window; false means a filing error); `state` and `state_label`; `next_step` and `next_step_label`; `owner`; `next_date`, `days_remaining`, `deadline_bucket` (the same buckets as the refund list); `extension_request_by` (the day before scheduled liquidation); `protest_deadline_date` (liquidation date plus 180 days) and `protest_deadline_is_projected` (true until the entry liquidates); `court_action_deadline_date` (entry date plus 2 years); `drawback_s122_refund` (Section 122 refund already on claimable drawback designations); `ieepa_refund_pending`; `confidence` (how sure it is that the next step preserves a refund); `note`.
+- `outputs/s122_action_list.csv`: the same rows ranked by deadline bucket, then duty (`rank`).
+- `outputs/s122_liquidating_30d.csv`: entries in dispute scheduled to liquidate within 30 days, soonest first.
+- `outputs/s122_summary.csv`: entries and duty by importer, state and next step.

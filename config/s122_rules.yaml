@@ -1,0 +1,144 @@
+# Section 122 refund-preservation calendar: rules used by src/analytics/s122_calendar.py.
+# The surcharge itself (window, heading, rate, exemptions, drawback eligibility) is the SECTION_122 program in
+# config/tariff_stack.yaml. This file holds where the litigation stands and what an importer can still do.
+# Court documents were read on 2026-12-21; copies are in data/raw/s122/.
+as_read_date: "2026-12-21"
+
+# Windows are not retyped here. Each names the file and key that already holds the sourced value.
+windows:
+  protest_days_after_liquidation: {file: "correction_rules.yaml", key: "windows.protest_days_after_liquidation.value"}
+  court_action_years: {file: "refund_rules.yaml", key: "timelines.cit_1581i_limitations_years.value"}
+
+# Where things stand, oldest first. reader_note is the sentence the pages show; {as_of} is the analysis date.
+status:
+  reader_note: >-
+    Where Section 122 refunds stand on {as_of}: the Court of International Trade held the surcharge unlawful on
+    2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on
+    2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show
+    what can still be done to keep a possible refund alive. They do not mean a refund is due.
+  items:
+    - date: "2026-02-20"
+      what: "Proclamation 11012 (91 FR 9339) imposes a 10% surcharge under Section 122 from 2026-02-24, for at most 150 days."
+      source: "19 U.S.C. 2132(a); the proclamation is cited in the Federal Circuit order of 2026-06-11"
+      source_url: "https://www.law.cornell.edu/uscode/text/19/2132"
+      confidence: high
+    - date: "2026-05-07"
+      what: >-
+        CIT Slip Op. 26-47, Oregon v. United States: "Proclamation No. 11012 is invalid, and the tariffs imposed on
+        Plaintiffs are unauthorized by law." Permanent injunction and refunds with interest for the State of
+        Washington, Burlap and Barrel, and Basic Fun only; no universal injunction; the 23 other state plaintiffs dismissed for
+        lack of standing; one judge dissenting. Heard under 28 U.S.C. 1581(i).
+      source: "CIT Slip Op. 26-47"
+      source_url: "https://www.cit.uscourts.gov/sites/cit/files/26-47.pdf"
+      confidence: high
+    - date: "2026-05-20"
+      what: >-
+        CIT Slip Op. 26-53 denies the government's motion to stay the judgment. It records the appeal of
+        2026-05-08 and the Federal Circuit's temporary stay of 2026-05-12, and notes that CBP may extend
+        liquidation for up to three years (19 CFR 159.12).
+      source: "CIT Slip Op. 26-53"
+      source_url: "https://www.cit.uscourts.gov/sites/cit/files/26-53.pdf"
+      confidence: high
+    - date: "2026-06-11"
+      what: >-
+        The Federal Circuit grants a stay pending appeal in Nos. 2026-1804 and 2026-1805 (nonprecedential order),
+        finding the government likely to succeed. It names two follow-on suits filed in May 2026.
+      source: "Federal Circuit order of 2026-06-11 (copy cached in data/raw/s122/)"
+      source_url: "https://reason.com/wp-content/uploads/2026/06/Federal-Circuit-Section-122-Stay-Order-1.pdf"
+      confidence: high
+    - date: "2026-07-23"
+      what: "Last full day of the surcharge (config/tariff_stack.yaml, SECTION_122 window)."
+      source: "config/tariff_stack.yaml"
+      source_url: "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems"
+      confidence: high
+    - date: "2026-12-03"
+      what: >-
+        Reported: a proposed class action, FFF Associates v. Trump, No. 26-cv-05604, filed at the Court of
+        International Trade for importers that paid the surcharge. Not certified. The complaint was not read.
+      source: "news report (Bloomberg News, 2026-12-03), secondary"
+      source_url: "https://www.ttnews.com/articles/trump-expired-tariffs-lawsuit"
+      confidence: low
+  not_found:
+    - "A Federal Circuit decision on the merits (searched 2026-12-21; none found)."
+    - "Any CBP message on refunds or protests of Section 122 duty (searched 2026-12-21; none found)."
+
+# What an importer can do for an entry that paid the surcharge inside its window.
+options:
+  EXTENSION:
+    label: "Ask CBP to extend liquidation"
+    owner: "Importer (the broker files the request)"
+    deadline: "the day before the scheduled liquidation date"
+    rule: >-
+      The importer may request an extension of liquidation before the period expires, for good cause; each
+      extension is up to one year, three years in total (19 CFR 159.12). An unliquidated entry can still be
+      liquidated without the surcharge if the ruling is upheld.
+    source_url: "https://www.law.cornell.edu/cfr/text/19/159.12"
+    confidence: medium
+    caveat: "Granting it is CBP's decision. Whether pending litigation by other parties is good cause is not settled."
+  PROTEST:
+    label: "File a protective protest"
+    owner: "Broker or counsel"
+    deadline: "180 days after liquidation"
+    rule: "A protest must be filed within 180 days after the date of liquidation (19 U.S.C. 1514(c)(3))."
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1514"
+    confidence: low
+    caveat: >-
+      The date is firm; the effect is not. Oregon was heard under 28 U.S.C. 1581(i), not as a denied protest,
+      and no source read says a protest preserves a Section 122 refund.
+  COURT_ACTION:
+    label: "Court action"
+    owner: "Importer with counsel"
+    deadline: "two years after the duty was deposited"
+    rule: >-
+      An action under 28 U.S.C. 1581(i) is barred unless commenced within two years after the cause of action
+      accrues (28 U.S.C. 2636(i)). The relief in Oregon went only to importers that sued.
+    source_url: "https://www.law.cornell.edu/uscode/text/28/2636"
+    confidence: medium
+    caveat: "Entry date stands in for the accrual date, the conservative reading the project uses for IEEPA."
+  DRAWBACK:
+    label: "Drawback instead"
+    owner: "Importer"
+    deadline: "five years after import"
+    rule: >-
+      Section 122 duty is drawback eligible (config/tariff_stack.yaml). Drawback returns 99% on goods exported
+      unused, whatever the courts decide (config/drawback_rules.yaml).
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+    confidence: high
+    caveat: "Needs an export. A unit claimed for drawback cannot also be refunded."
+  CORRECT_FILING:
+    label: "Correct the filing"
+    owner: "Broker"
+    deadline: "set by the correction router"
+    rule: >-
+      Surcharge filed on an entry outside 2026-02-24 to 2026-07-23 was never owed. It is a filing error, routed
+      by config/correction_rules.yaml (post summary correction, extension, or protest).
+    source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/post-summary-correction"
+    confidence: high
+    caveat: "This does not depend on the litigation."
+
+# The one next step shown per entry, by state. All other dates stay on the row.
+next_step:
+  NOT_LIQUIDATED: EXTENSION           # while the day before scheduled liquidation has not passed
+  EXTENDED: EXTENSION                 # ask again before the extended date
+  LIQUIDATION_DUE: PROTEST            # scheduled date reached: projected protest deadline
+  LIQUIDATED_PROTESTABLE: PROTEST
+  LIQUIDATED_FINAL: COURT_ACTION
+  OUTSIDE_WINDOW: CORRECT_FILING
+state_labels:
+  NOT_LIQUIDATED: "Not liquidated"
+  EXTENDED: "Liquidation extended"
+  LIQUIDATION_DUE: "Liquidation due"
+  LIQUIDATED_PROTESTABLE: "Liquidated, 180 days or less ago"
+  LIQUIDATED_FINAL: "Liquidated more than 180 days ago"
+  OUTSIDE_WINDOW: "Charged outside the window"
+
+sequencing:
+  cape_shortens_the_clock:
+    rule: "An accepted CAPE declaration sets an unliquidated entry to liquidate 45 days after acceptance (CSMS 68340863)."
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/412cc7f"
+    confidence: high
+
+limits_note: >-
+  Scheduled liquidation dates are synthetic; the court-action clock starts at entry date, the conservative
+  reading; interest on a refund is not estimated; the calendar does not predict the appeal or the proposed class
+  action; no filing history is modeled.

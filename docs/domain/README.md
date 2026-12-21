@@ -14,6 +14,7 @@ Short primers for a data analyst joining a trade and customs advisory team. Each
 | [08_export_controls_basics.md](08_export_controls_basics.md) | EAR vs ITAR, ECCN and EAR99, country chart, EEI in AES, $2,500 threshold, ITN, export data as drawback evidence |
 | [10_tariff_stack_2026.md](10_tariff_stack_2026.md) | The 2026 duty stack: Section 122, Section 301 (forced labor, Brazil), Section 232 auto parts and metals, column 1 inclusive caps, exemption headings, 32 worked examples |
 | [11_post_entry_corrections.md](11_post_entry_corrections.md) | Correcting an entry after filing: the PSC window, extension, protest, 1520(d) claims, prior disclosure, a decision table and worked examples |
+| [12_section_122_refunds.md](12_section_122_refunds.md) | Section 122 after the trade court's ruling: who it covers, the stay, and the dates that keep a refund possible |
 | [ieepa_ruling_and_refund_paths.md](ieepa_ruling_and_refund_paths.md) | The Supreme Court IEEPA ruling and the refund paths: CAPE phases, protest, Court of International Trade |
 
 All importer, supplier and entry data in this project is synthetic; these primers describe the real rules the synthetic data is modeled on.

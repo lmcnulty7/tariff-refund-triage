@@ -97,7 +97,7 @@ CSMS 66987366 has two pairs. 9903.94.62 and .63 are the general part headings (a
 ## Still open (none blocks the rules file; each is marked in config/tariff_stack.yaml)
 
 - Section 232 metals from 2026-02-24 to 2026-04-05. The older headings charged derivatives on metal content and list membership differed. Not modeled; confidence low.
-- The Section 122 and forced-labor court challenges are recorded from secondary reports only. The Section 122 opinion (reported as Slip Op. 26-47) was not read.
+- The forced-labor court challenge is recorded from secondary reports only. The Section 122 opinions (Slip Op. 26-47 and 26-53) and the Federal Circuit stay order were read on 2026-12-21; see `config/s122_rules.yaml` and `docs/domain/12_section_122_refunds.md`.
 - A reported opening of manufacturing drawback for Section 232 auto parts was not read; the rules file keeps "no drawback" from CSMS 64913145.
 - Changes to these programs after August 2026 were not searched systematically. Reported additions to the 9903.05.90 list (pharmaceuticals, polysilicon) do not touch the goods in this data.
 - Live HTS verification, when the USITC API answers again.

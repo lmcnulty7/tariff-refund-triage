@@ -34,8 +34,8 @@ require_warehouse()
 tx = metrics()["text"]
 st.title("Supporting analysis")
 banner()
-co_tab, dq_tab, db_tab, fta_tab, sc_tab = st.tabs(["Corrections", "Data quality", "Drawback", "USMCA",
-                                                   "Scenario model"])
+co_tab, dq_tab, db_tab, s122_tab, fta_tab, sc_tab = st.tabs(["Corrections", "Data quality", "Drawback", "Section 122",
+                                                             "USMCA", "Scenario model"])
 
 with co_tab:
     st.markdown(f"**{tx['corr_headline_sentence']}** Each filing error is priced and sent to the tool that can "
@@ -151,6 +151,35 @@ with db_tab:
                                 "direct_identification": st.column_config.NumberColumn("Direct identification",
                                                                                        format="dollar")})
     st.caption("Proof gaps per designation: outputs/drawback_proof_gaps.csv.")
+
+with s122_tab:
+    st.markdown(f"**{tx['s122_headline_sentence']}**")
+    st.caption(tx["s122_status_note"])
+    sa = importer_filter(csv("s122_action_list.csv"), "s122_imp")
+    steps = st.pills("Next step", sorted(sa.next_step_label.unique()), selection_mode="multi", key="s122_step")
+    sv = sa[sa.next_step_label.isin(steps)] if steps else sa
+    disputed = sv[sv.in_dispute]
+    with st.container(horizontal=True):
+        st.metric("Duty in dispute", usd(disputed.s122_duty.sum()), border=True)
+        st.metric("Entries", f"{len(disputed):,}", border=True)
+        st.metric("Next date within 30 days", f"{int(disputed.days_remaining.between(0, 30).sum()):,}", border=True)
+        st.metric("Charged outside the dates", usd(sv[~sv.in_dispute].s122_duty.sum()), border=True)
+    st.dataframe(sv[["rank", "entry_number", "importer_name", "broker_name", "s122_duty", "state_label",
+                     "next_step_label", "next_date", "days_remaining", "scheduled_liquidation_date",
+                     "protest_deadline_date", "court_action_deadline_date", "drawback_s122_refund", "confidence",
+                     "note"]],
+                 hide_index=True, width="stretch",
+                 column_config={"rank": "Rank", "entry_number": "Entry", "importer_name": "Importer",
+                                "broker_name": "Broker (fictional)",
+                                "s122_duty": st.column_config.NumberColumn("Section 122 duty", format="dollar"),
+                                "state_label": "State", "next_step_label": "Next step", "next_date": "By",
+                                "days_remaining": "Days left", "scheduled_liquidation_date": "Scheduled to liquidate",
+                                "protest_deadline_date": "Protest by", "court_action_deadline_date": "Court action by",
+                                "drawback_s122_refund": st.column_config.NumberColumn("On the drawback ledger",
+                                                                                      format="dollar"),
+                                "confidence": "Confidence the step works", "note": "Note"})
+    st.caption("Dates are arithmetic; whether each step preserves a refund is not settled. Options, sources and "
+               "confidence: config/s122_rules.yaml.")
 
 with fta_tab:
     st.markdown(f"**{tx['fta_overpaid']} of duty overpaid, {tx['fta_recoverable']} still claimable.** "

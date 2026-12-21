@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 122 Refund Calendar</title>
+<style>
+:root { color-scheme: light; --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --ink3:#6f6e69; --line:#e6e5e1;
+  --card:#ffffff; --accent:#2a78d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#1a1a19;
+  --ink:#f0efec; --ink2:#c3c2b7; --ink3:#a3a299; --line:#3a3936; --card:#222220; --accent:#3987e5; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --ink3:#a3a299;
+  --line:#3a3936; --card:#222220; --accent:#3987e5; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, sans-serif;
+  margin: 0; font-size: 14px; }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+a { color: var(--accent); }
+.eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 6px; }
+.notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
+.headline { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 10px 0 14px; max-width: 900px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.tile .v { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; }
+.side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
+.side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
+.side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th { color: var(--ink); font-weight: 600; } .tbl td { color: var(--ink2); }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--ink2); font-size: 13.5px; line-height: 1.5; margin: 10px 0 0; max-width: 900px; }
+footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; font-size: 12px;
+  color: var(--ink3); line-height: 1.6; }
+.full h2 { font-size: 18px; margin: 30px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+.full h3 { font-size: 15px; margin: 18px 0 6px; } .full p { color: var(--ink2); line-height: 1.5; max-width: 860px; }
+.full .card { margin: 10px 0; }
+@media (max-width: 760px) { .tiles, .row { grid-template-columns: 1fr; } .headline { font-size: 18px; } }
+</style></head><body>
+<main>
+<header id="report-header">
+<p class="eyebrow">Portfolio project &middot; analysis date 2026-12-20 &middot;
+<a href="ieepa_refund_triage_report.html">IEEPA refund summary</a> &middot; <a href="corrections_report.html">corrections due</a> &middot;
+<a href="drawback_report.html">drawback</a> &middot; <a href="full_report.html">full report</a></p>
+<h1>Section 122: keeping a refund possible</h1>
+<p class="notice">All entry-level data is synthetic: fictional importers, brokers and entries. The court rulings
+and the deadlines are real and sourced.</p>
+<p class="notice" id="status-note">Where Section 122 refunds stand on 2026-12-20: the Court of International Trade held the surcharge unlawful on 2026-05-07, but ordered refunds for three importers only, and the Federal Circuit stayed that judgment on 2026-06-11 while it hears the appeal. No refund process exists for any other importer. The dates below show what can still be done to keep a possible refund alive. They do not mean a refund is due.</p>
+</header>
+<p class="headline" id="headline">$9.9M of Section 122 duty on 1,214 entries is in dispute and none of it has liquidated yet: the first is scheduled for 2027-01-01, and 119 entries ($863K) liquidate within 30 days.</p>
+<section class="tiles" id="kpis" aria-label="Key figures">
+<div class="tile"><div class="v">$9.9M</div><div class="l">Section 122 duty in dispute</div>
+<div class="s">1,214 entries; not a refund estimate</div></div>
+<div class="tile"><div class="v">119</div><div class="l">entries liquidate within 30 days</div>
+<div class="s">$863K of duty; 592 entries
+($4.6M) within 90 days</div></div>
+<div class="tile"><div class="v">$202K</div><div class="l">charged outside the dates: correct now</div>
+<div class="s">100 entries; a filing error, on the corrections list</div></div>
+</section>
+<section class="row" id="by-month">
+<div class="card"><h2>Duty in dispute by the month of its next date</h2><div style="height:300px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="s122-chart-1" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("s122-chart-1")) {                    Plotly.newPlot(                        "s122-chart-1",                        [{"customdata":["$158K","$1.6M","$1.7M","$1.6M","$2.3M","$1.7M","$403K","$0","$0","$0","$0","$0","$9K","$125K","$66K","$139K","$83K","$66K","$22K"],"hovertemplate":"%{x}\u003cbr\u003eAsk CBP to extend liquidation: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2a78d6","line":{"color":"#ffffff","width":2}},"name":"Ask CBP to extend liquidation","x":["Dec 2026","Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027","Jul 2027","Aug 2027","Sep 2027","Oct 2027","Nov 2027","Dec 2027","Jan 2028","Feb 2028","Mar 2028","Apr 2028","May 2028","Jun 2028"],"y":{"dtype":"f8","bdata":"zczMzNBJA0EzMzOzTKs3Qc3MzEyH1TlBZmZmZlXPN0HNzMzMJnVBQZqZmZli7zlBmpmZmR+RGEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAECCwUCamZmZwW\u002f+QGZmZmYGJ\u002fBAmpmZmcH1AEFmZmZmFjT0QAAAAACYB\u002fBAMzMzMxP\u002f1EA="},"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"barmode":"stack","showlegend":false,"margin":{"l":56,"r":12,"t":28,"b":40},"font":{"family":"Inter, system-ui, sans-serif","size":12,"color":"#52514e"},"legend":{"orientation":"h","y":1.02,"yanchor":"bottom","x":0,"xanchor":"left","traceorder":"normal"},"hoverlabel":{"font":{"size":12}},"title":{},"height":300,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.3,"barcornerradius":4,"yaxis":{"gridcolor":"#e6e5e1","zeroline":false,"tickformat":"$~s"},"xaxis":{"showgrid":false,"linecolor":"#e6e5e1"}},                        {"displaylogo": false, "displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+<p class="note" style="margin:4px 0 0">For an entry that has not liquidated, the next date is the last day to ask
+CBP to extend liquidation: the day before the scheduled liquidation date.</p></div>
+<div class="card side" id="alternatives" aria-label="Other ways the duty can come back">
+<h2>Drawback instead</h2><div class="v">$89K</div>
+<p>of this duty is already on the drawback ledger (132 entries). Drawback
+returns 99% on goods exported unused, whatever the courts decide.</p>
+<hr><h2>Court action</h2><div class="v2">2028-02-24</div>
+<p>is the earliest two-year deadline to sue, counted from the entry date. The ruling so far gave refunds only to
+importers that sued.</p>
+</div>
+</section>
+<section class="card" id="actions">
+<h2>Ten entries to act on first</h2>
+<p class="note" style="margin:0 0 6px">Ranked by date, then duty. The full list is
+<code>outputs/s122_action_list.csv</code>; the sheet of entries liquidating in the next 30 days is
+<code>outputs/s122_liquidating_30d.csv</code>. 108 of the entries also have an IEEPA
+refund pending: an accepted CAPE declaration sets liquidation 45 days out, which pulls these dates forward.</p>
+<table class="tbl"><thead><tr><th class="">Entry</th><th class="">Broker</th><th class="num">Section 122 duty</th><th class="">Scheduled to liquidate</th><th class="">Ask for extension by</th><th class="">Protest by (projected)</th><th class="num">Days left</th></tr></thead><tbody><tr><td class="">CR5-0107162-4</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$28K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">HL2-0113620-2</td><td class="">Copperline Border Services</td><td class="num">$23K</td><td class="">2027-01-01</td><td class="">2026-12-31</td><td class="">2027-06-30</td><td class="num">11</td></tr><tr><td class="">CR5-0107577-3</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$22K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0106817-4</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$20K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">HL2-0115358-7</td><td class="">Brightwater Quay Brokerage</td><td class="num">$20K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0111886-2</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$19K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">NB7-0107299-2</td><td class="">Quillfeather Border Brokerage</td><td class="num">$18K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">CR5-0107356-2</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$18K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0102680-0</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$17K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">CR5-0103065-3</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$15K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr></tbody></table>
+</section>
+<section class="card" id="by-step" style="margin-top:14px">
+<h2>Where the entries stand</h2>
+<p class="note" style="margin:0 0 6px">A further $202K on 100 entries was charged outside the surcharge&#x27;s dates. That is a filing error, never owed, and the correction router already lists it.</p>
+<table class="tbl"><thead><tr><th class="">Entry state</th><th class="">Next step</th><th class="num">Entries</th><th class="num">Section 122 duty</th><th class="">Earliest date</th><th class="">Latest date</th></tr></thead><tbody><tr><td class="">Not liquidated</td><td class="">Ask CBP to extend liquidation</td><td class="num">1,156</td><td class="num">$9.4M</td><td class="">2026-12-31</td><td class="">2027-06-17</td></tr><tr><td class="">Liquidation extended</td><td class="">Ask CBP to extend liquidation</td><td class="num">58</td><td class="num">$509K</td><td class="">2027-12-30</td><td class="">2028-06-08</td></tr><tr><td class="">Charged outside the window</td><td class="">Correct the filing</td><td class="num">100</td><td class="num">$202K</td><td class="">2026-12-24</td><td class="">2028-06-08</td></tr></tbody></table>
+</section>
+<section class="card" id="options" style="margin-top:14px">
+<h2>What can be done, and how sure it is</h2>
+<p class="note" style="margin:0 0 6px">The dates are arithmetic. Whether each step works is not settled, and the
+last column says how unsettled.</p>
+<table class="tbl"><thead><tr><th class="">Option</th><th class="">Who acts</th><th class="">By when</th><th class="">Confidence it works</th></tr></thead><tbody><tr><td class="">Ask CBP to extend liquidation</td><td class="">Importer (the broker files the request)</td><td class="">the day before the scheduled liquidation date</td><td class="">medium</td></tr><tr><td class="">File a protective protest</td><td class="">Broker or counsel</td><td class="">180 days after liquidation</td><td class="">low</td></tr><tr><td class="">Court action</td><td class="">Importer with counsel</td><td class="">two years after the duty was deposited</td><td class="">medium</td></tr><tr><td class="">Drawback instead</td><td class="">Importer</td><td class="">five years after import</td><td class="">high</td></tr></tbody></table>
+<ul class="note" style="margin:8px 0 0 18px;padding:0"><li><b>Ask CBP to extend liquidation.</b> The importer may request an extension of liquidation before the period expires, for good cause; each extension is up to one year, three years in total (19 CFR 159.12). An unliquidated entry can still be liquidated without the surcharge if the ruling is upheld. Granting it is CBP&#x27;s decision. Whether pending litigation by other parties is good cause is not settled.</li><li><b>File a protective protest.</b> A protest must be filed within 180 days after the date of liquidation (19 U.S.C. 1514(c)(3)). The date is firm; the effect is not. Oregon was heard under 28 U.S.C. 1581(i), not as a denied protest, and no source read says a protest preserves a Section 122 refund.</li><li><b>Court action.</b> An action under 28 U.S.C. 1581(i) is barred unless commenced within two years after the cause of action accrues (28 U.S.C. 2636(i)). The relief in Oregon went only to importers that sued. Entry date stands in for the accrual date, the conservative reading the project uses for IEEPA.</li><li><b>Drawback instead.</b> Section 122 duty is drawback eligible (config/tariff_stack.yaml). Drawback returns 99% on goods exported unused, whatever the courts decide (config/drawback_rules.yaml). Needs an export. A unit claimed for drawback cannot also be refunded.</li></ul>
+</section>
+<section class="card" id="status" style="margin-top:14px">
+<h2>Where the litigation stands</h2>
+<ul class="note" style="margin:0 0 0 18px;padding:0"><li><b>2026-02-20.</b> Proclamation 11012 (91 FR 9339) imposes a 10% surcharge under Section 122 from 2026-02-24, for at most 150 days. <i>Confidence: high.</i></li><li><b>2026-05-07.</b> CIT Slip Op. 26-47, Oregon v. United States: &quot;Proclamation No. 11012 is invalid, and the tariffs imposed on Plaintiffs are unauthorized by law.&quot; Permanent injunction and refunds with interest for the State of Washington, Burlap and Barrel, and Basic Fun only; no universal injunction; the 23 other state plaintiffs dismissed for lack of standing; one judge dissenting. Heard under 28 U.S.C. 1581(i). <i>Confidence: high.</i></li><li><b>2026-05-20.</b> CIT Slip Op. 26-53 denies the government&#x27;s motion to stay the judgment. It records the appeal of 2026-05-08 and the Federal Circuit&#x27;s temporary stay of 2026-05-12, and notes that CBP may extend liquidation for up to three years (19 CFR 159.12). <i>Confidence: high.</i></li><li><b>2026-06-11.</b> The Federal Circuit grants a stay pending appeal in Nos. 2026-1804 and 2026-1805 (nonprecedential order), finding the government likely to succeed. It names two follow-on suits filed in May 2026. <i>Confidence: high.</i></li><li><b>2026-07-23.</b> Last full day of the surcharge (config/tariff_stack.yaml, SECTION_122 window). <i>Confidence: high.</i></li><li><b>2026-12-03.</b> Reported: a proposed class action, FFF Associates v. Trump, No. 26-cv-05604, filed at the Court of International Trade for importers that paid the surcharge. Not certified. The complaint was not read. <i>Confidence: low.</i></li></ul>
+<h2 style="margin-top:12px">Looked for and not found</h2>
+<ul class="note" style="margin:0 0 0 18px;padding:0"><li>A Federal Circuit decision on the merits (searched 2026-12-21; none found).</li><li>Any CBP message on refunds or protests of Section 122 duty (searched 2026-12-21; none found).</li></ul>
+</section>
+<footer id="report-footer">
+Synthetic data: the importers, brokers and entries are fictional. The rulings and deadlines are real and sourced.
+Scheduled liquidation dates are synthetic; the court-action clock starts at entry date, the conservative reading; interest on a refund is not estimated; the calendar does not predict the appeal or the proposed class action; no filing history is modeled. Not legal advice; not affiliated with any firm.<br>
+<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
+<a href="ieepa_refund_triage_report.html">IEEPA refund summary</a> &middot; <a href="corrections_report.html">Corrections due</a> &middot;
+<a href="drawback_report.html">Drawback</a> &middot; <a href="full_report.html">Full report</a>
+</footer>
+</main>
+<script>
+(function() {
+  var dark = (document.documentElement.getAttribute('data-theme') === 'dark') ||
+    (document.documentElement.getAttribute('data-theme') !== 'light' &&
+     window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (!dark || !window.Plotly) return;
+  var pal = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767"], light = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+  document.querySelectorAll('.js-plotly-plot').forEach(function(gd) {
+    Plotly.relayout(gd, {'font.color': '#c3c2b7', 'title.font.color': '#f0efec',
+      'yaxis.gridcolor': '#3a3936', 'xaxis.gridcolor': '#3a3936', 'xaxis.linecolor': '#3a3936'});
+    gd.data.forEach(function(tr, i) {
+      var c = tr.marker && tr.marker.color; var k = light.indexOf(c);
+      if (k >= 0) Plotly.restyle(gd, {'marker.color': pal[k], 'marker.line.color': '#222220'}, [i]);
+    });
+  });
+})();
+</script></body></html>

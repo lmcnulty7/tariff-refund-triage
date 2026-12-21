@@ -46,7 +46,7 @@ def test_action_list_headline_and_filters(con):
 
 def test_supporting_tabs(con):
     at = run_page("supporting")
-    assert [t.label for t in at.tabs] == ["Corrections", "Data quality", "Drawback", "USMCA", "Scenario model"]
+    assert [t.label for t in at.tabs] == ["Corrections", "Data quality", "Drawback", "Section 122", "USMCA", "Scenario model"]
     at.pills(key="c_tool").set_value(["Post summary correction"]).run()
     assert not at.exception
     df = at.dataframe[0].value

@@ -253,6 +253,48 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     out["dbk_calendar_sentence"] = (
         f"No claim deadline falls before {out['dbk_earliest_deadline']}: the data starts in {out['data_start']} and a "
         f"claim may be filed up to five years after import.")
+    # Section 122 refund-preservation calendar (config/s122_rules.yaml): dates, not a refund estimate
+    s = a["s122"]
+    srules = yaml.safe_load((CONFIG / "s122_rules.yaml").read_text())
+    out["s122_status_note"] = " ".join(srules["status"]["reader_note"].split()).format(as_of=out["as_of"])
+    out["s122_limits_note"] = " ".join(srules["limits_note"].split())
+    out.update({
+        "s122_in_dispute": usd(s["in_dispute_duty"]), "s122_in_dispute_entries": f"{s['in_dispute_entries']:,}",
+        "s122_outside": usd(s["outside_window_duty"]), "s122_outside_entries": f"{s['outside_window_entries']:,}",
+        "s122_liq30_entries": f"{s['liquidating_30d']['entries']:,}", "s122_liq30_duty": usd(s["liquidating_30d"]["duty"]),
+        "s122_liq90_entries": f"{s['liquidating_90d']['entries']:,}", "s122_liq90_duty": usd(s["liquidating_90d"]["duty"]),
+        "s122_first_scheduled": s["first_scheduled_liquidation"], "s122_court_earliest": s["earliest_court_deadline"],
+        "s122_extended_entries": f"{s['extended_entries']:,}", "s122_extended_duty": usd(s["extended_duty"]),
+        "s122_drawback_alt": usd(s["drawback_alternative"]),
+        "s122_drawback_alt_entries": f"{s['drawback_alternative_entries']:,}",
+        "s122_ieepa_pending": f"{s['ieepa_pending_entries']:,}",
+        "s122_liquidated": f"{s['liquidated_in_dispute_entries']:,}",
+    })
+    none_yet = ("none of it has liquidated yet" if s["liquidated_in_dispute_entries"] == 0
+                else f"{out['s122_liquidated']} entries have liquidated")
+    out["s122_headline_sentence"] = (
+        f"{out['s122_in_dispute']} of Section 122 duty on {out['s122_in_dispute_entries']} entries is in dispute and "
+        f"{none_yet}: the first is scheduled for {out['s122_first_scheduled']}, and {out['s122_liq30_entries']} entries "
+        f"({out['s122_liq30_duty']}) liquidate within 30 days.")
+    out["s122_outside_sentence"] = (
+        f"A further {out['s122_outside']} on {out['s122_outside_entries']} entries was charged outside the surcharge's "
+        f"dates. That is a filing error, never owed, and the correction router already lists it.")
+    out["s122_options_table"] = "\n".join(
+        ["| Option | Who acts | By when | Confidence it works |", "|---|---|---|---|"]
+        + [f"| {o['label']} | {o['owner']} | {o['deadline']} | {o['confidence']} |"
+           for k, o in srules["options"].items() if k != "CORRECT_FILING"])
+    out["s122_by_step_table"] = "\n".join(
+        ["| Entry state | Next step | Entries | Section 122 duty | Earliest date |", "|---|---|---:|---:|---|"]
+        + [f"| {r['state_label']} | {r['next_step_label']} | {r['entries']:,} | {usd(r['duty'])} | "
+           f"{r['earliest'] if isinstance(r['earliest'], str) else 'none'} |"
+           for r in sorted(s["by_step"], key=lambda r: -r["duty"])])
+    for r in s["by_importer"]:
+        k = r["importer_id"][-1].lower()
+        out[f"imp{k}_s122_duty"] = usd(r["duty"])
+        out[f"imp{k}_s122_entries"] = f"{r['entries']:,}"
+        out[f"imp{k}_s122_liq30_entries"] = f"{r['liq_30d_entries']:,}"
+        out[f"imp{k}_s122_liq30_duty"] = usd(r["liq_30d_duty"])
+        out[f"imp{k}_s122_drawback"] = usd(r["drawback"])
     for k, label in ROUTE_KEYS:
         out[f"route_{k}_duty"] = usd(g.get(label, {}).get("duty", 0))
         out[f"route_{k}_entries"] = f"{g.get(label, {}).get('entries', 0):,}"

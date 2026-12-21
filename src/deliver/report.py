@@ -25,6 +25,7 @@ from deliver.metrics import build, usd
 SUMMARY_FILE, FULL_FILE = "ieepa_refund_triage_report.html", "full_report.html"
 CORRECTIONS_FILE = "corrections_report.html"
 DRAWBACK_FILE = "drawback_report.html"
+S122_FILE = "s122_report.html"
 
 
 # ---------- formatting helpers ----------
@@ -141,10 +142,11 @@ rules are real and sourced.</p>
 <p class="notice" id="rules-note">{esc(tx['rules_as_of_note'])}</p>
 </header>
 <p class="headline" id="headline">{esc(tx['headline_sentence'])}</p>
-<p class="note" id="corrections-link" style="margin:0 0 12px"><a href="{CORRECTIONS_FILE}"><b>Corrections due</b></a>:
-{esc(tx['corr_headline_sentence'])}</p>
-<p class="note" id="drawback-link" style="margin:0 0 12px"><a href="{DRAWBACK_FILE}"><b>Drawback</b></a>:
-{esc(tx['dbk_headline_sentence'])}</p>
+<ul class="note" id="more-pages" style="margin:0 0 12px 18px;padding:0">
+<li id="corrections-link"><a href="{CORRECTIONS_FILE}"><b>Corrections due</b></a>: {esc(tx['corr_headline_sentence'])}</li>
+<li id="drawback-link"><a href="{DRAWBACK_FILE}"><b>Drawback</b></a>: {esc(tx['dbk_headline_sentence'])}</li>
+<li id="s122-link"><a href="{S122_FILE}"><b>Section 122</b></a>: {esc(tx['s122_headline_sentence'])}</li>
+</ul>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['ieepa_total'])}</div><div class="l">recoverable IEEPA duty</div>
 <div class="s">{esc(tx['ieepa_entries'])} entries</div></div>
@@ -179,7 +181,8 @@ Synthetic data: the importers, entries, parts, invoices and exports are fictiona
 headings, rates and refund rules are real and sourced. Not legal advice; not affiliated with any firm.<br>
 <a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
 <a href="{FULL_FILE}">Full report (every chart and table)</a> &middot;
-<a href="{CORRECTIONS_FILE}">Corrections due</a> &middot; <a href="{DRAWBACK_FILE}">Drawback</a>
+<a href="{CORRECTIONS_FILE}">Corrections due</a> &middot; <a href="{DRAWBACK_FILE}">Drawback</a> &middot;
+<a href="{S122_FILE}">Section 122</a>
 </footer>
 </main>"""
 
@@ -685,6 +688,122 @@ sourced. {esc(tx['dbk_limits_note'])} Not legal advice; not affiliated with any 
 </main>"""
 
 
+# ---------- Section 122 page ----------
+
+def chart_s122(rows: list[dict], height: int = 300) -> go.Figure:
+    """Duty in dispute by the month its next date falls in, split by the step due then."""
+    d = pd.DataFrame(rows)
+    p = d.pivot_table(index="month", columns="next_step_label", values="s122_duty", aggfunc="sum").fillna(0)
+    months = pd.period_range(p.index.min(), p.index.max(), freq="M").strftime("%Y-%m")
+    p = p.reindex(months, fill_value=0)
+    x = [pd.Period(mth).strftime("%b %Y") for mth in p.index]
+    fig = go.Figure()
+    for col, color in zip(p.columns, SERIES, strict=False):
+        fig.add_bar(x=x, y=p[col], name=col, customdata=[usd(v) for v in p[col]],
+                    marker={"color": color, "line": {"color": SURFACE, "width": 2}},
+                    hovertemplate="%{x}<br>" + col + ": %{customdata}<extra></extra>")
+    fig.update_layout(barmode="stack", showlegend=len(p.columns) > 1)
+    return style(fig, None, height)
+
+
+def s122_page(m: dict) -> str:
+    tx, s = m["text"], m["analytics"]["s122"]
+    rules = yaml.safe_load((CONFIG / "s122_rules.yaml").read_text())
+    chart = figure_divs([chart_s122(s["by_month"])], "s122-chart")[0]
+    a = pd.read_csv(OUTPUTS / "s122_action_list.csv")
+    top = a[a.in_dispute].head(10)
+    top_tbl = table(pd.DataFrame({
+        "Entry": top.entry_number, "Broker": top.broker_name,
+        "Section 122 duty": top.s122_duty.map(usd), "Scheduled to liquidate": top.scheduled_liquidation_date,
+        "Ask for extension by": top.extension_request_by.fillna("too late"),
+        "Protest by (projected)": top.protest_deadline_date, "Days left": top.days_remaining.map(days_text)}),
+        numeric=("Section 122 duty", "Days left"))
+    b = pd.DataFrame(s["by_step"]).sort_values("duty", ascending=False)
+    step_tbl = table(pd.DataFrame({
+        "Entry state": b.state_label, "Next step": b.next_step_label, "Entries": b.entries.map("{:,}".format),
+        "Section 122 duty": b.duty.map(usd),
+        "Earliest date": b.earliest.map(lambda v: v if isinstance(v, str) else "none"),
+        "Latest date": b.latest.map(lambda v: v if isinstance(v, str) else "none")}),
+        numeric=("Entries", "Section 122 duty"))
+    opts = [(k, o) for k, o in rules["options"].items() if k != "CORRECT_FILING"]
+    opt_tbl = table(pd.DataFrame({
+        "Option": [o["label"] for _, o in opts], "Who acts": [o["owner"] for _, o in opts],
+        "By when": [o["deadline"] for _, o in opts], "Confidence it works": [o["confidence"] for _, o in opts]}))
+    caveats = "".join(f"<li><b>{esc(o['label'])}.</b> {esc(' '.join(o['rule'].split()))} "
+                      f"{esc(' '.join(o['caveat'].split()))}</li>" for _, o in opts)
+    status = "".join(f"<li><b>{esc(it['date'])}.</b> {esc(' '.join(it['what'].split()))} "
+                     f"<i>Confidence: {esc(it['confidence'])}.</i></li>" for it in rules["status"]["items"])
+    missing = "".join(f"<li>{esc(x)}</li>" for x in rules["status"]["not_found"])
+    return f"""
+<main>
+<header id="report-header">
+<p class="eyebrow">Portfolio project &middot; analysis date {esc(tx['as_of'])} &middot;
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{CORRECTIONS_FILE}">corrections due</a> &middot;
+<a href="{DRAWBACK_FILE}">drawback</a> &middot; <a href="{FULL_FILE}">full report</a></p>
+<h1>Section 122: keeping a refund possible</h1>
+<p class="notice">All entry-level data is synthetic: fictional importers, brokers and entries. The court rulings
+and the deadlines are real and sourced.</p>
+<p class="notice" id="status-note">{esc(tx['s122_status_note'])}</p>
+</header>
+<p class="headline" id="headline">{esc(tx['s122_headline_sentence'])}</p>
+<section class="tiles" id="kpis" aria-label="Key figures">
+<div class="tile"><div class="v">{esc(tx['s122_in_dispute'])}</div><div class="l">Section 122 duty in dispute</div>
+<div class="s">{esc(tx['s122_in_dispute_entries'])} entries; not a refund estimate</div></div>
+<div class="tile"><div class="v">{esc(tx['s122_liq30_entries'])}</div><div class="l">entries liquidate within 30 days</div>
+<div class="s">{esc(tx['s122_liq30_duty'])} of duty; {esc(tx['s122_liq90_entries'])} entries
+({esc(tx['s122_liq90_duty'])}) within 90 days</div></div>
+<div class="tile"><div class="v">{esc(tx['s122_outside'])}</div><div class="l">charged outside the dates: correct now</div>
+<div class="s">{esc(tx['s122_outside_entries'])} entries; a filing error, on the corrections list</div></div>
+</section>
+<section class="row" id="by-month">
+<div class="card"><h2>Duty in dispute by the month of its next date</h2>{chart}
+<p class="note" style="margin:4px 0 0">For an entry that has not liquidated, the next date is the last day to ask
+CBP to extend liquidation: the day before the scheduled liquidation date.</p></div>
+<div class="card side" id="alternatives" aria-label="Other ways the duty can come back">
+<h2>Drawback instead</h2><div class="v">{esc(tx['s122_drawback_alt'])}</div>
+<p>of this duty is already on the drawback ledger ({esc(tx['s122_drawback_alt_entries'])} entries). Drawback
+returns 99% on goods exported unused, whatever the courts decide.</p>
+<hr><h2>Court action</h2><div class="v2">{esc(tx['s122_court_earliest'])}</div>
+<p>is the earliest two-year deadline to sue, counted from the entry date. The ruling so far gave refunds only to
+importers that sued.</p>
+</div>
+</section>
+<section class="card" id="actions">
+<h2>Ten entries to act on first</h2>
+<p class="note" style="margin:0 0 6px">Ranked by date, then duty. The full list is
+<code>outputs/s122_action_list.csv</code>; the sheet of entries liquidating in the next 30 days is
+<code>outputs/s122_liquidating_30d.csv</code>. {esc(tx['s122_ieepa_pending'])} of the entries also have an IEEPA
+refund pending: an accepted CAPE declaration sets liquidation 45 days out, which pulls these dates forward.</p>
+{top_tbl}
+</section>
+<section class="card" id="by-step" style="margin-top:14px">
+<h2>Where the entries stand</h2>
+<p class="note" style="margin:0 0 6px">{esc(tx['s122_outside_sentence'])}</p>
+{step_tbl}
+</section>
+<section class="card" id="options" style="margin-top:14px">
+<h2>What can be done, and how sure it is</h2>
+<p class="note" style="margin:0 0 6px">The dates are arithmetic. Whether each step works is not settled, and the
+last column says how unsettled.</p>
+{opt_tbl}
+<ul class="note" style="margin:8px 0 0 18px;padding:0">{caveats}</ul>
+</section>
+<section class="card" id="status" style="margin-top:14px">
+<h2>Where the litigation stands</h2>
+<ul class="note" style="margin:0 0 0 18px;padding:0">{status}</ul>
+<h2 style="margin-top:12px">Looked for and not found</h2>
+<ul class="note" style="margin:0 0 0 18px;padding:0">{missing}</ul>
+</section>
+<footer id="report-footer">
+Synthetic data: the importers, brokers and entries are fictional. The rulings and deadlines are real and sourced.
+{esc(tx['s122_limits_note'])} Not legal advice; not affiliated with any firm.<br>
+<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{CORRECTIONS_FILE}">Corrections due</a> &middot;
+<a href="{DRAWBACK_FILE}">Drawback</a> &middot; <a href="{FULL_FILE}">Full report</a>
+</footer>
+</main>"""
+
+
 def main() -> None:
     m = build()
     t = pd.read_csv(OUTPUTS / "refund_triage_entries.csv")
@@ -694,7 +813,8 @@ def main() -> None:
     for name, title, body in [(SUMMARY_FILE, "IEEPA Refund Triage", summary_page(m["text"], t, a)),
                               (FULL_FILE, "IEEPA Refund Triage Full Report", full_page(m, t, a)),
                               (CORRECTIONS_FILE, "Corrections Due", corrections_page(m, ca)),
-                              (DRAWBACK_FILE, "Duty Drawback", drawback_page(m))]:
+                              (DRAWBACK_FILE, "Duty Drawback", drawback_page(m)),
+                              (S122_FILE, "Section 122 Refund Calendar", s122_page(m))]:
         out = REPORTS / name
         out.write_text(page(title, body))
         print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")

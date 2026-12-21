@@ -7,7 +7,7 @@ from datetime import date
 import pandas as pd
 import yaml
 
-from analytics import corrections, drawback, fta, refund_triage, scenario
+from analytics import corrections, drawback, fta, refund_triage, s122_calendar, scenario
 from common.paths import CONFIG, OUTPUTS
 from common.tariff_stack import Stack
 from warehouse.build import connect, run_sql_dir
@@ -118,6 +118,16 @@ def main() -> dict:
     dcal.to_csv(OUTPUTS / "drawback_calendar.csv", index=False)
     unplaced.to_csv(OUTPUTS / "drawback_unplaced_exports.csv", index=False)
 
+    # 7. Section 122 refund-preservation calendar (after the router and the ledger: it reads both)
+    srules = s122_calendar.load_rules()
+    scal = s122_calendar.build(entries, cand, m, set(t.entry_number), brokers, as_of, srules)
+    sact = s122_calendar.action_list(scal)
+    ssoon = s122_calendar.liquidating_soon(scal, as_of, 30)
+    _save(con, scal, "s122_calendar", "s122_calendar.csv")
+    _save(con, sact, "s122_action_list", "s122_action_list.csv")
+    ssoon.to_csv(OUTPUTS / "s122_liquidating_30d.csv", index=False)
+    s122_calendar.summary(scal).to_csv(OUTPUTS / "s122_summary.csv", index=False)
+
     run_sql_dir(con, "40_analytics")
     by_prog = con.execute("""SELECT entry_month, duty_program, SUM(duty) AS duty, SUM(tariff_rows) AS tariff_rows
                              FROM marts.duty_by_program_month GROUP BY entry_month, duty_program
@@ -132,6 +142,7 @@ def main() -> dict:
     metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
     metrics["corrections"] = corrections_metrics(cand, cact)
     metrics["drawback"] = drawback_metrics(m, unplaced, exports, drules, dbridge, dorders, dgaps, dprog, dcal)
+    metrics["s122"] = s122_metrics(scal, ssoon, as_of)
     metrics["headline"]["drawback_estimate"] = metrics["drawback"]["claimable"]
     metrics["headline"]["drawback_exports_total"] = int(len(exports))
     metrics["duty_by_program"] = by_prog.groupby("duty_program").duty.sum().round(2).to_dict()
@@ -144,6 +155,45 @@ def main() -> dict:
     (OUTPUTS / "analytics_metrics.json").write_text(json.dumps(metrics, indent=1, default=str))
     print(json.dumps(metrics["headline"], indent=1, default=str))
     return metrics
+
+
+def s122_metrics(cal: pd.DataFrame, soon: pd.DataFrame, as_of: date) -> dict:
+    """Totals for the Section 122 page. "In dispute" is surcharge paid inside its window; the rest is filing error."""
+    d, err = cal[cal.in_dispute], cal[~cal.in_dispute]
+    open_ = d[d.liquidation_date.isna()]
+    days_to_liq = open_.scheduled_liquidation_date.map(lambda x: (x - as_of).days)
+
+    def within(n):
+        s = open_[days_to_liq.between(0, n)]
+        return {"entries": int(len(s)), "duty": float(s.s122_duty.sum())}
+
+    by_step = (cal.groupby(["in_dispute", "state", "state_label", "next_step", "next_step_label", "confidence"])
+                  .agg(entries=("entry_number", "size"), duty=("s122_duty", "sum"), earliest=("next_date", "min"),
+                       latest=("next_date", "max")).reset_index())
+    by_importer = (d.groupby(["importer_id", "importer_name"])
+                    .agg(entries=("entry_number", "size"), duty=("s122_duty", "sum"),
+                         drawback=("drawback_s122_refund", "sum"), earliest=("next_date", "min")).reset_index())
+    imp30 = open_[days_to_liq.between(0, 30)].groupby("importer_id").agg(n=("entry_number", "size"), duty=("s122_duty", "sum"))
+    by_importer["liq_30d_entries"] = by_importer.importer_id.map(imp30.n).fillna(0).astype(int)
+    by_importer["liq_30d_duty"] = by_importer.importer_id.map(imp30.duty).fillna(0.0)
+    return {
+        "entries": int(len(cal)), "duty": float(cal.s122_duty.sum()),
+        "in_dispute_entries": int(len(d)), "in_dispute_duty": float(d.s122_duty.sum()),
+        "outside_window_entries": int(len(err)), "outside_window_duty": float(err.s122_duty.sum()),
+        "liquidated_in_dispute_entries": int(d.liquidation_date.notna().sum()),
+        "liquidating_30d": within(30), "liquidating_90d": within(90),
+        "first_scheduled_liquidation": str(open_.scheduled_liquidation_date.min()) if len(open_) else "",
+        "last_scheduled_liquidation": str(open_.scheduled_liquidation_date.max()) if len(open_) else "",
+        "extended_entries": int((d.state == s122_calendar.EXTENDED).sum()),
+        "extended_duty": float(d[d.state == s122_calendar.EXTENDED].s122_duty.sum()),
+        "earliest_court_deadline": str(d.court_action_deadline_date.min()) if len(d) else "",
+        "drawback_alternative": float(d.drawback_s122_refund.sum()),
+        "drawback_alternative_entries": int((d.drawback_s122_refund > 0).sum()),
+        "ieepa_pending_entries": int((d.ieepa_refund_pending & d.liquidation_date.isna()).sum()),
+        "sheet_rows": int(len(soon)),
+        "by_step": by_step.to_dict("records"), "by_importer": by_importer.to_dict("records"),
+        "by_month": s122_calendar.by_month(cal).to_dict("records"),
+    }
 
 
 def drawback_metrics(m, unplaced, exports, rules, bridge, orders, gaps, prog, cal) -> dict:

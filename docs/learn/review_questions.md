@@ -1,6 +1,6 @@
 # Review questions
 
-69 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
+71 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
 
 ## A. Domain
 
@@ -222,4 +222,10 @@ A substitution refund is at most 99% of the lesser of the duty paid on the impor
 
 **69. Your drawback figure changed twice. Why should I trust this one?**
 Each change is a rule I had missed, and the bridge shows each one in dollars. The first published estimate was $2.2M: the lesser-of limit takes off $518K, designating by recoverable duty instead of duty paid adds $24K, the no-split rule takes off $3K, and direct identification of lot-traced shipments to Canada and Mexico adds $555K, which gives $2.3M. What I still would not claim without more evidence is stated too: $188K needs inventory records, and $766K of it sits on 476 entries that still have an IEEPA refund to claim, which CBP wants filed in CAPE first, and $177K on lines with an open correction.
+
+**70. Can importers get Section 122 duty back?**
+Not through any process that exists today, unless they are one of three plaintiffs. The Court of International Trade held the surcharge unlawful on 2026-05-07 and ordered refunds for the State of Washington and two companies only; the Federal Circuit stayed that judgment on 2026-06-11. So I do not count this duty as recoverable. I list it as in dispute with the dates that keep a refund possible. $9.9M of Section 122 duty on 1,214 entries is in dispute and none of it has liquidated yet: the first is scheduled for 2027-01-01, and 119 entries ($863K) liquidate within 30 days.
+
+**71. What can an importer do about it now, and how sure are you?**
+Before an entry liquidates, ask CBP to extend liquidation (medium: it is CBP's decision). After liquidation, a protective protest within 180 days (low: the date is firm, the effect is disputed). A court action within two years of the deposit (medium: relief so far went only to importers that sued). Or drawback, which returns 99% on exported goods whatever the courts decide (high). A further $202K on 100 entries was charged outside the surcharge's dates. That is a filing error, never owed, and the correction router already lists it.
 
