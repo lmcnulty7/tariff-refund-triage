@@ -6,7 +6,7 @@
 >
 > **Rules as of 2026-11-22.** Refund routes reflect the rules as of 2026-11-22, and the rules have changed since. After certifying a class of IEEPA importers on 2026-10-08, the Court of International Trade on 2026-12-18 ordered CBP to reliquidate class members' entries liquidated more than 80 days ago once a CAPE declaration is accepted (Freestyle World, Slip Op. 26-156). CBP has 60 days to program CAPE and 30 more to announce it is ready, and the government reserved its appeal rights. The File protest and File at CIT routes predate that order and are not yet updated for it.
 
-**Live site:** link to be added when the site is deployed. In the repo, the same pages are [reports/ieepa_refund_triage_report.html](reports/ieepa_refund_triage_report.html) (one screen: headline, three numbers, deadline chart, top 10 actions) and the [full report](reports/full_report.html).
+**Live site:** [tariff-refund-triage.pages.dev](https://tariff-refund-triage.pages.dev) (the one-screen summary and the full report, nothing to install). In the repo, the same pages are [reports/ieepa_refund_triage_report.html](reports/ieepa_refund_triage_report.html) (one screen: headline, three numbers, deadline chart, top 10 actions) and the [full report](reports/full_report.html).
 
 This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into one of four routes (claim in CAPE, file a protest, file at the Court of International Trade, or review the filing first) and ranks the work by deadline, then dollars. It also screens for drawback, missed USMCA claims and data quality defects, and models tariff scenarios.
 
