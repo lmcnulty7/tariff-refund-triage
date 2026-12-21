@@ -1,0 +1,43 @@
+{
+  "name": "ds_raw_csv",
+  "properties": {
+    "annotations": [
+      "synthetic-data"
+    ],
+    "description": "One CSV in the raw container (RFC 4180: quotes doubled inside quoted fields). An empty field is read as NULL.",
+    "linkedServiceName": {
+      "referenceName": "ls_adls",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "file": {
+        "type": "string"
+      },
+      "folder": {
+        "type": "string"
+      }
+    },
+    "schema": [],
+    "type": "DelimitedText",
+    "typeProperties": {
+      "columnDelimiter": ",",
+      "encodingName": "UTF-8",
+      "escapeChar": "\"",
+      "firstRowAsHeader": true,
+      "location": {
+        "fileName": {
+          "type": "Expression",
+          "value": "@dataset().file"
+        },
+        "fileSystem": "raw",
+        "folderPath": {
+          "type": "Expression",
+          "value": "@dataset().folder"
+        },
+        "type": "AzureBlobFSLocation"
+      },
+      "nullValue": "",
+      "quoteChar": "\""
+    }
+  }
+}

@@ -1,0 +1,3296 @@
+[
+ {
+  "htsno": "8708",
+  "indent": "0",
+  "description": "Parts and accessories of the motor vehicles of headings 8701 to 8705:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10",
+  "indent": "1",
+  "description": "Bumpers and parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.30",
+  "indent": "2",
+  "description": "Bumpers",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Stampings:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.30.20",
+  "indent": "4",
+  "description": "Of steel",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.30.30",
+  "indent": "4",
+  "description": "Of aluminum",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.30.40",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.30.50",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.60",
+  "indent": "2",
+  "description": "Parts of bumpers",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.60.10",
+  "indent": "3",
+  "description": "Stampings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.10.60.50",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Other parts and accessories of bodies (including cabs):",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.21.00.00",
+  "indent": "2",
+  "description": "Safety seat belts",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.22.00.00",
+  "indent": "2",
+  "description": "Front windscreens (windshields), rear windows and  other windows specified in subheading note 1 to this chapter",
+  "superior": null,
+  "units": [
+   "No.",
+   "m2"
+  ],
+  "general": "2.5% ",
+  "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29",
+  "indent": "2",
+  "description": "Other:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.15.00",
+  "indent": "3",
+  "description": "Door assemblies",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5% ",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Body stampings:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.21",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.21.20",
+  "indent": "5",
+  "description": "Of steel",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.21.30",
+  "indent": "5",
+  "description": "Of aluminum",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.21.40",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.25.00",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.51",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5% ",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.51.10",
+  "indent": "4",
+  "description": "Stampings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.51.25",
+  "indent": "4",
+  "description": "Truck caps",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.51.50",
+  "indent": "4",
+  "description": "Tonneau covers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.29.51.90",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30",
+  "indent": "1",
+  "description": "Brakes and servo-brakes; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.10",
+  "indent": "2",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.10.10",
+  "indent": "3",
+  "description": "Mounted brake linings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.10.90",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.50",
+  "indent": "2",
+  "description": "For other vehicles",
+  "superior": null,
+  "units": [],
+  "general": "2.5% ",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.50.20",
+  "indent": "3",
+  "description": "Brake drums",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.50.30",
+  "indent": "3",
+  "description": "Brake rotors (discs)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.50.40",
+  "indent": "3",
+  "description": "Mounted brake linings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.30.50.90",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40",
+  "indent": "1",
+  "description": "Gear boxes and parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Gear boxes:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.11",
+  "indent": "3",
+  "description": "For vehicles of subheading 8701.21, 8701.22, 8701.23, 8701.24 or 8701.29 or heading 8702, 8703 or 8704",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.11.10",
+  "indent": "4",
+  "description": "For vehicles of heading 8703",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.11.50",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.30.00",
+  "indent": "3",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.50.00",
+  "indent": "3",
+  "description": "For other vehicles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.60.00",
+  "indent": "3",
+  "description": "Of tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.65.00",
+  "indent": "3",
+  "description": "Of other tractors (except road tractors)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.70.00",
+  "indent": "4",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.75",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.75.70",
+  "indent": "5",
+  "description": "Steel forgings",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.40.75.80",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50",
+  "indent": "1",
+  "description": "Drive-axles with differential, whether or not provided with other transmission components, and non-driving axles; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Drive-axles with differential, whether or not provided with other transmission components, and non-driving axles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For tractors (except road tractors):",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.11",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.11.10",
+  "indent": "5",
+  "description": "Drive axles with differential, whether or not provided with other transmission components",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.11.50",
+  "indent": "5",
+  "description": "Non-driving axles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.31",
+  "indent": "4",
+  "description": "For other tractors",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.31.10",
+  "indent": "5",
+  "description": "Drive axles with differential, whether or not provided with other transmission components",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.31.50",
+  "indent": "5",
+  "description": "Non-driving axles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.51",
+  "indent": "3",
+  "description": "For vehicles of heading 8703",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.51.10",
+  "indent": "4",
+  "description": "Drive axles with differential, whether or not provided with other transmission components",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.51.50",
+  "indent": "4",
+  "description": "Non-driving axles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.61.00",
+  "indent": "4",
+  "description": "Drive axles with differential, whether or not provided with other transmission components",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.65.00",
+  "indent": "4",
+  "description": "Non-driving axles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For tractors (except road tractors):",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.70.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.75.00",
+  "indent": "4",
+  "description": "For other tractors",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For vehicles of heading 8703:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.79.00",
+  "indent": "4",
+  "description": "Parts of non-driving axles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.81.00",
+  "indent": "5",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.85.00",
+  "indent": "6",
+  "description": "Half-shafts",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.89.00",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.91",
+  "indent": "4",
+  "description": "Parts of non-driving axles",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.91.10",
+  "indent": "5",
+  "description": "Spindles",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.91.50",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.93.00",
+  "indent": "5",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.95.00",
+  "indent": "6",
+  "description": "Half-shafts",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.50.99.00",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70",
+  "indent": "1",
+  "description": "Road wheels and parts and accessories thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "For tractors (except road tractors):",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For tractors suitable for agricultural use:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.05.00",
+  "indent": "4",
+  "description": "Road wheels",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.15.00",
+  "indent": "4",
+  "description": "Parts and accessories",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For other tractors:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.25.00",
+  "indent": "4",
+  "description": "Road wheels",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.35.00",
+  "indent": "4",
+  "description": "Parts and accessories",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.45",
+  "indent": "3",
+  "description": "Road wheels",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.45.30",
+  "indent": "4",
+  "description": "For vehicles of subheading 8701.21, 8701.22, 8701.23, 8701.24 or 8701.29 or heading 8702, 8704 or 8705",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Of aluminum:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.45.46",
+  "indent": "6",
+  "description": "Wheels having a diameter of at least 57 cm but not more than 63 cm",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.45.48",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.45.60",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.60",
+  "indent": "3",
+  "description": "Parts and accessories",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.60.30",
+  "indent": "4",
+  "description": "Wheel rims for vehicles of subheading 8701.21, 8701.22, 8701.23, 8701.24 or 8701.29 or heading 8702, 8703, 8704, or 8705",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.60.45",
+  "indent": "4",
+  "description": "Wheel covers and hubcaps for vehicles of subheading 8701.21, 8701.22, 8701.23, 8701.24 or 8701.29 or heading 8702, 8703, 8704 or 8705",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.70.60.60",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80",
+  "indent": "1",
+  "description": "Suspension systems and parts thereof (including shock absorbers):",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Suspension systems (including shock absorbers):",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For tractors suitable for agricultural use:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.03.00",
+  "indent": "4",
+  "description": "McPherson struts",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.05.00",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.13.00",
+  "indent": "4",
+  "description": "McPherson struts",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.16",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.16.10",
+  "indent": "5",
+  "description": "Suspension assemblies having a width of at least 94.0 cm but not more than 119.4 cm, with a wheel travel not more than 12.7 cm",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": " ",
+  "special": " ",
+  "other": " ",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.16.90",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "\n",
+  "special": "\n",
+  "other": "\n",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.51.00",
+  "indent": "3",
+  "description": "Of tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.55.00",
+  "indent": "3",
+  "description": "Of other tractors (except road tractors)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.60.00",
+  "indent": "4",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.65",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5% ",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.65.10",
+  "indent": "5",
+  "description": "Beam hanger brackets",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.80.65.90",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Other parts and accessories:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91",
+  "indent": "2",
+  "description": "Radiators and parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Radiators:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.10.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.50.00",
+  "indent": "4",
+  "description": "For other vehicles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.60.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.65.00",
+  "indent": "4",
+  "description": "For other tractors (except road tractors)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.70.00",
+  "indent": "5",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.75",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.75.10",
+  "indent": "6",
+  "description": "Radiator cores",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.91.75.50",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92",
+  "indent": "2",
+  "description": "Mufflers and exhaust pipes; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Mufflers and exhaust pipes:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92.10.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92.50.00",
+  "indent": "4",
+  "description": "For other vehicles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A+,AU,B,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92.60.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92.65.00",
+  "indent": "4",
+  "description": "For other tractors (except road tractors)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92.70.00",
+  "indent": "5",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.92.75.00",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.93",
+  "indent": "2",
+  "description": "Clutches and parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For tractors suitable for agricultural use:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.93.15.00",
+  "indent": "4",
+  "description": "Clutches",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.93.30.00",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.93.60.00",
+  "indent": "4",
+  "description": "Clutches",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.93.75.00",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94",
+  "indent": "2",
+  "description": "Steering wheels, steering columns and steering boxes; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Steering wheels, steering columns and steering boxes:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.10.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.50.00",
+  "indent": "4",
+  "description": "For other vehicles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.60.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.65.00",
+  "indent": "4",
+  "description": "For other tractors (except road tractors)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "For other vehicles:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.70.00",
+  "indent": "5",
+  "description": "Of cast iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.75",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5% ",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.75.10",
+  "indent": "6",
+  "description": "Steering shaft assemblies incorporating universal joints",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.94.75.50",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.95",
+  "indent": "2",
+  "description": "Safety airbags with inflater system; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.95.05.00",
+  "indent": "3",
+  "description": "Inflaters and modules for airbags",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.95.10.00",
+  "indent": "4",
+  "description": "For tractors suitable for agricultural use",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.95.15.00",
+  "indent": "4",
+  "description": "For other tractors (except road tractors)",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.95.20.00",
+  "indent": "4",
+  "description": "For other vehicles",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99",
+  "indent": "2",
+  "description": "Other:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Parts of tractors suitable for agricultural use:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.03.00",
+  "indent": "4",
+  "description": "Vibration control goods containing rubber",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.06.00",
+  "indent": "4",
+  "description": "Double flanged wheel hub units incorporating ball bearings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.16.00",
+  "indent": "4",
+  "description": "Other parts for power trains",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.23.00",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Parts of other tractors (except road tractors):",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.27.00",
+  "indent": "4",
+  "description": "Vibration control goods containing rubber",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.31.00",
+  "indent": "4",
+  "description": "Double flanged wheel hub units incorporating ball bearings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.41.00",
+  "indent": "4",
+  "description": "Other parts for power trains",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.48",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.48.10",
+  "indent": "5",
+  "description": "Tracklinks for track-laying tractors",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.48.50",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.53.00",
+  "indent": "4",
+  "description": "Of cast-iron",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "Free",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.55.00",
+  "indent": "5",
+  "description": "Vibration control goods containing rubber",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.58.00",
+  "indent": "5",
+  "description": "Double flanged wheel hub units incorporating ball bearings",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.68",
+  "indent": "6",
+  "description": "Other parts for power trains",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.68.05",
+  "indent": "7",
+  "description": "Drive shafts",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.68.10",
+  "indent": "7",
+  "description": "Forged universal joints for vehicles of heading 8703",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.68.20",
+  "indent": "7",
+  "description": "Forged universal joints for vehicles of heading 8704",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.68.90",
+  "indent": "7",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.81",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.81.05",
+  "indent": "7",
+  "description": "Brake hoses of plastics, with attached fittings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.81.15",
+  "indent": "7",
+  "description": "Double flanged wheel hub units not incorporating ball bearings",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.81.30",
+  "indent": "7",
+  "description": "Slide-in campers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.81.60",
+  "indent": "7",
+  "description": "Cable traction devices",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8708.99.81.80",
+  "indent": "7",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8709",
+  "indent": "0",
+  "description": "Works trucks, self-propelled, not fitted with lifting or handling equipment, of the type used in factories, warehouses, dock areas or airports for short distance transport of goods; tractors of the type used on railway station platforms; parts of the foregoing vehicles:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ }
+]

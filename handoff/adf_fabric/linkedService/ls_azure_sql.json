@@ -1,0 +1,18 @@
+{
+  "name": "ls_azure_sql",
+  "properties": {
+    "annotations": [
+      "synthetic-data"
+    ],
+    "description": "Azure SQL Database (free offer). The factory's managed identity is a contained database user (db_datareader, db_datawriter, db_ddladmin, EXECUTE); no password in ADF.",
+    "type": "AzureSqlDatabase",
+    "typeProperties": {
+      "authenticationType": "SystemAssignedManagedIdentity",
+      "database": "sqldb-tariff-refund",
+      "encrypt": "mandatory",
+      "server": "sql-trt-460db6-westus3.database.windows.net",
+      "trustServerCertificate": false
+    },
+    "version": "2.0"
+  }
+}

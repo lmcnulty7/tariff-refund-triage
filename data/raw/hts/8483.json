@@ -1,0 +1,1295 @@
+[
+ {
+  "htsno": "8483",
+  "indent": "0",
+  "description": "Transmission shafts (including camshafts and crankshafts) and cranks; bearing housings, housed bearings and plain shaft bearings; gears and gearing; ball or roller screws; gear boxes and other speed changers, including torque converters; flywheels and pulleys, including pulley blocks; clutches and shaft couplings (including universal joints); parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10",
+  "indent": "1",
+  "description": "Transmission shafts (including camshafts and crankshafts) and cranks:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Camshafts and crankshafts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.10",
+  "indent": "3",
+  "description": "Designed for use solely or principally with spark-ignition internal combustion piston engines or rotary engines",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "For vehicles of chapter 87:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.10.10",
+  "indent": "5",
+  "description": "For motorcycles",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.10.30",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.10.50",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.30",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.30.10",
+  "indent": "4",
+  "description": "For vehicles of chapter 87",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.30.50",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.10.50.00",
+  "indent": "2",
+  "description": "Other transmission shafts and cranks",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "30%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20",
+  "indent": "1",
+  "description": "Housed bearings, incorporating ball or roller bearings:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20.40",
+  "indent": "2",
+  "description": "Flange, take-up, cartridge and hanger units",
+  "superior": null,
+  "units": [],
+  "general": "4.5%",
+  "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20.40.40",
+  "indent": "3",
+  "description": "Incorporating ball bearings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20.40.80",
+  "indent": "3",
+  "description": "Incorporating roller bearings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20.80",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "4.5%",
+  "special": "Free (A+,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20.80.40",
+  "indent": "3",
+  "description": "Incorporating ball bearings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.20.80.80",
+  "indent": "3",
+  "description": "Incorporating roller bearings",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30",
+  "indent": "1",
+  "description": "Bearing housings; plain shaft bearings:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.40",
+  "indent": "2",
+  "description": "Flange, take-up, cartridge and hanger units",
+  "superior": null,
+  "units": [],
+  "general": "4.5%",
+  "special": "Free (A,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.40.40",
+  "indent": "3",
+  "description": "Ball or roller bearing type",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.40.80",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "4.5%",
+  "special": "Free (A+,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Bearing housings:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.20",
+  "indent": "4",
+  "description": "Ball or roller bearing type",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.40",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Plain shaft bearings:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "With housing:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.55",
+  "indent": "5",
+  "description": "Rod end bearings",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.65",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Without housing:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Spherical:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.71",
+  "indent": "6",
+  "description": "Of copper or copper alloys",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.79",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.81",
+  "indent": "6",
+  "description": "Of copper or copper alloys",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.30.80.89",
+  "indent": "6",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40",
+  "indent": "1",
+  "description": "Gears and gearing, other than toothed wheels, chain sprockets and other transmission elements entered separately; ball or roller screws; gear boxes and other speed changers, including torque converters:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.10.00",
+  "indent": "2",
+  "description": "Torque converters",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Gear boxes and other speed changers:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Fixed ratio speed changers, multiple and variable ratio speed changers each ratio of which is selected by manual manipulation:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.30",
+  "indent": "4",
+  "description": "Imported for use with machines for making cellulosic pulp, paper or paperboard",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "27.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.30.40",
+  "indent": "5",
+  "description": "Fixed ratio speed changers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.30.80",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.50",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.50.10",
+  "indent": "5",
+  "description": "Fixed ratio speed changers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.50.20",
+  "indent": "5",
+  "description": "Gear boxes and speed changers for wind turbines, as described in statistical note 9 to this chapter",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.50.80",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.70.00",
+  "indent": "3",
+  "description": "Other speed changers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "25\u00a2 each + 3.9%",
+  "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "$4.50 each + 65%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.80.00",
+  "indent": "2",
+  "description": "Ball or roller screws",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "3.8%",
+  "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.40.90.00",
+  "indent": "2",
+  "description": "Gears and gearing, other than toothed wheels, chain sprockets and other transmission elements entered separately",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.50",
+  "indent": "1",
+  "description": "Flywheels and pulleys, including pulley blocks:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.50.40.00",
+  "indent": "2",
+  "description": "Gray-iron awning or tackle pulleys, not over 6.4 cm in wheel diameter",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "5.7%",
+  "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.50.60.00",
+  "indent": "3",
+  "description": "Flywheels",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.8%",
+  "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.50.90",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.8%",
+  "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.50.90.40",
+  "indent": "4",
+  "description": "Grooved pulleys",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.50.90.80",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.60",
+  "indent": "1",
+  "description": "Clutches and shaft couplings (including universal joints):",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.60.40",
+  "indent": "2",
+  "description": "Clutches and universal joints",
+  "superior": null,
+  "units": [],
+  "general": "2.8%",
+  "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.60.40.40",
+  "indent": "3",
+  "description": "Clutches",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.60.40.80",
+  "indent": "3",
+  "description": "Universal joints",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.60.80.00",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.8%",
+  "special": "Free (A+,AU,B,BH, C,CL,CO,D,E, IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90",
+  "indent": "1",
+  "description": "Toothed wheels, chain sprockets and other transmission elements presented separately; parts:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.10",
+  "indent": "2",
+  "description": "Chain sprockets and parts thereof",
+  "superior": null,
+  "units": [],
+  "general": "2.8%",
+  "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.10.10",
+  "indent": "3",
+  "description": "Forged",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.10.50",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Parts of bearing housings and plain shaft bearings:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.20.00",
+  "indent": "3",
+  "description": "Parts of flange, take-up, cartridge and hanger units",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "4.5%",
+  "special": "Free (A*,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.30.00",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "4.5%",
+  "special": "Free (A+,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.50",
+  "indent": "2",
+  "description": "Parts of gearing, gear boxes and other speed changers",
+  "superior": null,
+  "units": [],
+  "general": "2.5%",
+  "special": "Free (A*,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "27.5%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.50.10",
+  "indent": "3",
+  "description": "Forged gear blanks",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.50.20",
+  "indent": "3",
+  "description": "Parts of gear boxes and speed changers for wind turbines",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.50.80",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.70.00",
+  "indent": "3",
+  "description": "Parts of articles of subheading 8483.20",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "5.5%",
+  "special": "Free (A+,AU,BH,CL,CO,D,E,IL, JO,KR,MA, OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.80",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "2.8%",
+  "special": "Free (A+,AU,B,BH, C,CL,CO,D,E, IL,JO,KR,MA, OM,P,PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.80.10",
+  "indent": "4",
+  "description": "Parts of articles of subheading 8483.60.80",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.80.40",
+  "indent": "4",
+  "description": "Parts of universal joints",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8483.90.80.80",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8484",
+  "indent": "0",
+  "description": "Gaskets and similar joints of metal sheeting combined with other material or of two or more layers of metal; sets or assortments of gaskets and similar joints, dissimilar in composition, put up in pouches, envelopes or similar packings; mechanical seals:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ }
+]

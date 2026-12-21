@@ -1,0 +1,33 @@
+{
+  "name": "ds_sql_table",
+  "properties": {
+    "annotations": [
+      "synthetic-data"
+    ],
+    "description": "Any table in the Azure SQL database, chosen by schema and table parameters.",
+    "linkedServiceName": {
+      "referenceName": "ls_azure_sql",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "schema": {
+        "type": "string"
+      },
+      "table": {
+        "type": "string"
+      }
+    },
+    "schema": [],
+    "type": "AzureSqlTable",
+    "typeProperties": {
+      "schema": {
+        "type": "Expression",
+        "value": "@dataset().schema"
+      },
+      "table": {
+        "type": "Expression",
+        "value": "@dataset().table"
+      }
+    }
+  }
+}

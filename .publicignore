@@ -1,0 +1,8 @@
+# Paths left out of the public snapshot built by `make public` (DECISIONS.md D059, D060).
+# One path per line, relative to the repo root. These are the agent instruction files and the run log;
+# the decisions log, sources and all code, tests, data and docs are published.
+CLAUDE.md
+KICKOFF.md
+SETUP.md
+PROGRESS.md
+.claude

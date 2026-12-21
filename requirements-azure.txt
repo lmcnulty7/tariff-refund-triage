@@ -1,0 +1,3 @@
+# Only for scripts/azure_up.sh and the azure_deploy package (not needed by make all).
+# pymssql wheels bundle FreeTDS with TLS, so no system ODBC driver or Homebrew OpenSSL is needed (DECISIONS.md D049).
+pymssql==2.3.8

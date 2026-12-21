@@ -1,0 +1,13 @@
+{
+  "name": "ls_adls",
+  "properties": {
+    "annotations": [
+      "synthetic-data"
+    ],
+    "description": "ADLS Gen2 account holding the raw files. No credential: ADF authenticates with its system-assigned managed identity (Storage Blob Data Contributor on the account).",
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://sttrt460db6.dfs.core.windows.net/"
+    }
+  }
+}

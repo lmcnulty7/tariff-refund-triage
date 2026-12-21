@@ -1,0 +1,165 @@
+# 06 Deliverables and handoff: `src/deliver`, `templates/`, `app/`, `exports/powerbi`, `handoff/`, `csharp/`, `src/azure_deploy`
+
+## What this module does
+
+- Turns `outputs/` into things people read: a one-screen static summary plus a full report (plotly), a two-page Streamlit app, a client memo, a one-pager, the README, and `SOURCES.md`.
+- Puts plain language on everything a reader sees: company names instead of `IMP-A`, four routes instead of seven path ids, short phrases instead of check ids. The data keeps the codes.
+- Exports the warehouse as a Power BI star schema (CSV and parquet) with exact expected totals, and renders build guides for Power BI, Alteryx and Power Automate.
+- Runs the pipeline on Azure for real (ADLS Gen2, Azure SQL, Data Factory, reconciled exactly to the local run) and reproduces one validation check in C# with LINQ. Fabric stays a reference layout.
+- Every number in prose comes from `outputs/metrics.json` through templates, so docs cannot drift from the data. All entry-level data is synthetic and every deliverable says so.
+
+## `src/common/labels.py`
+
+**What it does.** The one place that turns codes into words: `IMPORTER_NAMES`, `ROUTE_OF_PATH` with `ROUTE_ORDER` (`labels.py:13-25`), and `CHECK_PHRASES` (`labels.py:28-39`), plus `route()`, `issue_text()` and `count_word()`.
+
+**The four routes (D040).** Seven detailed paths collapse to what a client does next:
+
+| route | paths |
+|---|---|
+| Claim in CAPE | CAPE_PHASE_1, CAPE_PHASE_1_RECENT_LIQ, CAPE_AFTER_PROTEST_WITHDRAWAL, CAPE_PHASE_3_CIT_PLAINTIFF |
+| File protest | PROTEST |
+| File at CIT | CIT_LITIGATION |
+| Review filing first | REVIEW_OUTSIDE_WINDOW, NOT_ELIGIBLE |
+
+Phase 3 sits under "Claim in CAPE" because the action is the same (file a CAPE Declaration); prose that needs the distinction (README, memo, full report) quotes the Phase 3 amount separately because it is medium confidence. NOT_ELIGIBLE never fires on this data; if it did, a person should look, so it maps to review.
+
+**Why it lives in `src/common/` and not in `deliver/`.** `analytics/refund_triage.py` writes `importer_name`, `route` and `issue` into the triage output, so the labels must be importable by analytics without depending on the deliverables layer. The data keeps `importer_id`, `path_id` and `dq_review_flags` next to them, so joins, filters and tests stay exact.
+
+## `src/deliver/metrics.py`
+
+**What it does.** `build()` (`metrics.py:47-64`) merges `analytics_metrics.json`, `validation_summary.json` and `refund_triage_entries.csv` into `outputs/metrics.json`, and `text_values()` (`metrics.py:67` onward) produces 270 formatted strings keyed for templates.
+
+**Key lines.**
+
+- `headline_sentence()` (`metrics.py:41-44`): "$79.2M of IEEPA duty is recoverable across three importers; $26.2M has a filing deadline within 90 days." Built once from metrics and reused by the summary report, the full report, the app, the README and the one-pager. It says "filing deadline", never "will be lost": a missed CAPE cutoff moves an entry to a protest or CIT case, it does not forfeit the money.
+- `pooled_recall` and `pooled_precision` (`metrics.py:53-54`): true positives over all planted defects (97.5%) and over all flags (99.4%). The summary's trust sentence uses these because "caught X% of planted filing errors" literally means the pooled share. The README also keeps the mean per-check figures (precision 0.996, recall 0.950); the mean weights the 18 near-duplicate parts as much as the 1,168 missed USMCA claims, so it is lower.
+- `route_*` keys (`metrics.py:103-105`) total the four routes; `cape_now_*` and `cape_p3_*` (`CAPE_NOW_PATHS`, line 22) keep the detail inside the CAPE route.
+- `usd()` (`metrics.py:26-34`): `$79.2M`, `$505K`, `$1.05B`. One formatter means the report, app, README and memo round identically.
+- Per-importer keys such as `impa_cape_duty`, `impa_due90_duty` and `impa_due30_duty` feed the memo. They use `days_remaining.between(0, n)`, the same open-deadlines-only convention as the 90-day headline (`05_analytics.md`).
+- `scorecard_table` (`metrics.py:122-125`) prints check phrases, not ids.
+
+**Why.** One metrics file is the contract between analytics and every deliverable. `tests/test_deliverables.py::test_readme_numbers_match_metrics` checks fifteen README values against it, including the headline sentence.
+
+## `src/deliver/render_docs.py` and `templates/`
+
+**What it does.** For each of six templates in `TARGETS` (`render_docs.py:14-21`), replace `{{key}}` placeholders and write the result to README, `deliverables/` or `handoff/`. Then rebuild `SOURCES.md`.
+
+**Key lines.**
+
+- `PLACEHOLDER = re.compile(r"\{\{\s*([a-z0-9_]+)\s*\}\}")` (`render_docs.py:22`).
+- `render` (`render_docs.py:25-29`) collects every key the template uses and raises `KeyError` if any is missing, before substituting. A typo in a template fails the build instead of publishing `{{impa_ieepa}}` to a client.
+- `values.update(expected_totals())` inside `try/except FileNotFoundError` (`render_docs.py:34-38`): the build-guide numbers come from the Power BI export, so `make exports` must run first (`make deliverables` orders it that way).
+
+**Why docs are rendered (D005, D029).** Hand-typed numbers go stale the moment the data, a rule or the as-of date changes. With templates, a rule change in YAML flows to README, memo, one-pager and guides in one `make all`. The trade-off: edit `templates/*.tmpl.md`, never the rendered files, or the next build overwrites your edit.
+
+**Templates.** `README.tmpl.md` (memo-style README), `client_memo.tmpl.md` (two pages for Northbridge Auto Components, findings first, D032), `one_pager.tmpl.md` (a one-page summary), and three build guides. `tests/test_docs.py` skips `templates/` for link checks because links are relative to the render target.
+
+## `src/deliver/sources.py`
+
+Merges the five topic tables in `docs/_sources/` (refunds, ieepa_ch99, domain, classification, project) into one `SOURCES.md` table (`sources.py:29-43`). `rows()` (`sources.py:14-26`) keeps any markdown table row whose second-to-last cell starts with `http`, dropping numbering and header rows. Why: four research subagents wrote their own tables in parallel without write conflicts (D006); one merged file is what a reviewer reads.
+
+## `src/deliver/report.py` and `src/deliver/charts.py`
+
+**What it does.** `make report` writes two pages (D042):
+
+- `reports/ieepa_refund_triage_report.html`, the one-screen summary built by `summary_page()` (`report.py:129`), in a fixed order: header with analysis date and synthetic-data notice; the headline sentence; three KPI tiles (recoverable IEEPA duty, deadline within 90 days, held up by filing errors); one chart of refund dollars by deadline month stacked by route, with "no deadline yet" ($36.4M) and "deadline passed" ($120K) as labeled totals beside it instead of bars; the top 10 actions; one trust sentence; one "also found" sentence; a footer linking README, SOURCES.md and the full report.
+- `reports/full_report.html`, the appendix built by `full_page()` (`report.py:238`): every chart and table that used to be on the single page (route by importer, deadline months, duty by entry month and program, scorecard, exceptions, drawback, USMCA, scenarios), with the same plain labels and the top 25 actions.
+
+**Key lines.**
+
+- `chart_deadlines()` (`charts.py:42`) is shared by the report and the app, so both show the same chart. `deadline_frame()` (`charts.py:31-39`) keeps open deadlines only and reindexes to every month between the first and last deadline, so an empty month shows as a gap instead of disappearing.
+- `ROUTE_COLORS` (`charts.py:14`): each route always gets the same color from the fixed palette order (color follows the entity, not its rank). Stacked segments have a 2px white outline so they separate.
+- `include_plotlyjs=(i == 0 and "cdn")` (`report.py:57`): only the first chart on a page loads plotly.js, from the CDN at the version bundled with the Python package (D030). Inlining would add about 4.5 MB. Trade-off: charts need internet; text and tables do not.
+- Section ids (`report-header`, `headline`, `kpis`, `deadlines`, `no-deadline`, `actions`, `trust`, `also-found`, `report-footer`): `tests/test_deliverables.py::test_summary_report_order_and_plain_labels` parses the HTML, checks the sections come in that order and that no `IMP-`, `CAPE_` or `V0` text is visible.
+- CSS tokens and the dark-mode script (`report.py:62-126`): colors are CSS variables with a `prefers-color-scheme: dark` override, and a small script swaps each trace's color to its dark-palette twin by index.
+
+**Why a one-screen summary plus an appendix.** A first-time reader gives a page about a minute. The first version put five tiles, six charts and six tables on one long page, so the point (how much, how urgent, can it be trusted) was buried. The summary answers those three questions in order; the full report keeps the evidence one click away.
+
+## `app/` (Streamlit)
+
+- `app/main.py`: `st.navigation` with two `st.Page` files in `app/app_pages/`: "Action list" (default) and "Supporting analysis". The old five-page navigation was removed (D043).
+- `app_pages/action_list.py`: the headline sentence and the same three KPIs as the summary, the shared deadline chart with "no deadline yet" and "deadline passed" beside it, then the full ranked list (all 3,808 entries, not just the top 500 in the CSV) with `st.pills` filters for importer, route and deadline bucket (lines 58-60) and a CSV download of the filtered rows. Filtering never re-sorts: the `rank` column is the global rank.
+- `app_pages/supporting.py`: four `st.tabs`: Data quality (scorecard with phrases, exception drill-down by check and importer), Drawback, USMCA, Scenario model. The scenario tab recomputes landed cost live with `analytics.scenario.apply` and reads its window from `config/analytics.yaml`, the same file `analytics/run.py` uses.
+- `app/ui.py`: `@st.cache_resource` for the read-only DuckDB connection (`ui.py:27`), `@st.cache_data` for queries, CSVs, `metrics.json` and `ranked_actions()` (`ui.py:47`, which applies `refund_triage.action_list`, so the app cannot rank differently from the analytics). `require_warehouse()` (`ui.py:76`) shows a clear error instead of a stack trace if `make all` has not run.
+- Each page inserts `app/` and `src/` into `sys.path` itself, so `streamlit.testing.v1.AppTest` can load a single page file directly (D031). `tests/test_app.py` renders both pages, checks the default page and the four tab labels, and sets the route filter to "File protest" to check the table only shows that route and keeps rank order.
+
+**Why two pages.** One page for the question a reviewer asks first (what do we file, for whom, by when), one for everything that supports it. Five equal pages made the action list one choice among five.
+
+## `src/deliver/powerbi_export.py` and `exports/powerbi/`
+
+**What it does.** Runs ten queries (`QUERIES`, `powerbi_export.py:18-38`) plus `dim_recovery_path` from the YAML rules and writes each table as CSV and parquet, then `expected_totals.json`.
+
+**The star schema.**
+
+| table | grain | rows | key |
+|---|---|---:|---|
+| `fact_entry_line` | entry line | 50,009 | `line_key`: entry number and line number joined with a pipe |
+| `fact_tariff_line` | HTS number on a line | 86,064 | `line_key` (to the line) |
+| `fact_refund` | entry with IEEPA duty | 3,808 | `entry_number` |
+| `dim_entry`, `dim_importer`, `dim_part`, `dim_hts`, `dim_country`, `dim_date`, `dim_recovery_path` | one row per member | 10,139 / 3 / 510 / 143 / 11 / 1,827 / 8 | natural key, or `part_key` (importer id and part number joined with a pipe) |
+
+**Design choices.**
+
+- **Single-column surrogate keys** (`powerbi_export.py:27`, `29`, D033): Power BI relationships join on one column, so the composite keys (entry plus line, importer plus part) are concatenated.
+- **Three facts at three grains**, matching the warehouse. `fact_tariff_line` relates to `fact_entry_line` through `line_key` because origin and importer live on the line.
+- **Inactive relationships** for second date roles (`fact_refund[deadline_date]`) and for `fact_tariff_line[hts_number]`, activated with `USERELATIONSHIP` inside specific measures. This is the standard answer to "role-playing dimensions" in Power BI.
+- `dim_recovery_path` carries `route`, `evaluation_order`, `action` and `source_url` (`powerbi_export.py:44-50`), so the dashboard can show why each entry got its path. `fact_refund` carries `route`, `deadline_bucket` and `issue` next to the codes.
+- `totals()` and `expected_totals()` (`powerbi_export.py:71-107`) write exact sums (total duty $190,496,458.20, IEEPA $79,209,927.04, refund by path and importer) for reconciliation. `alteryx_counts()` (`powerbi_export.py:110-135`) computes the expected row count after each Alteryx step.
+- Fact CSVs over 5 MB are gitignored; parquet is committed (D033).
+
+## `handoff/`: what to practice
+
+**Power BI** (`powerbi_build_guide.md`): load parquet, set HTS columns to Text (CSV import drops leading zeros, for example `0901210020`), build the relationships, write the DAX measures, then check totals against `expected_totals.json` before any visual. Practice explaining `CALCULATE` with filter arguments, `USERELATIONSHIP`, `DIVIDE` vs `/`, and the cumulative-by-deadline measure with `REMOVEFILTERS`. The guide notes that its `USMCA Utilization` measure differs from the Python figure because it does not require declared origin to match the part master; be ready to explain that gap.
+
+**Alteryx** (`alteryx_build_guide.md`): 19 tools from three inputs to the ranked action list (step 18 adds `route` and `deadline_bucket`, step 19 sorts deadline first, dollars second), each with an expected record count. The key step is the Unique tool on `heading_digits` before the Join, the same fan-out guard as the `GROUP BY` in `04_stg_entry_tariff.sql`. Practice the step 15 IF/ELSEIF expression (the YAML rules in order) and the extensions (Section 301 branch, V03 rebuild, rules table).
+
+**Power Automate** (`power_automate_guide.md`): a SharePoint list, an approval flow for entries at or above a threshold read from a settings list ($50,000 gives 293 entries, $26.6M), a DQ gate that routes flagged entries to the data team first, a 3-day timeout with escalation, and a daily reminder. Practice talking about controls: segregation of duties, audit trail, thresholds in config, and that the flow gates a human filing step and never files with CBP.
+
+**ADF, Azure SQL and Fabric**: deployed and run; see the next two sections and [../azure_deployment.md](../azure_deployment.md). Fabric stays a reference layout (`handoff/adf_fabric/fabric_lakehouse_layout.md`, not deployed).
+
+## `csharp/OriginCheck`: check V03 in C# with LINQ
+
+`make csharp` runs it (the .NET 8 SDK lives in `./.dotnet`, installed by `make dotnet`; without it the target prints a skip message). It reads the Power BI exports, not the warehouse, so it needs nothing but two CSV files, and writes `outputs/exceptions/V03_ORIGIN_MISMATCH_csharp.csv`. `tests/test_csharp.py` sorts that file and the SQL check's output the same way and requires them to be identical (621 rows).
+
+The query, `csharp/OriginCheck/Program.cs:15-41`, line by line:
+
+| lines | code | what it does |
+|---|---|---|
+| 15-22 | `Csv.Read(...).Select(r => new EntryLine(...))` | Reads `fact_entry_line.csv` lazily, one dictionary per row, and projects each row into a typed `EntryLine` record. `int.Parse` and `decimal.Parse` with `CultureInfo.InvariantCulture` so a machine set to a comma decimal separator reads `1689.24` correctly. Duty is `decimal`, not `double`: money sums stay exact. Nothing is read yet: `Select` is deferred until something enumerates it. |
+| 24-25 | `parts = ... new Part(...)` | Same for `dim_part.csv`: part key, part number, and the origin the ERP part master expects. |
+| 29 | `from l in lines` | Query syntax. `l` ranges over entry lines, like `FROM fct_entry_line AS l`. |
+| 30 | `join p in parts on l.PartKey equals p.PartKey` | Inner join, like `JOIN dim_part AS p ON ...`. LINQ builds a hash lookup of `parts` once, then probes it for each line, so it is a hash join, not a nested loop. `part_key` is `importer_id + "\|" + part_number`, so two importers' identical part numbers never match. `equals` (not `==`) is required in a LINQ join. |
+| 31 | `where l.CountryOfOrigin != p.OriginCountry` | The check itself: declared origin differs from the part master. String comparison is ordinal and case-sensitive; both sides are upper-case ISO codes. |
+| 32 | `orderby l.ImporterId, l.EntryNumber, l.LineNumber` | Deterministic output order (SQL gives no order without ORDER BY; the test sorts both sides anyway). |
+| 33-40 | `select new ExceptionRow(...)` | Shapes one row per exception with the same seven columns as `marts.dq_exceptions`; the detail string is an interpolated string, `$"declared {..}, part master {..}"`, identical to the SQL `||` concatenation. |
+| 41 | `.ToList()` | Executes the whole query once and materializes it, so counting, summing and writing do not re-read the files. |
+
+Below the query: write the CSV (quoting any field with a comma), then print counts per importer with `GroupBy`. The C# records (`record EntryLine(...)`) are immutable value-like types with structural equality, which is why they suit rows. In one sentence: "LINQ is SQL-shaped querying over in-memory collections: `from`, `join`, `where`, `orderby`, `select` map to the SQL clauses, execution is deferred until you enumerate, and the join is a hash join."
+
+## Azure deployment: storage, Azure SQL, Data Factory
+
+`scripts/azure_up.sh` builds everything in one resource group and is safe to rerun (each step checks what exists first). Architecture, names, the run record and costs are in [../azure_deployment.md](../azure_deployment.md); this section explains the pieces.
+
+**Azure SQL build** (`src/azure_deploy/sql_build.py`). Raw tables are all text, filled from the uploaded CSVs; then the ref layer, then every transpiled file in `sql/tsql/` in layer order, using a hand-tuned file from `sql/tsql_overrides/` where one exists. The triage itself is SQL rendered from `refund_rules.yaml` by `src/analytics/triage_sql.py` (tested equal to the Python engine). The same steps are wrapped in `marts.usp_build_marts`, each as `EXEC sp_executesql`, so ADF can rebuild the marts with one activity. `reconcile.py` then compares 41 figures with `outputs/metrics.json` (39 from the T-SQL build, 2 from the data flow), exactly.
+
+**The pipeline** (`handoff/adf_fabric/pipeline/pl_ieepa_refund_triage.json`), activity by activity:
+
+1. **Load raw files** (ForEach over the `rawFiles` parameter, 11 items, all in parallel). Inside it, **Copy CSV to raw table**: source dataset `ds_raw_csv` (DelimitedText on `ls_adls`, folder and file passed as parameters, header row, double quotes as quote and escape character, empty field read as NULL); sink dataset `ds_sql_table` (`raw.<table>`). The `preCopyScript` truncates the table first, so a rerun replaces rather than appends. Columns map by name. 2 DIUs per copy, the minimum, because the files are small and copies are billed per DIU-minute.
+2. **Build staging and marts** (Stored procedure, after step 1 succeeds): runs `marts.usp_build_marts`, the transpiled T-SQL from ref to analytics. Runs inside the database, so ADF only orchestrates.
+3. **IEEPA line duty data flow** (Execute data flow, also after step 1, in parallel with step 2): `df_ieepa_line_duty` on the default Azure integration runtime with 8 general-purpose cores (the smallest size). Its script: read `raw.entry_tariff` and `raw.ieepa_ch99`; `derive` strips the dots from each heading; `aggregate` keeps one row per heading (the fan-out guard, same as the `GROUP BY` in `04_stg_entry_tariff.sql`); `join` (inner, broadcast of the small side) keeps only IEEPA Chapter 99 rows; `derive` casts text to integer and decimal; `aggregate` sums IEEPA duty and counts rows per entry line; `filter` keeps lines with duty above zero (exemption headings carry none); `select` renames; `sink` truncates and loads `marts.adf_ieepa_line_duty`.
+4. **Read results for reconciliation** (Lookup, after 2 and 3): one row of counts and totals from both branches, kept in the run output, so the run record itself shows what the pipeline produced.
+
+**Identity.** The factory has a system-assigned managed identity. Storage: an Azure role assignment, Storage Blob Data Contributor on the account (the account does not accept shared keys at all). SQL: a contained database user for the identity, `CREATE USER [adf-trt-460db6] WITH SID = <application id bytes>, TYPE = E`, with read, write, DDL and EXECUTE rights. No password or key exists anywhere in ADF.
+
+## Questions to expect
+
+- "Isn't rendering docs from templates over-engineering?" It replaces a manual check that would otherwise be needed after every rerun, and it makes the as-of date a one-line change.
+- "Why both an app and a static report?" Different users: an analyst filters and downloads; a manager reads one screen.
+- "Why do the app and report show names but the CSV has IMP-A?" Codes are for machines (joins, filters, tests); labels are for people. One label module keeps the two in step.
+- "How do you know the Power BI model is right?" Row counts and totals in `expected_totals.json`, and `tests/test_deliverables.py::test_powerbi_totals_reconcile`.
+
+## Try it yourself
+
+1. Add `{{not_a_key}}` to `templates/one_pager.tmpl.md` and run `make docs`. Read the `KeyError`, then remove it.
+2. In Power BI, build `Refund Duty` and `Due Within 90 Days`, then compare the card with the README headline ($26.2M). They should match: both now count only open deadlines (0 to 90 days). Then add a `Deadline Passed` measure (`days_remaining < 0`) and check it against bucket 6 ($120K on 52 entries).
+3. Change the threshold in the Power Automate settings list to $100,000 and predict the new item count with a one-line pandas query on `outputs/refund_triage_entries.csv` before testing the flow.

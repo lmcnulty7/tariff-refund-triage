@@ -1,0 +1,12 @@
+country_code,country_name,usmca_partner,section_301_country
+BR,Brazil,False,False
+CA,Canada,True,False
+CN,China,False,True
+DE,Germany,False,False
+HK,Hong Kong,False,False
+IN,India,False,False
+JP,Japan,False,False
+KR,"Korea, South",False,False
+MX,Mexico,True,False
+TW,Taiwan,False,False
+VN,Vietnam,False,False

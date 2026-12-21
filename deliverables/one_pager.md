@@ -1,0 +1,21 @@
+# Tariff Refund Triage: one-page summary
+
+*One-page summary. All entry-level data is synthetic; regulatory facts are sourced.*
+
+**The one-line version.** $79.2M of IEEPA duty is recoverable across three importers; $26.2M has a filing deadline within 90 days. I built a pipeline that takes an importer's customs entry data, finds every dollar of IEEPA duty at line level, puts each entry on one of four routes (claim in CAPE $52.4M, file protest $10.0M, file at the CIT $16.3M, review the filing first $505K), and ranks the work. All three importers are synthetic.
+
+**How the work is ranked.** Deadline first, dollars second: everything due within 7 days, then 8 to 30, 31 to 90, over 90, then entries with no deadline yet. Inside each group, the largest refund goes first. A small entry due tomorrow beats a big one due in two weeks, because a missed CAPE cutoff moves the entry to a protest or a court case, which is slower and costs more, while the big one still has time.
+
+**Why it matters.** The Supreme Court struck down the IEEPA tariffs on 2026-02-20. Refunds are not automatic: CAPE takes unliquidated entries and entries liquidated within 80 days. Older entries need a protest within 180 days of liquidation or a Court of International Trade case within two years. Liquidation kept running, so every week money moves from the easy route to the hard one.
+
+**Three things to walk through.**
+
+1. **Domain to data.** The 7501 has no "IEEPA" label: the duty sits on Chapter 99 numbers reported ahead of the product's HTS. I researched every IEEPA heading (9903.01 and 9903.02), checked each against the live HTS, and join on it. China stacked fentanyl and reciprocal duties on top of Section 301; the EU, Japan and Korea had a 15% all-in rule; USMCA-claimed goods from Canada and Mexico were exempt from the fentanyl duties.
+2. **Rules as configuration.** Recovery paths live in one YAML file with a source URL and confidence for each rule. The engine is about 100 lines of Python: first match wins, and the deadline is a basis date plus days. When CBP changes CAPE, I change the file, not the code.
+3. **Trust the data before filing.** 10 automated checks caught 97.5% of planted filing errors with 99.4% precision. The checks cover origin vs part master, HTS consistency, invoice value, duplicates, missing manufacturer ID, IEEPA duty lines missing or out of their dates, missed USMCA claims and rapidfuzz near-duplicate parts. $15.9M of IEEPA duty sits on 876 entries with a flag to clear before filing. The misses are designed: subtle undervaluation below the tolerance, and re-keyed part codes.
+
+**Also in the box.** Drawback screen (8-digit substitution within five years; its dollar estimate is withdrawn for now, because the synthetic exports all go to Canada or Mexico and 19 U.S.C. 1313(j)(4)(A) excludes those from substitution drawback), USMCA utilization ($1.0M base duty overpaid), a landed-cost scenario model, a DuckDB warehouse with every SQL file transpiled to T-SQL, a two-page Streamlit app, a one-screen static summary with a full report behind it, a client memo, and Power BI, Alteryx and Power Automate build guides I am rebuilding by hand.
+
+**What I would do next with real data.** Pull ACE reports ES-003 and ES-022 instead of synthetic tables, add Section 232 and the product carve-outs, estimate refund interest, and connect the action list to an approval flow so high-value entries get reviewed before filing.
+
+**Honest limits.** Synthetic data, so the scorecard proves the checks work as designed, not their real-world hit rate. The CIT accrual date is unsettled (I use the conservative deposit date). CAPE Phase 3 rests on practitioner alerts, not a CBP notice. Refund routes reflect the rules as of 2026-11-22, and the rules have changed since. After certifying a class of IEEPA importers on 2026-10-08, the Court of International Trade on 2026-12-18 ordered CBP to reliquidate class members' entries liquidated more than 80 days ago once a CAPE declaration is accepted (Freestyle World, Slip Op. 26-156). CBP has 60 days to program CAPE and 30 more to announce it is ready, and the government reserved its appeal rights. The File protest and File at CIT routes predate that order and are not yet updated for it.

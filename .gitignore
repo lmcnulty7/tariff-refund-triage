@@ -1,0 +1,47 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# generated, rebuilt by `make all`
+data/warehouse.duckdb
+data/warehouse.duckdb.wal
+data/synthetic/
+outputs/*
+# Azure results cannot be rebuilt by make all (they need the Azure deployment), so they are tracked
+!outputs/azure_reconciliation.csv
+!outputs/azure_pipeline_run.json
+logs/
+# large raw downloads (small cached API responses are committed as fallbacks)
+data/raw/**/*.large.json
+tariff-refund-triage.zip
+run.sh
+.claude/settings.local.json
+# Power BI fact CSVs over 5 MB (parquet copies are committed; make exports rebuilds both)
+exports/powerbi/fact_entry_line.csv
+exports/powerbi/fact_tariff_line.csv
+# per-run fetch log (which source each pull used); rebuilt by make fetch
+data/raw/fetch_log.json
+# local toolchains (installed by make dotnet; Azure CLI venv)
+.dotnet/
+.azcli/
+# C# build output
+csharp/**/bin/
+csharp/**/obj/
+# Azure secrets: generated passwords and connection strings
+.env
+# machine-specific symlinks into .venv created by the Streamlit package
+.agents/
+.claude/skills/
+# private planning notes (never published)
+docs/EXTENSION_PLAN.md
+# public snapshot built by make public (its own git repo)
+dist/
+# UN Comtrade pull: context only, terms on re-sharing unclear, so fetched locally and not committed (D068)
+data/raw/comtrade/
+data/reference/us_imports_by_chapter_country.csv
+# local denylist for the public-snapshot scan (names that must never be published)
+.private_terms
+# second private planning note
+docs/EXTENSION_IDEAS.md

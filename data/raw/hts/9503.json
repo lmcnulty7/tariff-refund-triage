@@ -1,0 +1,180 @@
+[
+ {
+  "htsno": "9503.00.00",
+  "indent": "0",
+  "description": "Tricycles, scooters, pedal cars and similar wheeled toys; dolls\u02bc carriages; dolls, other toys; reduced-scale (\u201cscale\u02ee) models and similar recreational models, working or not; puzzles of all kinds; parts and accessories thereof",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "70%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "\u201cChildren\u02bcs products\u02ee as defined in 15 U.S.C. \u00a7 2052:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Inflatable toy balls, balloons and punchballs, of rubber:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Labeled or determined by importer as intended for use by persons:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9503.00.00.11",
+  "indent": "4",
+  "description": "Under 3 years of age",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9503.00.00.13",
+  "indent": "4",
+  "description": "3 to 12 years of age",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Labeled or determined by importer as intended for use by persons:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9503.00.00.71",
+  "indent": "4",
+  "description": "Under 3 years of age",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9503.00.00.73",
+  "indent": "4",
+  "description": "3 to 12 years of age",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9503.00.00.90",
+  "indent": "1",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9504",
+  "indent": "0",
+  "description": "Video game consoles and machines, table or parlor games, including pinball machines, billiards, special tables for casino games and automatic bowling equipment, amusement machines operated by coins, banknotes, bank cards, tokens or by any other means of payment:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ }
+]

@@ -1,0 +1,1122 @@
+[
+ {
+  "htsno": "6505.00",
+  "indent": "0",
+  "description": "Hats and other headgear, knitted or crocheted, or made up from lace, felt or other textile fabric, in the piece (but not in strips), whether or not lined or trimmed; hair-nets of any material, whether or not lined or trimmed:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.01.00",
+  "indent": "1",
+  "description": "Hair-nets",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "9.4%",
+  "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "90%",
+  "footnotes": [
+   {
+    "columns": [
+     "general"
+    ],
+    "value": "As shown in Pres. Proc. 8771; general rate should be 9.4% and column 2 rate should be 90% based on prior provisions. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Felt hats and other felt headgear, made from the hat bodies, hoods or plateaux of heading 6501, whether or not lined or trimmed:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.04",
+  "indent": "3",
+  "description": "Of fur felt",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "$16/doz. + 25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.04.10",
+  "indent": "4",
+  "description": "For men or boys",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.04.50",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.08.00",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No.",
+   "kg"
+  ],
+  "general": "13.5\u00a2/kg + 6.3% + 1.9\u00a2/article",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "88.2\u00a2/kg + 55% + 12.5\u00a2/ article",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "2",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Of cotton, flax or both:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.15",
+  "indent": "4",
+  "description": "Knitted",
+  "superior": null,
+  "units": [],
+  "general": "7.9%",
+  "special": "Free (AU,BH, CL,CO,E*,IL,JO, KR,MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "45%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Of cotton:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.15.15",
+  "indent": "6",
+  "description": "For babies (239)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "6",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.15.25",
+  "indent": "7",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (359)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.15.40",
+  "indent": "7",
+  "description": "Other (359)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.15.60",
+  "indent": "5",
+  "description": "Other (859)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Not knitted:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.20",
+  "indent": "5",
+  "description": "Certified hand-loomed and folklore products; and headwear of cotton",
+  "superior": null,
+  "units": [],
+  "general": "7.5%",
+  "special": "Free (AU,BH, CL,CO,E*,IL, JO,KR,MA, NP,OM,P,PA,PE,S,SG)",
+  "other": "37.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.20.30",
+  "indent": "6",
+  "description": "For babies (239)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.20.60",
+  "indent": "6",
+  "description": "Other (359)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.25",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "7.5%",
+  "special": "Free (AU,BH, CL,CO,E*,IL,JO, KR,MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "37.5%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.25.45",
+  "indent": "6",
+  "description": "Visors, and other headgear of cotton which provides no covering for the crown of the head (359)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.25.90",
+  "indent": "6",
+  "description": "Other (859)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Of wool:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.30",
+  "indent": "4",
+  "description": "Knitted or crocheted or made up from knitted or crocheted fabric",
+  "superior": null,
+  "units": [],
+  "general": "25.4\u00a2/kg + 7.7%",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "$1.10/kg + 50%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.30.30",
+  "indent": "5",
+  "description": "For babies (439)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.30.45",
+  "indent": "6",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (459)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.30.90",
+  "indent": "6",
+  "description": "Other (459)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.40",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "31\u00a2/kg + 7.9%",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "$1.10/kg + 50%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.40.30",
+  "indent": "5",
+  "description": "For babies (439)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.40.45",
+  "indent": "6",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (459)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.40.90",
+  "indent": "6",
+  "description": "Other (459)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Of man-made fibers:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Knitted or crocheted or made up from knitted or crocheted fabric:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.50",
+  "indent": "5",
+  "description": "Wholly or in part of braid",
+  "superior": null,
+  "units": [],
+  "general": "6.8%",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "90%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.50.30",
+  "indent": "6",
+  "description": "For babies (239)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "6",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.50.45",
+  "indent": "7",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.50.90",
+  "indent": "7",
+  "description": "Other (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.60",
+  "indent": "5",
+  "description": "Not in part of braid",
+  "superior": null,
+  "units": [],
+  "general": "20\u00a2/kg + 7%",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "99.2\u00a2/kg + 65%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.60.30",
+  "indent": "6",
+  "description": "For babies (239)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "6",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.60.40",
+  "indent": "7",
+  "description": "Containing 23 percent or more by weight of wool or fine animal hair (459)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "7",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.60.45",
+  "indent": "8",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.60.90",
+  "indent": "8",
+  "description": "Other (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.70",
+  "indent": "5",
+  "description": "Wholly or in part of braid",
+  "superior": null,
+  "units": [],
+  "general": "6.8%",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,OM,P, PA,PE,S,SG)",
+  "other": "90%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.70.30",
+  "indent": "6",
+  "description": "For babies (239)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "6",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.70.45",
+  "indent": "7",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.70.90",
+  "indent": "7",
+  "description": "Other (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.80",
+  "indent": "5",
+  "description": "Not in part of braid",
+  "superior": null,
+  "units": [],
+  "general": "18.7\u00a2/kg + 6.8%",
+  "special": "Free (AU,BH, CL,CO,IL,JO,KR, MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "99.2\u00a2/kg + 65%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.80.15",
+  "indent": "6",
+  "description": "Nonwoven disposable headgear without peaks or visors",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "6",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.80.45",
+  "indent": "7",
+  "description": "For babies (239)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "7",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.80.50",
+  "indent": "8",
+  "description": "Visors, and other headgear which provides no covering for the crown of the head (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.80.90",
+  "indent": "8",
+  "description": "Other (659)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.90",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "20.7\u00a2/kg + 7.5%",
+  "special": "Free (AU,BH, CL,CO,IL, JO,KR,MA,NP,OM,P, PA,PE,S,SG)",
+  "other": "99.2\u00a2/kg + 65%",
+  "footnotes": [
+   {
+    "columns": [
+     "special"
+    ],
+    "value": "As shown in Pres. Proc. 8771; E* omitted based on previous provision. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.90.30",
+  "indent": "4",
+  "description": "Containing 70 percent or more by weight of silk or silk waste (759)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.90.45",
+  "indent": "5",
+  "description": "Of fine animal hair (459)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.90.50",
+  "indent": "5",
+  "description": "Of paper yarn",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "5",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.90.76",
+  "indent": "6",
+  "description": "Of unspun vegetable fibers",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6505.00.90.89",
+  "indent": "6",
+  "description": "Other (859)",
+  "superior": null,
+  "units": [
+   "doz.",
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "6506",
+  "indent": "0",
+  "description": "Other headgear, whether or not lined or trimmed:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ }
+]

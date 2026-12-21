@@ -1,0 +1,22 @@
+heading,heading_if_base_at_or_above,family,program,country,excluded_countries,effective_date,end_date,rate_pct,rate_mode,usmca_exempt_from,note
+9903.01.01,,FENTANYL,FENTANYL_MX,MX,,2025-03-04,2026-02-23,25,flat,2025-03-07,general Mexico heading; energy and potash carve-outs not modeled
+9903.01.10,,FENTANYL,FENTANYL_CA,CA,,2025-03-04,2025-07-31,25,flat,2025-03-07,general Canada heading before the 35% increase
+9903.01.10,,FENTANYL,FENTANYL_CA,CA,,2025-08-01,2026-02-23,35,flat,2025-03-07,general Canada heading after the 35% increase
+9903.01.20,,FENTANYL,FENTANYL_CN,CN,,2025-02-04,2025-03-03,10,flat,,first China fentanyl rate
+9903.01.24,,FENTANYL,FENTANYL_CN,CN,,2025-03-04,2025-11-09,20,flat,,China fentanyl rate raised to 20%
+9903.01.24,,FENTANYL,FENTANYL_CN,CN,,2025-11-10,2026-02-23,10,flat,,China fentanyl rate cut to 10%
+9903.01.25,,RECIPROCAL,RECIPROCAL_BASELINE,ALL,CA;MX,2025-04-05,2026-02-23,10,flat,,baseline; a country-specific row in effect takes precedence
+9903.01.63,,RECIPROCAL,RECIPROCAL_CN,CN,,2025-04-09,2025-04-09,84,flat,,China reciprocal 84% day
+9903.01.63,,RECIPROCAL,RECIPROCAL_CN,CN,,2025-04-10,2025-05-13,125,flat,,China reciprocal 125%
+9903.01.25,,RECIPROCAL,RECIPROCAL_CN,CN,,2025-05-14,2026-02-23,10,flat,,China reciprocal back to 10% under the baseline heading
+9903.02.69,,RECIPROCAL,RECIPROCAL_COUNTRY,VN,,2025-08-07,2026-02-23,20,flat,,Vietnam
+9903.02.60,,RECIPROCAL,RECIPROCAL_COUNTRY,TW,,2025-08-07,2026-02-23,20,flat,,Taiwan
+9903.02.26,,RECIPROCAL,RECIPROCAL_COUNTRY,IN,,2025-08-07,2026-02-23,25,flat,,India
+9903.02.09,,RECIPROCAL,RECIPROCAL_COUNTRY,BR,,2025-08-07,2026-02-23,10,flat,,Brazil reciprocal
+9903.02.20,9903.02.19,RECIPROCAL,RECIPROCAL_COUNTRY,DE,,2025-08-07,2026-02-23,15,topup,,EU: 15% all-in (additional = 15 minus column 1 rate)
+9903.02.30,,RECIPROCAL,RECIPROCAL_COUNTRY,JP,,2025-08-07,2025-09-15,15,flat,,Japan flat 15% before the all-in structure (retroactive adjustment not modeled)
+9903.02.73,9903.02.72,RECIPROCAL,RECIPROCAL_COUNTRY,JP,,2025-09-16,2026-02-23,15,topup,,Japan 15% all-in
+9903.02.56,,RECIPROCAL,RECIPROCAL_COUNTRY,KR,,2025-08-07,2025-11-13,15,flat,,Korea flat 15%
+9903.02.80,9903.02.79,RECIPROCAL,RECIPROCAL_COUNTRY,KR,,2025-11-14,2026-02-23,15,topup,,Korea 15% all-in
+9903.01.77,,BRAZIL,BRAZIL,BR,,2025-08-06,2026-02-23,40,flat,,Brazil IEEPA 40% (agricultural carve-outs not modeled)
+9903.01.84,,INDIA_RUSSIA_OIL,INDIA_RUSSIA_OIL,IN,,2025-08-27,2026-02-06,25,flat,,India Russian-oil duty

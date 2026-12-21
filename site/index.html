@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>IEEPA Refund Triage</title>
+<style>
+:root { color-scheme: light; --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --ink3:#6f6e69; --line:#e6e5e1;
+  --card:#ffffff; --accent:#2a78d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#1a1a19;
+  --ink:#f0efec; --ink2:#c3c2b7; --ink3:#a3a299; --line:#3a3936; --card:#222220; --accent:#3987e5; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --ink3:#a3a299;
+  --line:#3a3936; --card:#222220; --accent:#3987e5; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, sans-serif;
+  margin: 0; font-size: 14px; }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+a { color: var(--accent); }
+.eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 6px; }
+.notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
+.headline { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 10px 0 14px; max-width: 900px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.tile .v { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; }
+.side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
+.side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
+.side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th { color: var(--ink); font-weight: 600; } .tbl td { color: var(--ink2); }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--ink2); font-size: 13.5px; line-height: 1.5; margin: 10px 0 0; max-width: 900px; }
+footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; font-size: 12px;
+  color: var(--ink3); line-height: 1.6; }
+.full h2 { font-size: 18px; margin: 30px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+.full h3 { font-size: 15px; margin: 18px 0 6px; } .full p { color: var(--ink2); line-height: 1.5; max-width: 860px; }
+.full .card { margin: 10px 0; }
+@media (max-width: 760px) { .tiles, .row { grid-template-columns: 1fr; } .headline { font-size: 18px; } }
+</style></head><body>
+<main>
+<header id="report-header">
+<p class="eyebrow"><a href="https://github.com/lmcnulty7/tariff-refund-triage">Code on GitHub</a> &middot; Portfolio project &middot; analysis date 2026-11-22</p>
+<h1>IEEPA tariff refund triage</h1>
+<p class="notice">All entry-level data is synthetic: three fictional importers. HTS numbers, duty rates and refund
+rules are real and sourced.</p>
+<p class="notice" id="rules-note">Refund routes reflect the rules as of 2026-11-22, and the rules have changed since. After certifying a class of IEEPA importers on 2026-10-08, the Court of International Trade on 2026-12-18 ordered CBP to reliquidate class members&#x27; entries liquidated more than 80 days ago once a CAPE declaration is accepted (Freestyle World, Slip Op. 26-156). CBP has 60 days to program CAPE and 30 more to announce it is ready, and the government reserved its appeal rights. The File protest and File at CIT routes predate that order and are not yet updated for it.</p>
+</header>
+<p class="headline" id="headline">$79.2M of IEEPA duty is recoverable across three importers; $26.2M has a filing deadline within 90 days.</p>
+<section class="tiles" id="kpis" aria-label="Key figures">
+<div class="tile"><div class="v">$79.2M</div><div class="l">recoverable IEEPA duty</div>
+<div class="s">3,808 entries</div></div>
+<div class="tile"><div class="v">$26.2M</div><div class="l">deadline within 90 days</div>
+<div class="s">1,275 entries; $1.7M due within 7 days</div></div>
+<div class="tile"><div class="v">$15.9M</div><div class="l">held up by filing errors</div>
+<div class="s">876 entries with a data-quality flag to clear before filing</div></div>
+</section>
+<section class="row" id="deadlines">
+<div class="card"><h2>Refund dollars by deadline month and route</h2><div style="height:290px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="summary-chart-1" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("summary-chart-1")) {                    Plotly.newPlot(                        "summary-chart-1",                        [{"customdata":["$2.8M","$5.9M","$5.4M","$2.2M","$0","$0","$0","$0","$0","$0","$0","$0"],"hovertemplate":"%{x}\u003cbr\u003eClaim in CAPE: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2a78d6","line":{"color":"#ffffff","width":2}},"name":"Claim in CAPE","x":["Nov 2026","Dec 2026","Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027","Jul 2027","Aug 2027","Sep 2027","Oct 2027"],"y":{"dtype":"f8","bdata":"w\u002fUo\u002fPKKRUFI4XpEa55WQetRuG7RclRBPQrX4ykoQUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"type":"bar"},{"customdata":["$474K","$3.3M","$3.0M","$3.2M","$0","$0","$0","$0","$0","$0","$0","$0"],"hovertemplate":"%{x}\u003cbr\u003eFile protest: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#eb6834","line":{"color":"#ffffff","width":2}},"name":"File protest","x":["Nov 2026","Dec 2026","Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027","Jul 2027","Aug 2027","Sep 2027","Oct 2027"],"y":{"dtype":"f8","bdata":"MzMzM6HtHEHXo3DdgkpJQfYoXI9QFUdBAAAAQCkgSEEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"type":"bar"},{"customdata":["$0","$0","$0","$627K","$2.1M","$3.6M","$4.8M","$2.6M","$1.5M","$660K","$263K","$240K"],"hovertemplate":"%{x}\u003cbr\u003eFile at CIT: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1baf7a","line":{"color":"#ffffff","width":2}},"name":"File at CIT","x":["Nov 2026","Dec 2026","Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027","Jul 2027","Aug 2027","Sep 2027","Oct 2027"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMzMzszEkI0EAAAAAuDtAQWZmZsbCIUtBMzMz0wAtUkHNzMzsLKVDQTMzM3MEYTdBZmZm5mEiJEGuR+F6tA8QQdijcD16VA1B"},"type":"bar"},{"customdata":["$0","$0","$0","$0","$0","$167","$3K","$0","$0","$0","$0","$0"],"hovertemplate":"%{x}\u003cbr\u003eReview filing first: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#eda100","line":{"color":"#ffffff","width":2}},"name":"Review filing first","x":["Nov 2026","Dec 2026","Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027","Jul 2027","Aug 2027","Sep 2027","Oct 2027"],"y":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGZmZmZm5mRAMzMzMzOhpkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"barmode":"stack","margin":{"l":56,"r":12,"t":28,"b":40},"font":{"family":"Inter, system-ui, sans-serif","size":12,"color":"#52514e"},"legend":{"orientation":"h","y":1.02,"yanchor":"bottom","x":0,"xanchor":"left","traceorder":"normal"},"hoverlabel":{"font":{"size":12}},"title":{},"height":290,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.3,"barcornerradius":4,"yaxis":{"gridcolor":"#e6e5e1","zeroline":false,"tickformat":"$~s"},"xaxis":{"showgrid":false,"linecolor":"#e6e5e1"}},                        {"displaylogo": false, "displayModeBar": false, "responsive": true}                    )                };            </script>        </div></div>
+<div class="card side" id="no-deadline" aria-label="Entries without a deadline">
+<h2>No deadline yet</h2><div class="v">$36.4M</div>
+<p>1,625 entries. Unliquidated entries (the 80-day CAPE clock starts at liquidation)
+and the CAPE Phase 3 entries of the importer with its own CIT case.</p>
+<hr><h2>Deadline passed</h2><div class="v2">$120K</div>
+<p>52 entries filed with an IEEPA duty line outside the IEEPA dates; the
+protest window has closed.</p>
+</div>
+</section>
+<section class="card" id="actions">
+<h2>Top 10 actions</h2>
+<p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90, none yet),
+then by IEEPA duty within each group. Full list: <code>outputs/refund_action_list.csv</code>.</p>
+<table class="tbl"><thead><tr><th class="num">Rank</th><th class="">Entry</th><th class="">Importer</th><th class="">Route</th><th class="num">IEEPA duty</th><th class="">Deadline</th><th class="num">Days left</th><th class="">Issue</th></tr></thead><tbody><tr><td class="num">1</td><td class="">HL2-0105610-3</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$97K</td><td class="">2026-11-23</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">2</td><td class="">NB7-0105635-9</td><td class="">Northbridge Auto Components</td><td class="">Claim in CAPE</td><td class="num">$76K</td><td class="">2026-11-23</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">3</td><td class="">NB7-0111061-0</td><td class="">Northbridge Auto Components</td><td class="">Claim in CAPE</td><td class="num">$72K</td><td class="">2026-11-23</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">4</td><td class="">HL2-0117637-2</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$54K</td><td class="">2026-11-23</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">5</td><td class="">HL2-0105248-2</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$47K</td><td class="">2026-11-23</td><td class="num">1</td><td class="">origin differs from part master</td></tr><tr><td class="num">6</td><td class="">CR5-0112425-8</td><td class="">Cedar Ridge Outfitters</td><td class="">File protest</td><td class="num">$46K</td><td class="">2026-11-25</td><td class="num">3</td><td class=""></td></tr><tr><td class="num">7</td><td class="">CR5-0111950-6</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$45K</td><td class="">2026-11-23</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">8</td><td class="">NB7-0119674-2</td><td class="">Northbridge Auto Components</td><td class="">File protest</td><td class="num">$44K</td><td class="">2026-11-25</td><td class="num">3</td><td class=""></td></tr><tr><td class="num">9</td><td class="">CR5-0109338-8</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$43K</td><td class="">2026-11-23</td><td class="num">1</td><td class="">IEEPA duty line missing</td></tr><tr><td class="num">10</td><td class="">CR5-0106765-5</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$42K</td><td class="">2026-11-23</td><td class="num">1</td><td class=""></td></tr></tbody></table>
+</section>
+<p class="note" id="trust"><b>Can the data be trusted?</b> 10 automated checks caught 97.5% of planted filing errors with 99.4% precision.</p>
+<p class="note" id="also-found">Also found: $1.0M of duty overpaid on USMCA-eligible goods filed without the claim ($221K still claimable).</p>
+<footer id="report-footer">
+Synthetic data: the importers, entries, parts, invoices and exports are fictional. HTS numbers, Chapter 99
+headings, rates and refund rules are real and sourced. Not legal advice; not affiliated with any firm.<br>
+<a href="https://github.com/lmcnulty7/tariff-refund-triage/blob/main/README.md">README</a> &middot; <a href="https://github.com/lmcnulty7/tariff-refund-triage/blob/main/SOURCES.md">SOURCES.md</a> &middot;
+<a href="full_report.html">Full report (every chart and table)</a>
+</footer>
+</main>
+<script>
+(function() {
+  var dark = (document.documentElement.getAttribute('data-theme') === 'dark') ||
+    (document.documentElement.getAttribute('data-theme') !== 'light' &&
+     window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (!dark || !window.Plotly) return;
+  var pal = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767"], light = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+  document.querySelectorAll('.js-plotly-plot').forEach(function(gd) {
+    Plotly.relayout(gd, {'font.color': '#c3c2b7', 'title.font.color': '#f0efec',
+      'yaxis.gridcolor': '#3a3936', 'xaxis.gridcolor': '#3a3936', 'xaxis.linecolor': '#3a3936'});
+    gd.data.forEach(function(tr, i) {
+      var c = tr.marker && tr.marker.color; var k = light.indexOf(c);
+      if (k >= 0) Plotly.restyle(gd, {'marker.color': pal[k], 'marker.line.color': '#222220'}, [i]);
+    });
+  });
+})();
+</script></body></html>

@@ -1,0 +1,42 @@
+check,metric,local_metrics_json,azure_sql,difference,match
+t-sql build,entries,10139,10139,0,True
+t-sql build,entry lines,50009,50009,0,True
+t-sql build,total duty,190496458.20,190496458.20,0.00,True
+t-sql build,IEEPA entries,3808,3808,0,True
+t-sql build,IEEPA duty total,79209927.04,79209927.04,0.00,True
+t-sql build,IEEPA lines (duty > 0),15458,15458,0,True
+t-sql build,deadline within 90 days: entries,1275,1275,0,True
+t-sql build,deadline within 90 days: IEEPA duty,26150093.65,26150093.65,0.00,True
+t-sql build,entries: CAPE_AFTER_PROTEST_WITHDRAWAL,13,13,0,True
+t-sql build,IEEPA duty: CAPE_AFTER_PROTEST_WITHDRAWAL,193193.90,193193.90,0.00,True
+t-sql build,entries: CAPE_PHASE_1,661,661,0,True
+t-sql build,IEEPA duty: CAPE_PHASE_1,13931117.83,13931117.83,0.00,True
+t-sql build,entries: CAPE_PHASE_1_RECENT_LIQ,731,731,0,True
+t-sql build,IEEPA duty: CAPE_PHASE_1_RECENT_LIQ,16169090.65,16169090.65,0.00,True
+t-sql build,entries: CAPE_PHASE_3_CIT_PLAINTIFF,841,841,0,True
+t-sql build,IEEPA duty: CAPE_PHASE_3_CIT_PLAINTIFF,22088386.51,22088386.51,0.00,True
+t-sql build,entries: CIT_LITIGATION,870,870,0,True
+t-sql build,IEEPA duty: CIT_LITIGATION,16346141.35,16346141.35,0.00,True
+t-sql build,entries: PROTEST,515,515,0,True
+t-sql build,IEEPA duty: PROTEST,9976673.65,9976673.65,0.00,True
+t-sql build,entries: REVIEW_OUTSIDE_WINDOW,177,177,0,True
+t-sql build,IEEPA duty: REVIEW_OUTSIDE_WINDOW,505323.15,505323.15,0.00,True
+t-sql build,entries: Claim in CAPE,2246,2246,0,True
+t-sql build,IEEPA duty: Claim in CAPE,52381788.89,52381788.89,0.00,True
+t-sql build,entries: File at CIT,870,870,0,True
+t-sql build,IEEPA duty: File at CIT,16346141.35,16346141.35,0.00,True
+t-sql build,entries: File protest,515,515,0,True
+t-sql build,IEEPA duty: File protest,9976673.65,9976673.65,0.00,True
+t-sql build,entries: Review filing first,177,177,0,True
+t-sql build,IEEPA duty: Review filing first,505323.15,505323.15,0.00,True
+t-sql build,exceptions: V01_MULTI_HTS_PART,570,570,0,True
+t-sql build,exceptions: V02_MISSING_MID,474,474,0,True
+t-sql build,exceptions: V03_ORIGIN_MISMATCH,621,621,0,True
+t-sql build,exceptions: V04_DUPLICATE_LINE,296,296,0,True
+t-sql build,exceptions: V05_VALUE_MISMATCH,504,504,0,True
+t-sql build,exceptions: V06_CH99_MISSING,179,179,0,True
+t-sql build,exceptions: V07_CH99_OUT_OF_WINDOW,324,324,0,True
+t-sql build,exceptions: V08_USMCA_NO_SPI,1177,1177,0,True
+t-sql build,exceptions: V09_HEADER_LINE_RECON,293,293,0,True
+adf data flow,IEEPA lines (duty > 0),15458,15458,0,True
+adf data flow,IEEPA duty total,79209927.04,79209927.04,0.00,True

@@ -1,0 +1,123 @@
+{
+  "name": "df_ieepa_line_duty",
+  "properties": {
+    "description": "IEEPA duty per entry line: keep tariff rows whose Chapter 99 number is in the researched IEEPA reference table (headings de-duplicated, dots removed), sum duty per line, keep lines with duty above zero, write marts.adf_ieepa_line_duty. Same logic as staging.stg_entry_tariff plus marts.fct_entry_line in sql/. Synthetic data.",
+    "type": "MappingDataFlow",
+    "typeProperties": {
+      "scriptLines": [
+        "source(output(",
+        "          entry_number as string,",
+        "          line_number as string,",
+        "          tariff_seq as string,",
+        "          hts_number as string,",
+        "          rate_pct as string,",
+        "          duty_amount as string",
+        "     ),",
+        "     allowSchemaDrift: false,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> tariff",
+        "source(output(",
+        "          heading as string,",
+        "          program as string",
+        "     ),",
+        "     allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     isolationLevel: 'READ_UNCOMMITTED',",
+        "     format: 'table') ~> ieepaRef",
+        "ieepaRef derive(heading_digits = replace(heading, '.', '')) ~> refDigits",
+        "refDigits aggregate(groupBy(heading_digits),",
+        "     program = min(program)) ~> uniqueHeadings",
+        "tariff, uniqueHeadings join(hts_number == heading_digits,",
+        "     joinType:'inner',",
+        "     matchType:'exact',",
+        "     ignoreSpaces: false,",
+        "     broadcast: 'right')~> joinIeepa",
+        "joinIeepa derive(line_no = toInteger(line_number),",
+        "          duty = toDecimal(duty_amount, 18, 2)) ~> typed",
+        "typed aggregate(groupBy(entry_number,",
+        "          line_no),",
+        "     ieepa_tariff_lines = count(),",
+        "     ieepa_duty = sum(duty)) ~> sumByLine",
+        "sumByLine filter(ieepa_duty > 0) ~> positiveOnly",
+        "positiveOnly select(mapColumn(",
+        "          entry_number,",
+        "          line_number = line_no,",
+        "          ieepa_tariff_lines,",
+        "          ieepa_duty",
+        "     ),",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true) ~> shape",
+        "shape sink(allowSchemaDrift: true,",
+        "     validateSchema: false,",
+        "     deletable:false,",
+        "     insertable:true,",
+        "     updateable:false,",
+        "     upsertable:false,",
+        "     truncate:true,",
+        "     format: 'table',",
+        "     skipDuplicateMapInputs: true,",
+        "     skipDuplicateMapOutputs: true,",
+        "     errorHandlingOption: 'stopOnFirstError') ~> lineDutySink"
+      ],
+      "sinks": [
+        {
+          "dataset": {
+            "referenceName": "ds_sql_table",
+            "type": "DatasetReference"
+          },
+          "description": "marts.adf_ieepa_line_duty, truncated then loaded; columns map by name (the parameterized dataset has no fixed schema, so the sink allows drift)",
+          "name": "lineDutySink"
+        }
+      ],
+      "sources": [
+        {
+          "dataset": {
+            "referenceName": "ds_sql_table",
+            "type": "DatasetReference"
+          },
+          "description": "raw.entry_tariff: one row per HTS number reported on a line",
+          "name": "tariff"
+        },
+        {
+          "dataset": {
+            "referenceName": "ds_sql_table",
+            "type": "DatasetReference"
+          },
+          "description": "raw.ieepa_ch99: researched IEEPA Chapter 99 headings",
+          "name": "ieepaRef"
+        }
+      ],
+      "transformations": [
+        {
+          "description": "heading 9903.01.24 becomes 99030124, the form reported on the entry",
+          "name": "refDigits"
+        },
+        {
+          "description": "one row per heading (a heading can appear for several country scopes)",
+          "name": "uniqueHeadings"
+        },
+        {
+          "description": "inner join: only IEEPA Chapter 99 rows survive",
+          "name": "joinIeepa"
+        },
+        {
+          "description": "text to numbers",
+          "name": "typed"
+        },
+        {
+          "description": "IEEPA duty and tariff-row count per entry line",
+          "name": "sumByLine"
+        },
+        {
+          "description": "exemption headings carry zero duty; keep lines that paid IEEPA duty",
+          "name": "positiveOnly"
+        },
+        {
+          "description": "sink column names",
+          "name": "shape"
+        }
+      ]
+    }
+  }
+}

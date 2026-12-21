@@ -1,0 +1,618 @@
+[
+ {
+  "htsno": "8421",
+  "indent": "0",
+  "description": "Centrifuges, including centrifugal dryers; filtering or purifying machinery and apparatus, for liquids or gases; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Centrifuges, including centrifugal dryers:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.11.00.00",
+  "indent": "2",
+  "description": "Cream separators",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "25%",
+  "footnotes": [
+   {
+    "columns": [
+     "other"
+    ],
+    "value": "See 9903.90.08. ",
+    "type": "endnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.12.00.00",
+  "indent": "2",
+  "description": "Clothes-dryers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.19.00.00",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "1.3%",
+  "special": "Free (A,AU,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Filtering or purifying machinery and apparatus for liquids:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.21.00.00",
+  "indent": "2",
+  "description": "For filtering or purifying water",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.22.00.00",
+  "indent": "2",
+  "description": "For filtering or purifying beverages other than water",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.23.00.00",
+  "indent": "2",
+  "description": "Oil or fuel filters for internal combustion engines",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.29.00",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.29.00.05",
+  "indent": "3",
+  "description": "Refrigerant recovery and recycling units",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.29.00.15",
+  "indent": "4",
+  "description": "Oil-separation equipment",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.29.00.40",
+  "indent": "5",
+  "description": "Hydraulic fluid power filters, rated at 1,000 kPa or greater",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.29.00.65",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Filtering or purifying machinery and apparatus for gases:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.31.00.00",
+  "indent": "2",
+  "description": "Intake air filters for internal combustion engines",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "2.5%",
+  "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.32.00.00",
+  "indent": "2",
+  "description": "Catalytic converters or particulate filters, whether or not combined, for purifying or filtering exhaust gases from internal combustion engines",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Dust collection and air purification equipment:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.05",
+  "indent": "4",
+  "description": "For machine tools of headings 8456 through 8465, inclusive",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.15",
+  "indent": "4",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "3",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Industrial gas cleaning equipment:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.20",
+  "indent": "5",
+  "description": "Electrostatic precipitators",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.30",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.40",
+  "indent": "4",
+  "description": "Gas separation equipment",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "4",
+  "description": "Other:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.60",
+  "indent": "5",
+  "description": "Pneumatic fluid power filters, rated at 550 kPa or greater",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.39.01.90",
+  "indent": "5",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "1",
+  "description": "Parts:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.91",
+  "indent": "2",
+  "description": "Of centrifuges, including centrifugal dryers:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.91.20.00",
+  "indent": "3",
+  "description": "Drying chambers for the clothes-dryers of subheading 8421.12 and other parts of clothes-dryers incorporating drying chambers",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.91.40.00",
+  "indent": "3",
+  "description": "Furniture designed to receive the clothes-dryers of subheading 8421.12",
+  "superior": null,
+  "units": [
+   "No."
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.91.60.00",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "Free",
+  "special": "",
+  "other": "25%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.99.01",
+  "indent": "2",
+  "description": "Other",
+  "superior": null,
+  "units": [],
+  "general": "Free",
+  "special": "",
+  "other": "35%",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.99.01.40",
+  "indent": "3",
+  "description": "Parts of machinery and apparatus for filtering or purifying water",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8421.99.01.80",
+  "indent": "3",
+  "description": "Other",
+  "superior": null,
+  "units": [
+   "kg"
+  ],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "8422",
+  "indent": "0",
+  "description": "Dishwashing machines; machinery for cleaning or drying bottles or other containers; machinery for filling, closing, sealing or labeling bottles, cans, boxes, bags or other containers; machinery for capsuling bottles, jars, tubes and similar containers; other packing or wrapping machinery (including heat-shrink wrapping machinery); machinery for aerating beverages; parts thereof:",
+  "superior": null,
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": [],
+  "quotaQuantity": "",
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ }
+]

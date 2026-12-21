@@ -1,0 +1,149 @@
+# Synthetic data generator settings. ALL entities below are fictional.
+seed: 20260220
+start_date: "2024-01-01"
+end_date: "2026-06-30"
+target_lines: 50000
+lines_per_entry: {min: 1, max: 12, mean: 5}
+informal_entry_share: 0.03          # entry type 11, value under the informal entry limit
+informal_value_limit_usd: 2500       # see SOURCES.md (19 CFR 143.21)
+entry_summary_lag_days: {min: 3, max: 10}
+
+liquidation:
+  lag_days_mean: 314                 # see config/refund_rules.yaml timelines.liquidation_days_after_entry
+  lag_days_jitter: 10
+  snap_to_weekday: 4                 # Friday (0=Mon). Liquidation notices post weekly; a simplification.
+  extension_share: 0.05              # share of entries with liquidation extended one year
+  extension_days: 365
+protest:
+  share_of_liquidated_ieepa_entries: {IMP-A: 0.35, IMP-B: 0.05, IMP-C: 0.0}
+  filed_days_after_liquidation: {min: 20, max: 170}
+
+mpf:                                 # merchandise processing fee, formal entries; rates per fiscal year in refdata
+  rate_pct: 0.3464
+  min_usd: 33.58
+  max_usd: 651.50
+  note: "FY2026 values (CBP Dec. 25-10); applied to all years as a simplification. Rate: 19 CFR 24.23. See SOURCES.md."
+
+defect_rates:                        # share of eligible lines receiving each defect
+  MULTI_HTS_PART: {parts_per_importer: 6, line_share_within_part: 0.35}
+  NEAR_DUP_PART: {pairs_per_importer: 6}
+  MISSING_MID: 0.010
+  ORIGIN_MISMATCH: 0.012
+  DUPLICATE_LINE: 0.006
+  VALUE_MISMATCH: 0.012
+  CH99_MISSING: 0.012                # of lines that should carry an IEEPA Chapter 99 line
+  CH99_OUT_OF_WINDOW: 0.067          # per candidate line: no IEEPA line due, not USMCA-claimed, entered within 45 days of a window edge
+  USMCA_NO_SPI: 0.12                 # of USMCA-eligible CA/MX lines
+
+section_301:                         # China only; list membership simplified by chapter (DECISIONS.md D013)
+  default: {heading: "9903.88.03", rate_pct: 25.0}
+  by_chapter:
+    "61": {heading: "9903.88.15", rate_pct: 7.5}
+    "62": {heading: "9903.88.15", rate_pct: 7.5}
+    "64": {heading: "9903.88.15", rate_pct: 7.5}
+    "42": {heading: "9903.88.15", rate_pct: 7.5}
+    "65": {heading: "9903.88.15", rate_pct: 7.5}
+    "95": null
+    "84": {heading: "9903.88.01", rate_pct: 25.0}
+    "85": {heading: "9903.88.01", rate_pct: 25.0}
+
+ports:
+  "2704": {name: "Los Angeles, CA", mode: ocean}
+  "2709": {name: "Long Beach, CA", mode: ocean}
+  "1001": {name: "New York/Newark area", mode: ocean}
+  "1703": {name: "Savannah, GA", mode: ocean}
+  "5301": {name: "Houston, TX", mode: ocean}
+  "2304": {name: "Laredo, TX", mode: truck}
+  "3801": {name: "Detroit, MI", mode: truck}
+  "0901": {name: "Buffalo, NY", mode: truck}
+
+importers:
+  - importer_id: IMP-A
+    name: "Northbridge Auto Components LLC"
+    importer_number: "47-2918350-00"
+    filer_code: "NB7"
+    industry: "Aftermarket auto parts distributor"
+    line_share: 0.40
+    cit_action_filed: false
+    cit_action_date: null
+    origins: {MX: 0.32, CA: 0.14, CN: 0.24, JP: 0.10, DE: 0.10, KR: 0.06, IN: 0.04}
+    usmca_eligible_share: 0.80       # of CA and MX origin parts
+    exports_share_of_import_qty: 0.04
+    export_destinations: {CA: 0.6, MX: 0.4}
+    products:
+      - {stem: "BRAKE PAD SET", hts6: "870830", price: [18, 60], unit: "SET"}
+      - {stem: "BRAKE ROTOR", hts6: "870830", price: [25, 90], unit: "PCS"}
+      - {stem: "BRAKE CALIPER", hts6: "870830", price: [40, 140], unit: "PCS"}
+      - {stem: "CV AXLE ASSEMBLY", hts6: "870850", price: [45, 160], unit: "PCS"}
+      - {stem: "ALLOY WHEEL", hts6: "870870", price: [70, 260], unit: "PCS"}
+      - {stem: "SHOCK ABSORBER", hts6: "870880", price: [22, 95], unit: "PCS"}
+      - {stem: "STRUT ASSEMBLY", hts6: "870880", price: [55, 180], unit: "PCS"}
+      - {stem: "RADIATOR", hts6: "870891", price: [60, 220], unit: "PCS"}
+      - {stem: "MUFFLER", hts6: "870892", price: [35, 140], unit: "PCS"}
+      - {stem: "STEERING RACK", hts6: "870894", price: [90, 320], unit: "PCS"}
+      - {stem: "BUMPER COVER", hts6: "870810", price: [40, 180], unit: "PCS"}
+      - {stem: "BALL BEARING", hts6: "848210", price: [2, 20], unit: "PCS"}
+      - {stem: "TAPERED ROLLER BEARING", hts6: "848220", price: [5, 35], unit: "PCS"}
+      - {stem: "CAMSHAFT", hts6: "848310", price: [60, 240], unit: "PCS"}
+      - {stem: "PASSENGER TIRE", hts6: "401110", price: [45, 160], unit: "PCS"}
+      - {stem: "HEX BOLT", hts6: "731815", price: [0.05, 0.6], unit: "PCS"}
+      - {stem: "HEX NUT", hts6: "731816", price: [0.03, 0.4], unit: "PCS"}
+      - {stem: "SPARK PLUG", hts6: "851110", price: [2, 12], unit: "PCS"}
+      - {stem: "ALTERNATOR", hts6: "851150", price: [70, 240], unit: "PCS"}
+      - {stem: "STARTER MOTOR", hts6: "851140", price: [60, 210], unit: "PCS"}
+      - {stem: "ENGINE WIRING HARNESS", hts6: "854430", price: [25, 140], unit: "PCS"}
+      - {stem: "OIL FILTER", hts6: "842123", price: [2, 9], unit: "PCS"}
+      - {stem: "HEADLAMP ASSEMBLY", hts6: "851220", price: [45, 260], unit: "PCS"}
+      - {stem: "PISTON", hts6: "840991", price: [12, 60], unit: "PCS"}
+  - importer_id: IMP-B
+    name: "Harborline Home Goods Inc."
+    importer_number: "83-5502714-00"
+    filer_code: "HL2"
+    industry: "Home goods and small electronics retailer"
+    line_share: 0.35
+    cit_action_filed: true
+    cit_action_date: "2025-12-15"
+    origins: {CN: 0.46, VN: 0.24, MX: 0.08, TW: 0.08, KR: 0.05, IN: 0.06, BR: 0.03}
+    usmca_eligible_share: 0.60
+    exports_share_of_import_qty: 0.02
+    export_destinations: {CA: 1.0}
+    products:
+      - {stem: "USB-C WALL CHARGER", hts6: "850440", price: [4, 18], unit: "PCS"}
+      - {stem: "WIRELESS EARBUDS", hts6: "851830", price: [8, 45], unit: "PCS"}
+      - {stem: "DRIP COFFEE MAKER", hts6: "851671", price: [12, 60], unit: "PCS"}
+      - {stem: "ELECTRIC KETTLE", hts6: "851679", price: [8, 35], unit: "PCS"}
+      - {stem: "HAIR DRYER", hts6: "851631", price: [7, 40], unit: "PCS"}
+      - {stem: "LED DESK LAMP", hts6: "940521", price: [6, 30], unit: "PCS"}
+      - {stem: "LED CEILING FIXTURE", hts6: "940511", price: [12, 70], unit: "PCS"}
+      - {stem: "WOOD DINING TABLE", hts6: "940360", price: [80, 320], unit: "PCS"}
+      - {stem: "METAL BOOKSHELF", hts6: "940320", price: [25, 110], unit: "PCS"}
+      - {stem: "PLASTIC FOOD STORAGE SET", hts6: "392410", price: [3, 14], unit: "SET"}
+      - {stem: "STONEWARE MUG SET", hts6: "691200", price: [4, 20], unit: "SET"}
+      - {stem: "BUILDING BLOCK SET", hts6: "950300", price: [5, 45], unit: "SET"}
+      - {stem: "PLUSH TOY", hts6: "950300", price: [2, 12], unit: "PCS"}
+      - {stem: "LITHIUM ION POWER BANK", hts6: "850760", price: [6, 28], unit: "PCS"}
+      - {stem: "LAPTOP 14IN", hts6: "847130", price: [180, 620], unit: "PCS"}
+      - {stem: "WIRELESS KEYBOARD", hts6: "847160", price: [8, 40], unit: "PCS"}
+  - importer_id: IMP-C
+    name: "Cedar Ridge Outfitters Co."
+    importer_number: "26-7741093-00"
+    filer_code: "CR5"
+    industry: "Apparel, footwear and bags brand"
+    line_share: 0.25
+    cit_action_filed: false
+    cit_action_date: null
+    origins: {VN: 0.34, CN: 0.20, IN: 0.14, MX: 0.10, CA: 0.04, BR: 0.06, KR: 0.04, TW: 0.08}
+    usmca_eligible_share: 0.55
+    exports_share_of_import_qty: 0.0
+    export_destinations: {}
+    products:
+      - {stem: "MENS COTTON CREW TEE", hts6: "610910", price: [2, 7], unit: "PCS"}
+      - {stem: "COTTON PULLOVER SWEATER", hts6: "611020", price: [6, 22], unit: "PCS"}
+      - {stem: "FLEECE PULLOVER", hts6: "611030", price: [7, 26], unit: "PCS"}
+      - {stem: "MENS DENIM JEANS", hts6: "620342", price: [6, 24], unit: "PCS"}
+      - {stem: "WOMENS CHINO PANT", hts6: "620462", price: [6, 22], unit: "PCS"}
+      - {stem: "LEATHER HIKING BOOT", hts6: "640399", price: [18, 70], unit: "PRS"}
+      - {stem: "RUNNING SHOE", hts6: "640411", price: [9, 40], unit: "PRS"}
+      - {stem: "LAPTOP BACKPACK", hts6: "420292", price: [6, 30], unit: "PCS"}
+      - {stem: "LEATHER HANDBAG", hts6: "420221", price: [15, 80], unit: "PCS"}
+      - {stem: "KNIT BEANIE", hts6: "650500", price: [1, 5], unit: "PCS"}

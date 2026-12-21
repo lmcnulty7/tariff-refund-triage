@@ -1,0 +1,190 @@
+"""Consolidated metrics for the report, app and rendered docs (outputs/metrics.json)."""
+from __future__ import annotations
+
+import json
+
+import pandas as pd
+import yaml
+
+from common.labels import (
+    CHECK_PHRASES,
+    IMPORTER_NAMES,
+    ROUTE_CAPE,
+    ROUTE_CIT,
+    ROUTE_ORDER,
+    ROUTE_PROTEST,
+    ROUTE_REVIEW,
+    count_word,
+)
+from common.paths import CONFIG, OUTPUTS
+
+__all__ = ["IMPORTER_NAMES", "ROUTE_ORDER", "build", "headline_sentence", "pct", "usd"]
+# Detail inside the CAPE route, for prose that needs the phase (Phase 3 is medium confidence).
+CAPE_NOW_PATHS = ("CAPE_PHASE_1", "CAPE_PHASE_1_RECENT_LIQ", "CAPE_AFTER_PROTEST_WITHDRAWAL")
+ROUTE_KEYS = [("cape", ROUTE_CAPE), ("protest", ROUTE_PROTEST), ("cit", ROUTE_CIT), ("review", ROUTE_REVIEW)]
+
+
+def usd(x: float, digits: int = 1) -> str:
+    x = float(x)
+    if abs(x) >= 1e9:
+        return f"${x / 1e9:,.2f}B"
+    if abs(x) >= 1e6:
+        return f"${x / 1e6:,.{digits}f}M"
+    if abs(x) >= 1e3:
+        return f"${x / 1e3:,.0f}K"
+    return f"${x:,.0f}"
+
+
+def pct(x: float, digits: int = 0) -> str:
+    return f"{100 * float(x):.{digits}f}%"
+
+
+def headline_sentence(tx: dict) -> str:
+    """The one sentence a reader should leave with. Every number comes from metrics.json."""
+    return (f"{tx['ieepa_total']} of IEEPA duty is recoverable across {tx['importers_word']} importers; "
+            f"{tx['urgent_90d']} has a filing deadline within 90 days.")
+
+
+def build() -> dict:
+    a = json.loads((OUTPUTS / "analytics_metrics.json").read_text())
+    v = json.loads((OUTPUTS / "validation_summary.json").read_text())
+    t = pd.read_csv(OUTPUTS / "refund_triage_entries.csv")
+    sc = v["scorecard"]
+    # pooled over every planted defect: the share of planted errors caught, and the share of flags that were real
+    v["pooled_recall"] = sum(r["true_positives"] for r in sc) / sum(r["injected"] for r in sc)
+    v["pooled_precision"] = sum(r["true_positives"] for r in sc) / sum(r["flagged"] for r in sc)
+    v["checks"] = len(v["exceptions_by_check"])
+    by_route = t.groupby("route").agg(entries=("entry_number", "count"), duty=("ieepa_duty", "sum"))
+    by_imp_route = t.groupby(["importer_id", "route"]).ieepa_duty.sum()
+    h = a["headline"]
+    m = {"as_of_date": a["as_of_date"], "headline": h, "validation": v, "analytics": a,
+         "by_route": {g: {"entries": int(r.entries), "duty": float(r.duty)} for g, r in by_route.iterrows()},
+         "by_importer_route": {f"{i}|{g}": float(x) for (i, g), x in by_imp_route.items()}}
+    m["text"] = text_values(m, t)
+    (OUTPUTS / "metrics.json").write_text(json.dumps(m, indent=1, default=str))
+    return m
+
+
+def text_values(m: dict, t: pd.DataFrame) -> dict:
+    """Formatted strings used by the templates ({{key}} placeholders)."""
+    h, v, a = m["headline"], m["validation"], m["analytics"]
+    sc = {r["check_id"]: r for r in v["scorecard"]}
+    g = m["by_route"]
+    out = {
+        "as_of": m["as_of_date"], "entries": f"{h['entries']:,}", "lines": f"{h['lines']:,}",
+        "entered_value": usd(h["entered_value"]), "total_duty": usd(h["total_duty"]),
+        "ieepa_total": usd(h["ieepa_duty_total"]), "ieepa_entries": f"{h['ieepa_entries']:,}",
+        "ieepa_lines": f"{h['ieepa_lines']:,}",
+        "ieepa_share_of_duty": pct(h["ieepa_duty_total"] / h["total_duty"]),
+        "cape_any_phase": usd(h["cape_any_phase_duty"]), "cape_any_phase_entries": f"{h['cape_any_phase_entries']:,}",
+        "cape_any_phase_share": pct(h["cape_any_phase_duty"] / h["ieepa_duty_total"]),
+        "urgent_90d": usd(h["urgent_90d_duty"]), "urgent_90d_entries": f"{h['urgent_90d_entries']:,}",
+        "drawback": usd(h["drawback_estimate"]), "fta_overpaid": usd(h["fta_base_duty_overpaid"]),
+        "fta_recoverable": usd(h["fta_base_duty_recoverable"]),
+        "exceptions_total": f"{v['exceptions_total']:,}",
+        "macro_precision": f"{v['macro_precision']:.3f}", "macro_recall": f"{v['macro_recall']:.3f}",
+        "fuzzy_only_precision": f"{v['near_dup_fuzzy_only_precision']:.2f}",
+        "fuzzy_only_pairs": str(v["near_dup_fuzzy_only_pairs"]),
+        "importers_word": count_word(h["importers"]),
+        "dq_flagged": usd(h["dq_flagged_duty"]), "dq_flagged_entries": f"{h['dq_flagged_entries']:,}",
+        "no_deadline": usd(h["no_deadline_duty"]), "no_deadline_entries": f"{h['no_deadline_entries']:,}",
+        "deadline_passed": usd(h["deadline_passed_duty"]),
+        "deadline_passed_entries": f"{h['deadline_passed_entries']:,}",
+        "checks": str(v["checks"]), "checks_word": count_word(v["checks"]),
+        "pooled_recall": pct(v["pooled_recall"], 1), "pooled_precision": pct(v["pooled_precision"], 1),
+        "planted_defects": f"{sum(r['injected'] for r in v['scorecard']):,}",
+    }
+    out["headline_sentence"] = headline_sentence(out)
+    out["trust_sentence"] = (f"{out['checks']} automated checks caught {out['pooled_recall']} of planted filing errors "
+                             f"with {out['pooled_precision']} precision.")
+    out["also_found_sentence"] = (
+        f"Also found: {out['fta_overpaid']} of duty overpaid on USMCA-eligible goods filed without the claim "
+        f"({out['fta_recoverable']} still claimable).")
+    # sourced notes kept in config so a rule change is a config edit: what moved after the analysis date
+    # (D070), and why the drawback estimate is out of the headline (D069)
+    rules = yaml.safe_load((CONFIG / "refund_rules.yaml").read_text())
+    out["rules_as_of_note"] = " ".join(rules["later_developments"]["reader_note"].split()).format(as_of=out["as_of"])
+    analytics_cfg = yaml.safe_load((CONFIG / "analytics.yaml").read_text())
+    out["drawback_caveat"] = " ".join(analytics_cfg["drawback"]["known_overstatement"]["text"].split())
+    for k, label in ROUTE_KEYS:
+        out[f"route_{k}_duty"] = usd(g.get(label, {}).get("duty", 0))
+        out[f"route_{k}_entries"] = f"{g.get(label, {}).get('entries', 0):,}"
+    # detail inside "Claim in CAPE": open to everyone now vs Phase 3 for an importer with its own CIT case
+    for k, ids in [("cape_now", CAPE_NOW_PATHS), ("cape_p3", ("CAPE_PHASE_3_CIT_PLAINTIFF",))]:
+        sub = t[t.path_id.isin(ids)]
+        out[f"{k}_duty"] = usd(sub.ieepa_duty.sum())
+        out[f"{k}_entries"] = f"{len(sub):,}"
+    for k, _ in ROUTE_KEYS[1:]:  # short keys (protest_duty, cit_duty, review_duty) used by the guides
+        out[f"{k}_duty"], out[f"{k}_entries"] = out[f"route_{k}_duty"], out[f"route_{k}_entries"]
+    for k, lo, hi in [("due7", 0, 7), ("due30", 0, 30)]:
+        sub = t[t.days_remaining.between(lo, hi)]
+        out[f"{k}_duty"], out[f"{k}_entries"] = usd(sub.ieepa_duty.sum()), f"{len(sub):,}"
+    for cid, r in sc.items():
+        key = cid.split("_", 1)[0].lower()
+        out[f"{key}_precision"] = f"{r['precision']:.3f}"
+        out[f"{key}_recall"] = f"{r['recall']:.3f}"
+        out[f"{key}_flagged"] = f"{r['flagged']:,}"
+        out[f"{key}_injected"] = f"{r['injected']:,}"
+    out["scorecard_table"] = "\n".join(
+        ["| check | flagged | planted | caught | precision | recall |", "|---|---:|---:|---:|---:|---:|"]
+        + [f"| {CHECK_PHRASES.get(r['check_id'], r['check_id'])} | {r['flagged']:,} | {r['injected']:,} | "
+           f"{r['true_positives']:,} | {r['precision']:.3f} | {r['recall']:.3f} |" for r in v["scorecard"]])
+    # per-importer figures
+    for imp in ("IMP-A", "IMP-B", "IMP-C"):
+        k = imp[-1].lower()
+        ti = t[t.importer_id == imp]
+        out[f"imp{k}_name"] = IMPORTER_NAMES[imp]
+        out[f"imp{k}_ieepa"] = usd(ti.ieepa_duty.sum())
+        out[f"imp{k}_entries"] = f"{len(ti):,}"
+        for rk, label in ROUTE_KEYS:
+            sub = ti[ti.route == label]
+            out[f"imp{k}_{rk}_duty"] = usd(sub.ieepa_duty.sum())
+            out[f"imp{k}_{rk}_entries"] = f"{len(sub):,}"
+        for gk, ids in [("cape_now", CAPE_NOW_PATHS), ("cape_p3", ("CAPE_PHASE_3_CIT_PLAINTIFF",))]:
+            sub = ti[ti.path_id.isin(ids)]
+            out[f"imp{k}_{gk}_duty"] = usd(sub.ieepa_duty.sum())
+            out[f"imp{k}_{gk}_entries"] = f"{len(sub):,}"
+        u90 = ti[ti.days_remaining.between(0, 90)]
+        out[f"imp{k}_due90_duty"] = usd(u90.ieepa_duty.sum())
+        out[f"imp{k}_due90_entries"] = f"{len(u90):,}"
+        u30 = ti[ti.days_remaining.between(0, 30)]
+        out[f"imp{k}_due30_duty"] = usd(u30.ieepa_duty.sum())
+        out[f"imp{k}_due30_entries"] = f"{len(u30):,}"
+        prot = ti[ti.path_id == "PROTEST"]
+        out[f"imp{k}_protest_earliest"] = str(prot.deadline_date.min()) if len(prot) else "n/a"
+        cit = ti[ti.path_id == "CIT_LITIGATION"]
+        out[f"imp{k}_cit_earliest"] = str(cit.deadline_date.min()) if len(cit) else "n/a"
+        dq = ti[ti.dq_review_flags.fillna("").ne("")]
+        out[f"imp{k}_dq_entries"] = f"{len(dq):,}"
+        out[f"imp{k}_dq_duty"] = usd(dq.ieepa_duty.sum())
+    exc_dir = OUTPUTS / "exceptions"
+    for f in sorted(exc_dir.glob("*.csv")):
+        e = pd.read_csv(f)
+        cid = f.stem.split("_", 1)[0].lower()
+        for imp in ("IMP-A", "IMP-B", "IMP-C"):
+            sub = e[e.importer_id == imp]
+            out[f"imp{imp[-1].lower()}_{cid}_count"] = f"{len(sub):,}"
+            out[f"imp{imp[-1].lower()}_{cid}_usd"] = usd(sub.duty_at_stake.fillna(0).sum())
+    for r in a["drawback_summary"]:
+        k = r["importer_id"][-1].lower()
+        out[f"imp{k}_drawback"] = usd(r["estimated_drawback"])
+        out[f"imp{k}_drawback_ieepa_excluded"] = usd(r["ieepa_excluded"])
+        out[f"imp{k}_exports_matched"] = f"{int(r['exports_matched']):,}"
+    for r in a["fta_summary"]:
+        k = r["importer_id"][-1].lower()
+        out[f"imp{k}_fta_util"] = pct(r["utilization_rate"], 1)
+        out[f"imp{k}_fta_missed_lines"] = f"{int(r['missed_lines']):,}"
+        out[f"imp{k}_fta_overpaid"] = usd(r["base_duty_overpaid"])
+        out[f"imp{k}_fta_recoverable"] = usd(r["base_duty_recoverable"])
+        out[f"imp{k}_fta_ieepa"] = usd(r["ieepa_duty_on_missed"])
+    for r in a["scenario_by_importer"]:
+        k = r["importer_id"][-1].lower()
+        s = {"IEEPA rates as of 2025-12-01 reinstated": "s_ieepa", "15% global surcharge, USMCA claims exempt": "s_global15",
+             "China +25 points": "s_china25", "Chapter 87 +25% on all origins": "s_ch87"}[r["scenario"]]
+        out[f"imp{k}_{s}_pct"] = f"{r['landed_cost_change_pct']:.1f}%"
+        out[f"imp{k}_{s}_usd"] = usd(r["scenario_added_duty"])
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(build()["text"], indent=1)[:3000])

@@ -1,0 +1,1412 @@
+{
+ "hts_release": {
+  "name": "2026HTSRev23",
+  "description": "2026 HTS Revision 23",
+  "title": "Revision 23 (2026)"
+ },
+ "accessed": "2026-11-22",
+ "items": [
+  {
+   "id": "P01",
+   "hts10": "9617.00.10.00",
+   "hts_path": [
+    {
+     "htsno": "9617.00",
+     "indent": "0",
+     "description": "Vacuum flasks and other vacuum vessels, complete; parts thereof other than glass inners:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Vessels:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "9617.00.10.00",
+     "indent": "2",
+     "description": "Having a capacity not exceeding 1 liter",
+     "general": "7.2%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "55.5%",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "H303684",
+     "rulingDate": "2021-07-07T00:00:00",
+     "subject": "Revocation of NY N297758, NY N297169, NY N254461 and NY N264760; classification of insulated stainless steel beverage containers",
+     "tariffs": "9617.00.10",
+     "collection": "hq",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N356922",
+     "rulingDate": "2026-01-28T00:00:00",
+     "subject": "The tariff classification of a double-walled vacuum sealed stainless-steel tumbler from China",
+     "tariffs": "9617.00.1000",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "hts10": "6109.10.00.12",
+   "hts_path": [
+    {
+     "htsno": "6109",
+     "indent": "0",
+     "description": "T-shirts, singlets, tank tops and similar garments, knitted or crocheted:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6109.10.00",
+     "indent": "1",
+     "description": "Of cotton",
+     "general": "16.5%",
+     "special": "Free (AU,BH,CL,CO,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "90%",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "2",
+     "description": "Men's or boys':",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Other T-shirts:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6109.10.00.12",
+     "indent": "4",
+     "description": "Men's (338)",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "doz.",
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N296889",
+     "rulingDate": "2018-05-29T00:00:00",
+     "subject": "The tariff classification of men’s T-shirts from China",
+     "tariffs": "6109.10.0012",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "hts10": "4202.31.60.00",
+   "hts_path": [
+    {
+     "htsno": "4202",
+     "indent": "0",
+     "description": "Trunks, suitcases, vanity cases, attache cases, briefcases, school satchels, spectacle cases, binocular cases, camera cases, musical instrument cases, gun cases, holsters and similar containers; traveling bags, insulated food or beverage bags, toiletry bags, knapsacks and backpacks, handbags, shopping bags, wallets, purses, map cases, cigarette cases, tobacco pouches, tool bags, sports bags, bottle cases, jewelry boxes, powder cases, cutlery cases and similar containers, of leather or of composition leather, of sheeting of plastics, of textile materials, of vulcanized fiber or of paperboard, or wholly or mainly covered with such materials or with paper:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Articles of a kind normally carried in the pocket or in the handbag:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "4202.31",
+     "indent": "2",
+     "description": "With outer surface of leather or of composition leather:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "4202.31.60.00",
+     "indent": "3",
+     "description": "Other",
+     "general": "8%",
+     "special": "Free (A,AU,BH, CL,CO,D,IL, JO,KR,MA,NP,OM,P,PA,PE,R,S,SG) 6.4% (E)",
+     "other": "35%",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N263361",
+     "rulingDate": "2015-04-20T00:00:00",
+     "subject": "The tariff classification of a wallet from China",
+     "tariffs": "4202.31.6000",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N268415",
+     "rulingDate": "2015-09-25T00:00:00",
+     "subject": "The tariff classification of a wallet from China",
+     "tariffs": "4202.31.6000",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "hts10": "9405.21.60.10",
+   "hts_path": [
+    {
+     "htsno": "9405",
+     "indent": "0",
+     "description": "Luminaires and lighting fittings including searchlights and spotlights and parts thereof, not elsewhere specified or included; illuminated signs, illuminated nameplates and the like, having a permanently fixed light source, and parts thereof not elsewhere specified or included:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Electric table, desk, bedside or floor-standing luminaires:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "9405.21",
+     "indent": "2",
+     "description": "Designed for use solely with light-emitting diode (LED) light sources:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Of base metal:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "9405.21.60",
+     "indent": "4",
+     "description": "Other",
+     "general": "6%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "45%",
+     "units": []
+    },
+    {
+     "htsno": "9405.21.60.10",
+     "indent": "5",
+     "description": "Household",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N308972",
+     "rulingDate": "2020-02-11T00:00:00",
+     "subject": "The tariff classification of desk lamps and floor-standing lamps from China",
+     "tariffs": "9405.20.6010, 9903.88.03",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "hts10": "8507.60.00.90",
+   "hts_path": [
+    {
+     "htsno": "8507",
+     "indent": "0",
+     "description": "Electric storage batteries, including separators therefor, whether or not rectangular (including square); parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8507.60.00",
+     "indent": "1",
+     "description": "Lithium-ion batteries",
+     "general": "3.4%",
+     "special": "Free (A,AU,B,BH,C,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "40%",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "2",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8507.60.00.90",
+     "indent": "3",
+     "description": "Other",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No.",
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N351893",
+     "rulingDate": "2025-08-22T00:00:00",
+     "subject": "The tariff classification and country of origin of a power bank",
+     "tariffs": "8507.60.0020, 9903.01.24, 9903.01.25, 9903.88.15",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N301461",
+     "rulingDate": "2018-11-20T00:00:00",
+     "subject": "The tariff classification of USB chargers, a USB power bank, a wireless Ethernet adapter, and a Bluetooth music receiver from China",
+     "tariffs": "8504.40.9510, 8507.60.0020, 8517.62.0090",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "hts10": "8518.30.20.00",
+   "hts_path": [
+    {
+     "htsno": "8518",
+     "indent": "0",
+     "description": "Microphones and stands therefor; loudspeakers, whether or not mounted in their enclosures; headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers; audio-frequency electric amplifiers; electric sound amplifier sets; parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8518.30",
+     "indent": "1",
+     "description": "Headphones and earphones, whether or not combined with a microphone, and sets consisting of a microphone and one or more loudspeakers:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8518.30.20.00",
+     "indent": "2",
+     "description": "Other",
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "H346387",
+     "rulingDate": "2025-09-08T00:00:00",
+     "subject": "Tariff classification of a wireless stereo headset with microphone and a USB dongle transceiver from China; mobile phone handsets, batteries, and wireless earphones imported together; wireless earbuds from China; revocation of HQ H251033 and NY N308565; modification of HQ H245902",
+     "tariffs": "8518.30.20",
+     "collection": "hq",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "H317791",
+     "rulingDate": "2024-07-01T00:00:00",
+     "subject": "Tariff classification of Bluetooth enabled wireless headphone sets from China, Mexico and an undisclosed country of origin; Revocation of NY N012174 (June 12, 2007), NY N012171 (June 12, 2007), NY N022197 (February 19, 2008), NY N022195 (February 20, 2008), NY N022204 (February 20, 2008), NY N170023 (July 8, 2011), NY N220756 (June 28, 2012), NY N240329 (April 22, 2013), and NY N269695 (October 30, 2015)",
+     "tariffs": "8518.30.20",
+     "collection": "hq",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "hts10": "4202.92.31.20",
+   "hts_path": [
+    {
+     "htsno": "4202",
+     "indent": "0",
+     "description": "Trunks, suitcases, vanity cases, attache cases, briefcases, school satchels, spectacle cases, binocular cases, camera cases, musical instrument cases, gun cases, holsters and similar containers; traveling bags, insulated food or beverage bags, toiletry bags, knapsacks and backpacks, handbags, shopping bags, wallets, purses, map cases, cigarette cases, tobacco pouches, tool bags, sports bags, bottle cases, jewelry boxes, powder cases, cutlery cases and similar containers, of leather or of composition leather, of sheeting of plastics, of textile materials, of vulcanized fiber or of paperboard, or wholly or mainly covered with such materials or with paper:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "4202.92",
+     "indent": "2",
+     "description": "With outer surface of sheeting of plastics or of textile materials:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Travel, sports and similar bags:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "4",
+     "description": "With outer surface of textile materials:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "4202.92.31",
+     "indent": "5",
+     "description": "Of man-made fibers",
+     "general": "17.6%",
+     "special": "Free (A,AU,BH,CL,CO,D,IL,JO,KR, MA,NP,OM,P,PA,PE,S,SG) 16.6% (E)",
+     "other": "65%",
+     "units": []
+    },
+    {
+     "htsno": "4202.92.31.20",
+     "indent": "6",
+     "description": "Backpacks (670)",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No.",
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N326743",
+     "rulingDate": "2022-07-20T00:00:00",
+     "subject": "The tariff classification and country of origin for a backpack from Cambodia;  19 CFR 102.21 (c)(2); tariff shift",
+     "tariffs": "4202.92.3120",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N278845",
+     "rulingDate": "2016-09-29T00:00:00",
+     "subject": "The tariff classification of a backpack and garment bag from China",
+     "tariffs": "4202.92.3120, 4202.92.3131",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "hts10": "6912.00.44.00",
+   "hts_path": [
+    {
+     "htsno": "6912.00",
+     "indent": "0",
+     "description": "Ceramic tableware, kitchenware, other household articles and toilet articles, other than of porcelain or china:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Tableware and kitchenware:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "2",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "4",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6912.00.44.00",
+     "indent": "5",
+     "description": "Mugs and other steins",
+     "general": "10%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "55%",
+     "units": [
+      "Dz Pcs"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N262709",
+     "rulingDate": "2015-04-14T00:00:00",
+     "subject": "The tariff classification of a stoneware ceramic mug from China",
+     "tariffs": "6912.00.4400",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N299869",
+     "rulingDate": "2018-08-28T00:00:00",
+     "subject": "The tariff classification of cocoa mix from the United States and a mug from China.",
+     "tariffs": "6912.00.4400, 9801.00.1098",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "hts10": "9401.69.60.11",
+   "hts_path": [
+    {
+     "htsno": "9401",
+     "indent": "0",
+     "description": "Seats (other than those of heading 9402), whether or not convertible into beds, and parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Other seats, with wooden frames:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "9401.69",
+     "indent": "2",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "4",
+     "description": "Chairs:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "9401.69.60",
+     "indent": "5",
+     "description": "Other",
+     "general": "Free",
+     "special": "",
+     "other": "40%",
+     "units": []
+    },
+    {
+     "htsno": "9401.69.60.11",
+     "indent": "6",
+     "description": "Other household",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N308664",
+     "rulingDate": "2020-01-14T00:00:00",
+     "subject": "The tariff classification of a chair from China.",
+     "tariffs": "9401.69.6011, 9903.88.04",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "hts10": "9503.00.00.73",
+   "hts_path": [
+    {
+     "htsno": "9503.00.00",
+     "indent": "0",
+     "description": "Tricycles, scooters, pedal cars and similar wheeled toys; dollsʼ carriages; dolls, other toys; reduced-scale (“scaleˮ) models and similar recreational models, working or not; puzzles of all kinds; parts and accessories thereof",
+     "general": "Free",
+     "special": "",
+     "other": "70%",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "“Childrenʼs productsˮ as defined in 15 U.S.C. § 2052:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "2",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Labeled or determined by importer as intended for use by persons:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "9503.00.00.73",
+     "indent": "4",
+     "description": "3 to 12 years of age",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N350583",
+     "rulingDate": "2025-07-07T00:00:00",
+     "subject": "The tariff classification of a foam block set from China",
+     "tariffs": "9503.00.0073, 9903.01.24, 9903.01.25",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N318705",
+     "rulingDate": "2021-04-08T00:00:00",
+     "subject": "The tariff classification “Trebl creative construction bricks” from China",
+     "tariffs": "9503.00.0090",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "hts10": "6404.11.90.20",
+   "hts_path": [
+    {
+     "htsno": "6404",
+     "indent": "0",
+     "description": "Footwear with outer soles of rubber, plastics, leather or composition leather and uppers of textile materials:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Footwear with outer soles of rubber or plastics:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6404.11",
+     "indent": "2",
+     "description": "Sports footwear; tennis shoes, basketball shoes, gym shoes, training shoes and the like:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6404.11.90",
+     "indent": "4",
+     "description": "Valued over $12/pair",
+     "general": "20%",
+     "special": "Free (AU,BH,CL,CO,D,IL,JO,KR,MA,OM,P,PA,PE,R,S,SG)",
+     "other": "35%",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "5",
+     "description": "For men:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6404.11.90.20",
+     "indent": "6",
+     "description": "Other",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "prs."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N335098",
+     "rulingDate": "2023-09-27T00:00:00",
+     "subject": "The tariff classification of footwear from China",
+     "tariffs": "6404.11.9020, 9903.88.15",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N247003",
+     "rulingDate": "2013-12-20T01:00:00",
+     "subject": "The tariff classification of footwear from China",
+     "tariffs": "6404.11.9020",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "hts10": "4202.99.90.00",
+   "hts_path": [
+    {
+     "htsno": "4202",
+     "indent": "0",
+     "description": "Trunks, suitcases, vanity cases, attache cases, briefcases, school satchels, spectacle cases, binocular cases, camera cases, musical instrument cases, gun cases, holsters and similar containers; traveling bags, insulated food or beverage bags, toiletry bags, knapsacks and backpacks, handbags, shopping bags, wallets, purses, map cases, cigarette cases, tobacco pouches, tool bags, sports bags, bottle cases, jewelry boxes, powder cases, cutlery cases and similar containers, of leather or of composition leather, of sheeting of plastics, of textile materials, of vulcanized fiber or of paperboard, or wholly or mainly covered with such materials or with paper:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "4202.99",
+     "indent": "2",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "4202.99.90.00",
+     "indent": "3",
+     "description": "Other",
+     "general": "20%",
+     "special": "Free (A,AU,BH,CL,CO,D,IL, JO,KR,MA,NP,OM,P,PA,PE,R,S,SG) 17.5% (E)",
+     "other": "45%",
+     "units": [
+      "No.",
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N217256",
+     "rulingDate": "2012-06-04T23:00:00",
+     "subject": "The tariff classification of a cell phone case from China",
+     "tariffs": "4202.99.9000",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N296512",
+     "rulingDate": "2018-05-09T00:00:00",
+     "subject": "The tariff classification of cellphone cases from China.",
+     "tariffs": "3926.90.9996, 4202.99.9000",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "hts10": "8516.79.00.00",
+   "hts_path": [
+    {
+     "htsno": "8516",
+     "indent": "0",
+     "description": "Electric instantaneous or storage water heaters and immersion heaters; electric space heating apparatus and soil heating apparatus; electrothermic hairdressing apparatus (for example, hair dryers, hair curlers, curling tong heaters) and hand dryers; electric flatirons; other electrothermic appliances of a kind used for domestic purposes; electric heating resistors, other than those of heading 8545; parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Other electrothermic appliances:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8516.79.00.00",
+     "indent": "2",
+     "description": "Other",
+     "general": "2.7%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "40%",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N306212",
+     "rulingDate": "2019-09-16T00:00:00",
+     "subject": "The tariff classification of an electric kettle from China.",
+     "tariffs": "8516.79.0000",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "hts10": "7318.15.20.65",
+   "hts_path": [
+    {
+     "htsno": "7318",
+     "indent": "0",
+     "description": "Screws, bolts, nuts, coach screws, screw hooks, rivets, cotters, cotter pins, washers (including spring washers) and similar articles, of iron or steel:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Threaded articles:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "7318.15",
+     "indent": "2",
+     "description": "Other screws and bolts, whether or not with their nuts or washers:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "7318.15.20",
+     "indent": "3",
+     "description": "Bolts and bolts and their nuts or washers entered or exported in the same shipment",
+     "general": "Free",
+     "special": "",
+     "other": "3.5%",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "4",
+     "description": "Having shanks or threads with a diameter of 6 mm or more:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "5",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "6",
+     "description": "With hexagonal heads:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "7318.15.20.65",
+     "indent": "7",
+     "description": "Other",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N090529",
+     "rulingDate": "2010-01-15T00:00:00",
+     "subject": "The tariff classification of a flange bolt kit from China.",
+     "tariffs": "7318.15.2065",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N302111",
+     "rulingDate": "2019-02-11T00:00:00",
+     "subject": "The tariff classification of a steel hex head bolt from Japan",
+     "tariffs": "7318.15.8066",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "hts10": "8708.30.50.90",
+   "hts_path": [
+    {
+     "htsno": "8708",
+     "indent": "0",
+     "description": "Parts and accessories of the motor vehicles of headings 8701 to 8705:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8708.30",
+     "indent": "1",
+     "description": "Brakes and servo-brakes; parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8708.30.50",
+     "indent": "2",
+     "description": "For other vehicles",
+     "general": "2.5% ",
+     "special": "Free (A*,AU,B,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "25%",
+     "units": []
+    },
+    {
+     "htsno": "8708.30.50.90",
+     "indent": "3",
+     "description": "Other",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N345796",
+     "rulingDate": "2025-02-27T00:00:00",
+     "subject": "The tariff classification of disc brake pads from Cambodia",
+     "tariffs": "8708.30.5090",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N211680",
+     "rulingDate": "2012-04-19T23:00:00",
+     "subject": "The tariff classification of a metal backing plate from an unspecified country",
+     "tariffs": "8708.30.5090",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "hts10": "0901.21.00.20",
+   "hts_path": [
+    {
+     "htsno": "0901",
+     "indent": "0",
+     "description": "Coffee, whether or not roasted or decaffeinated; coffee husks and skins; coffee substitutes containing coffee in any proportion:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Coffee, roasted:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "0901.21.00",
+     "indent": "2",
+     "description": "Not decaffeinated",
+     "general": "Free",
+     "special": "",
+     "other": "Free",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "In retail containers weighing 2 kg or less:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "4",
+     "description": "Arabica:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "0901.21.00.20",
+     "indent": "5",
+     "description": "Other",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N306336",
+     "rulingDate": "2019-10-16T00:00:00",
+     "subject": "The tariff classification of coffee from Italy.",
+     "tariffs": "0901.21.0035, 0901.21.0045, 0901.22.0035, 0901.22.0045",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "hts10": "1509.20.20.90",
+   "hts_path": [
+    {
+     "htsno": "1509",
+     "indent": "0",
+     "description": "Olive oil and its fractions, whether or not refined, but not chemically modified:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "1509.20",
+     "indent": "1",
+     "description": "Extra virgin olive oil:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "1509.20.20",
+     "indent": "2",
+     "description": "Weighing with the immediate container under 18 kg",
+     "general": "5¢/kg on contents and container",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "17.6¢/kg on contents and container",
+     "units": []
+    },
+    {
+     "htsno": "1509.20.20.90",
+     "indent": "3",
+     "description": "Other",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "kg"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N359022",
+     "rulingDate": "2026-03-17T00:00:00",
+     "subject": "The tariff classification of Extra Virgin Olive Oil from Greece",
+     "tariffs": "1509.20.2030",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "hts10": "6912.00.44.00",
+   "hts_path": [
+    {
+     "htsno": "6912.00",
+     "indent": "0",
+     "description": "Ceramic tableware, kitchenware, other household articles and toilet articles, other than of porcelain or china:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Tableware and kitchenware:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "2",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "4",
+     "description": "Other:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "6912.00.44.00",
+     "indent": "5",
+     "description": "Mugs and other steins",
+     "general": "10%",
+     "special": "Free (A*,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "55%",
+     "units": [
+      "Dz Pcs"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N334248",
+     "rulingDate": "2023-07-28T00:00:00",
+     "subject": "The tariff classification of a ceramic cup and spoon from China",
+     "tariffs": "6912.00.4500, 9817.95.05",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "hts10": "8467.21.00.10",
+   "hts_path": [
+    {
+     "htsno": "8467",
+     "indent": "0",
+     "description": "Tools for working in the hand, pneumatic, hydraulic or with self-contained electric or nonelectric motor, and parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "With self-contained electric motor:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8467.21.00",
+     "indent": "2",
+     "description": "Drills of all kinds",
+     "general": "1.7%",
+     "special": "Free (A,AU,BH,CL,CO,D,E,IL,JO,KR,MA,OM,P,PA,PE,S,SG)",
+     "other": "35%",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "3",
+     "description": "Rotary:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8467.21.00.10",
+     "indent": "4",
+     "description": "Battery powered",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No."
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N317503",
+     "rulingDate": "2021-03-02T00:00:00",
+     "subject": "The tariff classification of a Drill/Driver and a tool kit from China.",
+     "tariffs": "8467.21.0010, 8467.29.0055, 9903.88.15",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "hts10": "8541.43.00.10",
+   "hts_path": [
+    {
+     "htsno": "8541",
+     "indent": "0",
+     "description": "Semiconductor devices (for example, diodes, transistors, semiconductor-based transducers); photosensitive semiconductor devices, including photovoltaic cells whether or not assembled in modules or made up into panels; light-emitting diodes (LED), whether or not assembled with other light-emitting diodes (LED); mounted piezo-electric crystals; parts thereof:",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "",
+     "indent": "1",
+     "description": "Photosensitive semiconductor devices, including photovoltaic cells whether or not assembled in modules or made up into panels; light-emitting diodes (LED):",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": []
+    },
+    {
+     "htsno": "8541.43.00",
+     "indent": "2",
+     "description": "Photovoltaic cells assembled in modules or made up into panels",
+     "general": "Free",
+     "special": "",
+     "other": "35%",
+     "units": []
+    },
+    {
+     "htsno": "8541.43.00.10",
+     "indent": "3",
+     "description": "Crystalline silicon photovoltaic cells of a kind described in statistical note 12 to this chapter",
+     "general": "",
+     "special": "",
+     "other": "",
+     "units": [
+      "No.",
+      "W"
+     ]
+    }
+   ],
+   "cross": [
+    {
+     "rulingNumber": "N338270",
+     "rulingDate": "2024-02-29T00:00:00",
+     "subject": "The tariff classification and country of origin of solar panels",
+     "tariffs": "8541.43.0010",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    },
+    {
+     "rulingNumber": "N355286",
+     "rulingDate": "2025-11-19T00:00:00",
+     "subject": "The country of origin of solar panels",
+     "tariffs": "8541.43.0010, 9903.02.60, 9903.45.25",
+     "collection": "ny",
+     "revokedBy": null,
+     "modifiedBy": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+"""Run all analytics against the warehouse, write marts tables, CSV outputs and outputs/metrics.json."""
+from __future__ import annotations
+
+import json
+from datetime import date
+
+import pandas as pd
+import yaml
+
+from analytics import drawback, fta, refund_triage, scenario
+from common.paths import CONFIG, OUTPUTS
+from warehouse.build import connect, run_sql_dir
+
+
+def _save(con, df: pd.DataFrame, table: str, csv: str | None = None) -> None:
+    con.register("tmp_df", df)
+    con.execute(f"CREATE OR REPLACE TABLE marts.{table} AS SELECT * FROM tmp_df")
+    con.unregister("tmp_df")
+    if csv:
+        df.to_csv(OUTPUTS / csv, index=False)
+
+
+def main() -> dict:
+    OUTPUTS.mkdir(exist_ok=True)
+    rules = refund_triage.load_rules()
+    acfg = yaml.safe_load((CONFIG / "analytics.yaml").read_text())
+    as_of = date.fromisoformat(rules["as_of_date"])
+    con = connect()
+    # ORDER BY everywhere: DuckDB scans in parallel, and tie-breaking downstream must not depend on row order
+    entries = con.execute("SELECT * FROM marts.fct_entry ORDER BY entry_number").df()
+    lines = con.execute("SELECT * FROM marts.fct_entry_line ORDER BY entry_number, line_number").df()
+    parts = con.execute("SELECT * FROM marts.dim_part ORDER BY importer_id, part_number").df()
+    exports = con.execute("SELECT * FROM staging.stg_exports ORDER BY export_id").df()
+    dq = con.execute("""
+        SELECT entry_number, STRING_AGG(DISTINCT check_id, ';' ORDER BY check_id) AS dq_review_flags
+        FROM marts.dq_exceptions
+        WHERE check_id IN ('V04_DUPLICATE_LINE', 'V06_CH99_MISSING', 'V07_CH99_OUT_OF_WINDOW',
+                           'V05_VALUE_MISMATCH', 'V03_ORIGIN_MISMATCH', 'V09_HEADER_LINE_RECON')
+        GROUP BY entry_number""").df()
+
+    # 1. refund triage
+    t = refund_triage.triage(entries, rules, dq)
+    s = refund_triage.summary(t)
+    a = refund_triage.action_list(t)
+    _save(con, t, "refund_triage", "refund_triage_entries.csv")
+    _save(con, s, "refund_summary", "refund_summary.csv")
+    _save(con, a.head(500), "refund_action_list", "refund_action_list.csv")
+
+    # 2. drawback
+    other8 = set(con.execute("""SELECT DISTINCT hts8 FROM ref.hts
+                                 WHERE LOWER(description_8digit) LIKE 'other%'""").df().hts8)
+    m, ds = drawback.screen(lines, exports, acfg["drawback"], as_of, other8)
+    _save(con, m, "drawback_matches", "drawback_matches.csv")
+    _save(con, ds, "drawback_summary", "drawback_summary.csv")
+
+    # 3. FTA utilization
+    missed, fs = fta.utilization(lines, parts, acfg["fta"], as_of)
+    _save(con, missed, "fta_missed_claims", "fta_missed_claims.csv")
+    _save(con, fs, "fta_summary", "fta_summary.csv")
+
+    # 4. scenarios
+    sc = acfg["scenario"]
+    base = scenario.base_frame(lines, entries, date.fromisoformat(sc["window_start"]),
+                               date.fromisoformat(sc["window_end"]))
+    runs = pd.concat([scenario.apply(base, spec) for spec in sc["presets"]], ignore_index=True)
+    by_imp = scenario.summarize(runs, ["scenario", "importer_id"])
+    by_ctry = scenario.summarize(runs, ["scenario", "country_of_origin"])
+    _save(con, by_imp, "scenario_by_importer", "scenario_by_importer.csv")
+    _save(con, by_ctry, "scenario_by_country", "scenario_by_country.csv")
+
+    run_sql_dir(con, "40_analytics")
+    con.close()
+    metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
+    (OUTPUTS / "analytics_metrics.json").write_text(json.dumps(metrics, indent=1, default=str))
+    print(json.dumps(metrics["headline"], indent=1, default=str))
+    return metrics
+
+
+def build_metrics(entries, lines, t, s, ds, fs, by_imp, rules) -> dict:
+    path_tot = t.groupby("path_id").agg(entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum"))
+    imp_tot = t.groupby("importer_id").ieepa_duty.sum()
+    urgent = t[t.days_remaining.between(0, 90)]  # open deadlines only; passed ones are reported separately
+    cape_any = t[t.path_id.str.startswith("CAPE")]  # Phase 1 and Phase 3 (CIT plaintiff) together
+    flagged = t[t.dq_review_flags.ne("")]  # at least one data-quality flag that can change the claim
+    no_dl = t[t.deadline_bucket == refund_triage.NO_DEADLINE]
+    passed = t[t.deadline_bucket == refund_triage.DEADLINE_PASSED]
+    return {
+        "as_of_date": rules["as_of_date"],
+        "headline": {
+            "entries": int(len(entries)), "lines": int(len(lines)),
+            "entered_value": float(entries.line_entered_value.sum()),
+            "total_duty": float(entries.line_total_duty.sum()),
+            "ieepa_entries": int(len(t)), "ieepa_lines": int((lines.ieepa_duty > 0).sum()),
+            "ieepa_duty_total": float(t.ieepa_duty.sum()),
+            "cape_any_phase_duty": float(cape_any.ieepa_duty.sum()), "cape_any_phase_entries": int(len(cape_any)),
+            "urgent_90d_duty": float(urgent.ieepa_duty.sum()), "urgent_90d_entries": int(len(urgent)),
+            "dq_flagged_duty": float(flagged.ieepa_duty.sum()), "dq_flagged_entries": int(len(flagged)),
+            "no_deadline_duty": float(no_dl.ieepa_duty.sum()), "no_deadline_entries": int(len(no_dl)),
+            "deadline_passed_duty": float(passed.ieepa_duty.sum()), "deadline_passed_entries": int(len(passed)),
+            "importers": int(t.importer_id.nunique()),
+            "drawback_estimate": float(ds.estimated_drawback.sum()) if len(ds) else 0.0,
+            "fta_base_duty_overpaid": float(fs.base_duty_overpaid.sum()),
+            "fta_base_duty_recoverable": float(fs.base_duty_recoverable.sum()),
+        },
+        "ieepa_by_path": path_tot.reset_index().to_dict("records"),
+        "ieepa_by_route": t.groupby("route").agg(entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum"))
+                           .reset_index().to_dict("records"),
+        "ieepa_by_bucket": t.groupby("deadline_bucket").agg(entries=("entry_number", "count"),
+                                                             ieepa_duty=("ieepa_duty", "sum"))
+                            .reset_index().to_dict("records"),
+        "ieepa_by_importer": imp_tot.to_dict(),
+        "refund_summary": s.to_dict("records"),
+        "drawback_summary": ds.to_dict("records"),
+        "fta_summary": fs.to_dict("records"),
+        "scenario_by_importer": by_imp.to_dict("records"),
+    }
+
+
+if __name__ == "__main__":
+    main()

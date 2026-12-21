@@ -1,0 +1,235 @@
+{
+  "name": "pl_ieepa_refund_triage",
+  "properties": {
+    "activities": [
+      {
+        "description": "One Copy per file, all in parallel. Each copy empties its raw table first, so a rerun does not duplicate rows.",
+        "name": "Load raw files",
+        "type": "ForEach",
+        "typeProperties": {
+          "activities": [
+            {
+              "inputs": [
+                {
+                  "parameters": {
+                    "file": "@concat(item().table, '.csv')",
+                    "folder": "@item().folder"
+                  },
+                  "referenceName": "ds_raw_csv",
+                  "type": "DatasetReference"
+                }
+              ],
+              "name": "Copy CSV to raw table",
+              "outputs": [
+                {
+                  "parameters": {
+                    "schema": "raw",
+                    "table": "@item().table"
+                  },
+                  "referenceName": "ds_sql_table",
+                  "type": "DatasetReference"
+                }
+              ],
+              "policy": {
+                "retry": 1,
+                "retryIntervalInSeconds": 60,
+                "timeout": "0.00:30:00"
+              },
+              "type": "Copy",
+              "typeProperties": {
+                "dataIntegrationUnits": 2,
+                "enableStaging": false,
+                "sink": {
+                  "preCopyScript": {
+                    "type": "Expression",
+                    "value": "TRUNCATE TABLE raw.@{item().table}"
+                  },
+                  "sqlWriterUseTableLock": true,
+                  "type": "AzureSqlSink",
+                  "writeBehavior": "insert"
+                },
+                "source": {
+                  "formatSettings": {
+                    "type": "DelimitedTextReadSettings"
+                  },
+                  "storeSettings": {
+                    "recursive": false,
+                    "type": "AzureBlobFSReadSettings"
+                  },
+                  "type": "DelimitedTextSource"
+                }
+              }
+            }
+          ],
+          "batchCount": 11,
+          "isSequential": false,
+          "items": {
+            "type": "Expression",
+            "value": "@pipeline().parameters.rawFiles"
+          }
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Load raw files",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "Transpiled T-SQL from sql/tsql (with sql/tsql_overrides) wrapped in one procedure by azure_deploy/sql_build.py.",
+        "linkedServiceName": {
+          "referenceName": "ls_azure_sql",
+          "type": "LinkedServiceReference"
+        },
+        "name": "Build staging and marts",
+        "policy": {
+          "retry": 0,
+          "timeout": "0.00:30:00"
+        },
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[marts].[usp_build_marts]"
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Load raw files",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "Mapping data flow df_ieepa_line_duty on the default Azure integration runtime (8 general-purpose cores, the smallest size; the cluster stops when the run ends).",
+        "name": "IEEPA line duty data flow",
+        "policy": {
+          "retry": 0,
+          "timeout": "0.00:30:00"
+        },
+        "type": "ExecuteDataFlow",
+        "typeProperties": {
+          "compute": {
+            "computeType": "General",
+            "coreCount": 8
+          },
+          "dataflow": {
+            "datasetParameters": {
+              "ieepaRef": {
+                "schema": "raw",
+                "table": "ieepa_ch99"
+              },
+              "lineDutySink": {
+                "schema": "marts",
+                "table": "adf_ieepa_line_duty"
+              },
+              "tariff": {
+                "schema": "raw",
+                "table": "entry_tariff"
+              }
+            },
+            "referenceName": "df_ieepa_line_duty",
+            "type": "DataFlowReference"
+          },
+          "traceLevel": "Fine"
+        }
+      },
+      {
+        "dependsOn": [
+          {
+            "activity": "Build staging and marts",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "IEEPA line duty data flow",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "Row counts and totals from both branches, kept in the run record.",
+        "name": "Read results for reconciliation",
+        "policy": {
+          "retry": 0,
+          "timeout": "0.00:10:00"
+        },
+        "type": "Lookup",
+        "typeProperties": {
+          "dataset": {
+            "parameters": {
+              "schema": "marts",
+              "table": "adf_ieepa_line_duty"
+            },
+            "referenceName": "ds_sql_table",
+            "type": "DatasetReference"
+          },
+          "firstRowOnly": true,
+          "source": {
+            "sqlReaderQuery": "SELECT (SELECT COUNT(*) FROM marts.adf_ieepa_line_duty) AS dataflow_lines, (SELECT CAST(SUM(ieepa_duty) AS DECIMAL(18, 2)) FROM marts.adf_ieepa_line_duty) AS dataflow_ieepa_duty, (SELECT COUNT(*) FROM marts.refund_triage) AS triage_entries, (SELECT CAST(SUM(ieepa_duty) AS DECIMAL(18, 2)) FROM marts.refund_triage) AS triage_ieepa_duty, (SELECT CAST(SUM(ieepa_duty) AS DECIMAL(18, 2)) FROM marts.refund_triage WHERE days_remaining BETWEEN 0 AND 90) AS due_90d_ieepa_duty",
+            "type": "AzureSqlSource"
+          }
+        }
+      }
+    ],
+    "annotations": [
+      "synthetic-data",
+      "deployed"
+    ],
+    "description": "IEEPA refund triage on Azure (synthetic data). 1) Copy every raw CSV from ADLS into its raw table in Azure SQL (ForEach, in parallel). 2a) Stored procedure marts.usp_build_marts runs the transpiled T-SQL: ref, staging, marts, validation, triage, analytics. 2b) In parallel, the data flow computes IEEPA duty per entry line from raw. 3) A Lookup reads the row counts and totals that the reconciliation compares with the local run.",
+    "lastPublishTime": "2026-11-23T03:59:37Z",
+    "parameters": {
+      "rawFiles": {
+        "defaultValue": [
+          {
+            "folder": "synthetic",
+            "table": "importer"
+          },
+          {
+            "folder": "synthetic",
+            "table": "entry_header"
+          },
+          {
+            "folder": "synthetic",
+            "table": "entry_line"
+          },
+          {
+            "folder": "synthetic",
+            "table": "entry_tariff"
+          },
+          {
+            "folder": "synthetic",
+            "table": "part_master"
+          },
+          {
+            "folder": "synthetic",
+            "table": "invoices"
+          },
+          {
+            "folder": "synthetic",
+            "table": "exports"
+          },
+          {
+            "folder": "reference",
+            "table": "ieepa_ch99"
+          },
+          {
+            "folder": "reference",
+            "table": "hts_reference"
+          },
+          {
+            "folder": "reference",
+            "table": "ieepa_synth_schedule"
+          },
+          {
+            "folder": "reference",
+            "table": "country"
+          }
+        ],
+        "type": "array"
+      }
+    }
+  }
+}

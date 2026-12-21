@@ -1,0 +1,4000 @@
+[
+ {
+  "htsno": "9903.01.01",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.02, 9903.01.03, 9903.01.04 and 9903.01.05 articles the product of Mexico, as provided for in U.S. note 2(a) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "No change.",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.02",
+  "indent": "0",
+  "description": "Articles the product of Mexico that are donations, by persons subject to the jurisdiction of the United States, of articles, such as food, clothing, and medicine, intended to be used to relieve human suffering, as provided for in U.S. note 2(b) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change.",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.03",
+  "indent": "0",
+  "description": "Articles the product of Mexico that are informational materials, including but not limited to, publications, films, posters, phonograph records, photographs, microfilms, microfiche, tapes, compact disks, CD ROMs, artworks, and news wire feeds",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change.",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.04",
+  "indent": "0",
+  "description": "Articles that are entered free of duty under the terms of general note 11 to the HTSUS, including any treatment set forth in subchapter XXIII of chapter 98 and subchapter XXII of chapter 99 of the HTS, as related to the USMCA",
+  "superior": null,
+  "units": [],
+  "general": "No change",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.05",
+  "indent": "0",
+  "description": "Potash that is a product of Mexico, as provided for in U.S. note 2(c) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "No change",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.10",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.11, 9903.01.12, 9903.01.13, 9903.01.14 or 9903.01.15, articles the product of Canada, as provided for in U.S. note 2(j) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 35%",
+  "special": "The duty provided in the applicable subheading + 35%",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.11",
+  "indent": "0",
+  "description": "Articles the product of Canada that are donations, by persons subject to the jurisdiction of the United States, of articles, such as food, clothing, and medicine, intended to be used to relieve human suffering, as provided for in U.S. note 2(k) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.12",
+  "indent": "0",
+  "description": "Articles the product of Canada that are informational materials, including but not limited to, publications, films, posters, phonograph records, photographs, microfilms, microfiche, tapes, compact disks, CD ROMs, artworks, and news wire feeds",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.11, 9903.01.12, 9903.01.14 and 9903.01.15 and other than products for personal use included in accompanied baggage of persons arriving in the United States, articles the product of Canada:",
+  "superior": "true",
+  "units": [],
+  "general": "",
+  "special": "",
+  "other": "",
+  "footnotes": null,
+  "quotaQuantity": null,
+  "additionalDuties": null,
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.13",
+  "indent": "1",
+  "description": "Crude oil, natural gas, lease condensates, natural gas liquids, refined petroleum products, uranium, coal, biofuels, geothermal heat, the kinetic movement of flowing water, and critical minerals, as defined by 30 U.S.C. 1606(a)(3)",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.14",
+  "indent": "0",
+  "description": "Articles that are entered free of duty under the terms of general note 11 to the HTSUS, including any treatment set forth in subchapter XXIII of chapter 98 and subchapter XXII of chapter 99 of the HTS, as related to the USMCA.",
+  "superior": null,
+  "units": [],
+  "general": "No change",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.15",
+  "indent": "0",
+  "description": "Potash that is a product of Canada, as provided for in U.S. note 2(I) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading +10%",
+  "special": "No change",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.16",
+  "indent": "0",
+  "description": "Except for products described in 9903.01.11, 9903.01.12, and 9903.01.14, articles the product of Canada as provided for in subdivision (m) to note 2 to this subchapter and determined by CBP to have been transshipped to evade applicable duties",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 40%",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.20",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.21, 9903.01.22, or 9903.01.23 articles the product of China and Hong Kong, as provided for in U.S. note 2(s) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.21",
+  "indent": "0",
+  "description": "Articles the product of China and Hong Kong that are donations, by persons subject to the jurisdiction of the United States, of articles, such as food, clothing, and medicine, intended to be used to relieve human suffering, as provided for in U.S. note 2(t) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.22",
+  "indent": "0",
+  "description": "Articles the product of China and Hong Kong that are informational materials, including but not limited to, publications, films, posters, phonograph records, photographs, microfilms, microfiche, tapes, compact disks, CD ROMs, artworks, and news wire feeds",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.23",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.21 and 9903.01.22, and other than products for personal use included in accompanied baggage of persons arriving in the United States, articles the product of China and Hong Kong that: (1) were loaded onto a vessel at the port of loading, or in transit on the final mode of transport prior to entry into the United States, before 12:01 a.m. eastern standard time on February 1, 2025; and (2) are entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01 a.m. eastern standard time on February 4, 2025, and before 12:01 a.m. eastern standard time on March 7, 2025.",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.24",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.21, 9903.01.22, 9903.01.23, articles the product of China and Hong Kong, as provided for in U.S. note 2(u) to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "No Change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.25",
+  "indent": "0",
+  "description": "Articles the product of any country, except for products described in headings 9903.01.26\u20139903.01.33, 9903.02.02\u20139903.02.91, 9903.96.01, and 9903.96.02, and except as provided for in headings 9903.01.34 and 9903.02.01, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.26",
+  "indent": "0",
+  "description": "Articles the product of Canada, as provided for in subdivision (v)(iv) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.27",
+  "indent": "0",
+  "description": "Articles the product of Mexico, as provided for in subdivision (v)(v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.28",
+  "indent": "0",
+  "description": "Articles the product of any country that (1) were loaded onto a vessel at the port of loading and in transit on the final mode of transit prior to entry into the United States, before 12:01 a.m. eastern daylight time on April 5, 2025; and (2) are entered for consumption, or withdrawn from warehouse for consumption after 12:01 a.m. eastern daylight time on April 5, 2025",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.29",
+  "indent": "0",
+  "description": "Articles the product of any country identified in general note 3(b)",
+  "superior": null,
+  "units": [],
+  "general": " ",
+  "special": " ",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.30",
+  "indent": "0",
+  "description": "Articles that are donations, by persons subject to the jurisdiction of the United States, such as food, clothing, and medicine, intended to be used to relieve human suffering, as provided for in subdivision (v)(ii) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.31",
+  "indent": "0",
+  "description": "Articles that are informational materials, including but not limited to, publications, films, posters, phonograph records, photographs, microfilms, microfiche, tapes, compact disks, CD ROMs, artworks, and news wire feeds",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.32",
+  "indent": "0",
+  "description": "Articles the product of any country, classified in the subheadings enumerated in subdivision (v)(iii)(a) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.33",
+  "indent": "0",
+  "description": "Articles of iron or steel; derivative articles of iron or steel; articles of aluminum; derivative articles of aluminum; wood products; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans); light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; semiconductor articles; semi-finished copper; and intensive copper derivative products, of any country, as provided in subdivisions (v)(vi) through (v)(xvi) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.34",
+  "indent": "0",
+  "description": "The U.S. content of articles the product of any country, in which the U.S. content of the article provides at least 20 percent of the Customs value of the imported article, as provided for in subdivision (v)(xvii) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.43",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Cameroon or the Democratic Republic of the Congo, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 11%",
+  "special": "The duty provided in the applicable subheading + 11%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.44",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Chad or Equatorial Guinea, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 13%",
+  "special": "The duty provided in the applicable subheading + 13%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.45",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Nigeria, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 14%",
+  "special": "The duty provided in the applicable subheading + 14%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.46",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Norway or Venezuela, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.47",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Mozambique, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 16%",
+  "special": "The duty provided in the applicable subheading + 16%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.48",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Israel, Malawi, Philippines, or Zambia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 17%",
+  "special": "The duty provided in the applicable subheading + 17%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.49",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Nicaragua or Zimbabwe, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 18%",
+  "special": "The duty provided in the applicable subheading + 18%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.50",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of the European Union or Jordan as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 20%",
+  "special": "The duty provided in the applicable subheading + 20%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.51",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of C\u00f4te d`Ivoire or Namibia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 21%",
+  "special": "The duty provided in the applicable subheading + 21%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.52",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Vanuatu, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 22%",
+  "special": "The duty provided in the applicable subheading + 22%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.53",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Brunei, Japan, or Malaysia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 24%",
+  "special": "The duty provided in the applicable subheading + 24%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.54",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of South Korea, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.55",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of India, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 26%",
+  "special": "The duty provided in the applicable subheading + 26%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.56",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Kazakhstan, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 27%",
+  "special": "The duty provided in the applicable subheading + 27%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.57",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Tunisia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 28%",
+  "special": "The duty provided in the applicable subheading + 28%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.58",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Pakistan, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 29%",
+  "special": "The duty provided in the applicable subheading + 29%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.59",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Algeria, Nauru, or South Africa, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 30%",
+  "special": "The duty provided in the applicable subheading + 30%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.60",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Libya, Moldova, or Switzerland, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 31%",
+  "special": "The duty provided in the applicable subheading + 31%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.61",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Angola, Fiji, Indonesia, or Taiwan, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 32%",
+  "special": "The duty provided in the applicable subheading + 32%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.62",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of North Macedonia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 33%",
+  "special": "The duty provided in the applicable subheading + 33%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.63",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 10, 2025, except for products described in headings 9903.01.28\u20139903.01.33, except as provided for in heading 9903.01.34, and except as provided for in U.S. note 2(w), articles the product of China, including Hong Kong and Macau, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 34%",
+  "special": "The duty provided in the applicable subheading + 34%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.64",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Bosnia and Herzegovina, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 35%",
+  "special": "The duty provided in the applicable subheading + 35%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.65",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Thailand, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 36%",
+  "special": "The duty provided in the applicable subheading + 36%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.66",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Bangladesh, Botswana, Liechtenstein, or Serbia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 37%",
+  "special": "The duty provided in the applicable subheading + 37%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.67",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Guyana, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 38%",
+  "special": "The duty provided in the applicable subheading + 38%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.68",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Iraq, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 39%",
+  "special": "The duty provided in the applicable subheading + 39%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.69",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Mauritius, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 40%",
+  "special": "The duty provided in the applicable subheading + 40%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.70",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Falkland Islands or Syria, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 41%",
+  "special": "The duty provided in the applicable subheading + 41%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.71",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Myanmar (Burma) or Sri Lanka, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 44%",
+  "special": "The duty provided in the applicable subheading + 44%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.72",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Vietnam, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 46%",
+  "special": "The duty provided in the applicable subheading + 46%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.73",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Madagascar, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 47%",
+  "special": "The duty provided in the applicable subheading + 47%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.74",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Laos, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 48%",
+  "special": "The duty provided in the applicable subheading + 48%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.75",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Cambodia, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 49%",
+  "special": "The duty provided in the applicable subheading + 49%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.76",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on April 9, 2025, except for products described in headings 9903.01.28-9903.01.33, and except as provided for in heading 9903.01.34, articles the product of Lesotho, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 50%",
+  "special": "The duty provided in the applicable subheading + 50%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.77",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.78-9903.01.83 and 9903.01.90, articles the product of Brazil that are entered for consumption, or withdrawn from warehouse for consumption, after 12:01 a.m. eastern daylight time 7 days after the date of the executive order, excluding the day the executive order is signed, as provided for in subdivision (x) of U.S. note 2 to this subchapter [Compiler\u2019s note: Executive Order 14323 (90 Fed. Reg. 37739) was signed on July 30, 2025, and became effective on August 6, 2025.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 40%",
+  "special": "The duty provided in the applicable subheading + 40%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.78",
+  "indent": "0",
+  "description": "Articles the product of Brazil that (1) were loaded onto a vessel at the port of loading and in transit on the final mode of transit prior to entry into the United States, before 12:01 a.m. eastern day light time 7 days after the date of the executive order, excluding the day the executive order is signed; and (2) are entered for consumption, or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025 [Compiler\u2019s note: Executive Order 14323 (90 Fed. Reg. 37739) was signed on July 30, 2025, and became effective on August 6, 2025.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.79",
+  "indent": "0",
+  "description": "Articles the product of Brazil that are donations, by persons subject to the jurisdiction of the United States, such as food, clothing, and medicine, intended to be used to relieve human suffering, as provided for in subdivision (x)(ii) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.80",
+  "indent": "0",
+  "description": "Articles the product of Brazil that are informational materials, including but not limited to, publications, films, posters, phonograph records, photographs, microfilms, microfiche, tapes, compact disks, CD ROMs, artworks, and news wire feeds",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.81",
+  "indent": "0",
+  "description": "Articles the product of Brazil, classified in the subheadings enumerated in subdivision (x)(iii)(a) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.82",
+  "indent": "0",
+  "description": "Articles of civil aircraft (all aircraft other than military aircraft); their engines, parts, and components; their other parts, components, and subassemblies; and ground flight simulators and their parts and components of Brazil, classified in the subheadings enumerated in subdivision (x)(iv) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.83",
+  "indent": "0",
+  "description": "Articles of iron or steel; derivative articles of iron or steel; articles of aluminum; derivative articles of aluminum; wood products; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans); light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; semiconductor articles; semi-finished copper; and intensive copper derivative products, of Brazil, as provided in subdivisions (x)(v) through (x)(xv) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.84",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.85-9903.01.89, articles the product of India that are entered for consumption, or withdrawn from warehouse for consumption, after 12:01 a.m. eastern daylight time on August 27, 2025, as provided for in subdivision (z) of U.S. note 2 to this subchapter [Compiler's note: provision terminated as of February 7, 2026.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.85",
+  "indent": "0",
+  "description": "Articles the product of India that (1) were loaded onto a vessel at the port of loading and in transit on the final mode of transit prior to entry into the United States, before 12:01 a.m. eastern daylight time on August 27, 2025; and (2) are entered for consumption, or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on September 17, 2025 [Compiler's note: provision terminated as of February 7, 2026.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.86",
+  "indent": "0",
+  "description": "Articles the product of India, classified in the subheadings enumerated in subdivision (v)(iii) of U.S. note 2 to this subchapter [Compiler's note: provision terminated as of February 7, 2026.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.87",
+  "indent": "0",
+  "description": "Articles of iron or steel; derivative articles of iron or steel; articles of aluminum; wood products; derivative articles of aluminum; passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans, and cargo vans); light trucks; parts of passenger vehicles (sedans, sport utility vehicles, crossover utility vehicles, minivans, and cargo vans) and light trucks; medium- and heavy-duty vehicles; parts of medium- and heavy-duty vehicles; semiconductor articles; semi-finished copper; and intensive copper derivative products, of India, as provided in subdivisions (z)(iii) through (z)(xiii) of U.S. note 2 to this subchapter [Compiler's note: provision terminated as of February 7, 2026.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.88",
+  "indent": "0",
+  "description": "Articles the product of India that are donations, by persons subject to the jurisdiction of the United States, such as food, clothing, and medicine, intended to be used to relieve human suffering, as provided for in subdivision (z)(xiv) of U.S. note 2 to this subchapter [Compiler's note: provision terminated as of February 7, 2026.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.89",
+  "indent": "0",
+  "description": "Articles the product of India that are informational materials, including but not limited to, publications, films, posters, phonograph records, photographs, microfilms, microfiche, tapes, compact disks, CD ROMs, artworks, and news wire feeds [Compiler's note: provision terminated as of February 7, 2026.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.01.90",
+  "indent": "0",
+  "description": "Articles the product of Brazil, as provided for in subdivision (x)(iii)(b) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.01",
+  "indent": "0",
+  "description": "Articles the product of any country determined by U.S. Customs and Border Protection to have been transshipped to evade applicable duties under section 2 of Executive Order [Insert EO number], as amended [Compiler's note: [Insert EO Number] refers to Executive Order 14326, 90 Fed. Reg. 37963.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 40%",
+  "special": "The duty provided in the applicable subheading + 40%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.02",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Afghanistan, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.03",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Algeria, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 30%",
+  "special": "The duty provided in the applicable subheading + 30%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.04",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Angola, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.05",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Bangladesh, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 20%",
+  "special": "The duty provided in the applicable subheading + 20%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.06",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Bolivia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.07",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Bosnia and Herzegovina, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 30%",
+  "special": "The duty provided in the applicable subheading + 30%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.08",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Botswana, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.09",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Brazil, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.10",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Brunei, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.11",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Cambodia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 19%",
+  "special": "The duty provided in the applicable subheading + 19%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.12",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Cameroon, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.13",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Chad, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.14",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Costa Rica, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.15",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of C\u00f4te d\u2019Ivoire, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.16",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Democratic Republic of the Congo, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.17",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Ecuador, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.18",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Equatorial Guinea, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.19",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025,except for products described in headings 9903.01.30\u20139903.01.33 and 9903.02.78 and 9903.02.74\u20139903.02.77, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of the European Union, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General equal to or greater than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.20",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30\u20139903.01.33 and 9903.02.78 and 9903.02.74\u20139903.02.77, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of the European Union, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General less than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "15%",
+  "special": "15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.21",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Falkland Islands, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.22",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Fiji, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.23",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Ghana, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.24",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Guyana, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.25",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Iceland, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.26",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of India, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.27",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Indonesia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 19%",
+  "special": "The duty provided in the applicable subheading + 19%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.28",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Iraq, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 35%",
+  "special": "The duty provided in the applicable subheading + 35%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.29",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Israel, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.30",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Japan, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 44638]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.31",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Jordan, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.32",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Kazakhstan, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.33",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Laos, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 40%",
+  "special": "The duty provided in the applicable subheading + 40%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.34",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Lesotho, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.35",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Libya, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 30%",
+  "special": "The duty provided in the applicable subheading + 30%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.36",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Liechtenstein, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 59281.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.37",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Madagascar, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.38",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Malawi, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.39",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Malaysia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 19%",
+  "special": "The duty provided in the applicable subheading + 19%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.40",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Mauritius, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.41",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Moldova, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.42",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Mozambique, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.43",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Myanmar (Burma), as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 40%",
+  "special": "The duty provided in the applicable subheading + 40%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.44",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Namibia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.45",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Nauru, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.46",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of New Zealand, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.47",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Nicaragua, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 18%",
+  "special": "The duty provided in the applicable subheading + 18%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.48",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Nigeria, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.49",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of North Macedonia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.50",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Norway, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.51",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Pakistan, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 19%",
+  "special": "The duty provided in the applicable subheading + 19%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.52",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Papua New Guinea, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.53",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of the Philippines, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 19%",
+  "special": "The duty provided in the applicable subheading + 19%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.54",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Serbia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 35%",
+  "special": "The duty provided in the applicable subheading + 35%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.55",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of South Africa, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 30%",
+  "special": "The duty provided in the applicable subheading + 30%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.56",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of South Korea, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: This provision was terminated on November 14, 2025. See 90 Fed. Reg. 55964]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.57",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Sri Lanka, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 20%",
+  "special": "The duty provided in the applicable subheading + 20%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.58",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Switzerland, as provided for in subdivision (v) of U.S. note 2 to this subchapter [Compiler's note: provision terminated. See 90 Fed. Reg. 59281.]",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 39%",
+  "special": "The duty provided in the applicable subheading + 39%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.59",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Syria, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 41%",
+  "special": "The duty provided in the applicable subheading + 41%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.60",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Taiwan, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 20%",
+  "special": "The duty provided in the applicable subheading + 20%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.61",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Thailand, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 19%",
+  "special": "The duty provided in the applicable subheading + 19%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.62",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Trinidad and Tobago, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.63",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Tunisia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 25%",
+  "special": "The duty provided in the applicable subheading + 25%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.64",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Turkey, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.65",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Uganda, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.66",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34, 9903.02.01, and 9903.96.01, articles the product of the United Kingdom, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 10%",
+  "special": "The duty provided in the applicable subheading + 10%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.67",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Vanuatu, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.68",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Venezuela, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.69",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Vietnam, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 20%",
+  "special": "The duty provided in the applicable subheading + 20%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.70",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Zambia, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.71",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Zimbabwe, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading + 15%",
+  "special": "The duty provided in the applicable subheading + 15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.72",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34, 9903.02.01, and 9903.96.02, articles the product of Japan, with an ad valorem (or ad valorem equivalent) rate of duty under column 1 equal to or greater than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "No change.",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.73",
+  "indent": "0",
+  "description": "Except for goods loaded onto a vessel at the port of loading and in transit on the final mode of transit before 12:01 a.m. eastern daylight time on August 7, 2025, and entered for consumption or withdrawn from warehouse for consumption before 12:01 a.m. eastern daylight time on October 5, 2025, except for products described in headings 9903.01.30-9903.01.33 and 9903.02.78, and except as provided for in headings 9903.01.34, 9903.02.01, and 9903.96.02, articles the product of Japan, with an ad valorem (or ad valorem equivalent) rate of duty under column 1 less than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "15%",
+  "special": "15%",
+  "other": "No change",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.74",
+  "indent": "0",
+  "description": "Articles the product of the European Union, as provided for in subdivision (v)(xx) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.75",
+  "indent": "0",
+  "description": "Articles the product of the European Union, as provided for in subdivision (v)(xxi) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.76",
+  "indent": "0",
+  "description": "Articles of civil aircraft (all aircraft other than military aircraft); their engines, parts, and components; their other parts, components, and subassemblies; and ground flight simulators and their parts and components of the European Union, excluding unmanned aircraft, provided for in subdivision (v)(xxii) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.77",
+  "indent": "0",
+  "description": "Articles the product of the European Union that are non-patented articles for use in pharmaceutical applications, provided for in subdivision (v)(xxiii) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1 ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.78",
+  "indent": "0",
+  "description": "Articles the product of any country, as provided for in subdivision (v)(iii)(b) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.79",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.30\u20139903.01.33, 9903.02.78, and 9903.02.81, and except as provided for in headings 9903.01.34, 9903.02.01, articles the product of South Korea, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General or column 1-Special equal to or greater than 15 percent, as provided for in subdivision (v)(xxiv)(a) of U.S. note 2 to this subchapter.",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.80",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.30\u20139903.01.33, 9903.02.78, and 9903.02.81, and except as provided for in headings 9903.01.34, 9903.02.01, articles the product of South Korea, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General or column 1-Special less than 15 percent, as provided for in subdivision (v)(xxiv)(a) of U.S. note 2 to this subchapter.",
+  "superior": null,
+  "units": [],
+  "general": "15%",
+  "special": "15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.81",
+  "indent": "0",
+  "description": "Articles of civil aircraft (all aircraft other than military aircraft); their engines, parts, and components; their other parts, components, and subassemblies; and ground flight simulators and their parts and components of South Korea, excluding unmanned aircraft, provided for in subdivision (v)(xxiv)(b) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.82",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.30\u20139903.01.33, 9903.02.78, and 9903.02.84\u20139903.02.86, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Switzerland, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General equal to or greater than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.83",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.30\u20139903.01.33, 9903.02.78, and 9903.02.84\u20139903.02.86, and except as provided for inheadings 9903.01.34 and 9903.02.01, articles the product of Switzerland, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General less than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "15%",
+  "special": "15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.84",
+  "indent": "0",
+  "description": "Articles the product of Switzerland, as provided for in subdivision (v)(xxv)(b) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.85",
+  "indent": "0",
+  "description": "Articles of civil aircraft (all aircraft other than military aircraft); their engines, parts, and components; their other parts, components, and subassemblies; and ground flight simulators and their parts and components of Switzerland, excluding unmanned aircraft, provided for in subdivision (v)(xxv)(c) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.86",
+  "indent": "0",
+  "description": "Articles the product of Switzerland that are non-patented articles for use in pharmaceutical applications, provided for in subdivision (v)(xxv)(d) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.87",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.30\u20139903.01.33, 9903.02.78, and 9903.02.89\u20139903.02.91, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Liechtenstein, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General equal to or greater than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.88",
+  "indent": "0",
+  "description": "Except for products described in headings 9903.01.30\u20139903.01.33, 9903.02.78, and 9903.02.89\u20139903.02.91, and except as provided for in headings 9903.01.34 and 9903.02.01, articles the product of Liechtenstein, with an ad valorem (or ad valorem equivalent) rate of duty under column 1-General less than 15 percent, as provided for in subdivision (v) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "15%",
+  "special": "15%",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.89",
+  "indent": "0",
+  "description": "Articles the product of Liechtenstein, as provided for in subdivision (v)(xxv)(b) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.90",
+  "indent": "0",
+  "description": "Articles of civil aircraft (all aircraft other than military aircraft); their engines, parts, and components; their other parts, components, and subassemblies; and ground flight simulators and their parts and components of Liechtenstein, excluding unmanned aircraft, provided for in subdivision (v)(xxv)(c) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ },
+ {
+  "htsno": "9903.02.91",
+  "indent": "0",
+  "description": "Articles the product of Liechtenstein that are non-patented articles for use in pharmaceutical applications, provided for in subdivision (v)(xxv)(d) of U.S. note 2 to this subchapter",
+  "superior": null,
+  "units": [],
+  "general": "The duty provided in the applicable subheading",
+  "special": "The duty provided in the applicable subheading",
+  "other": "The duty provided in the applicable subheading",
+  "footnotes": [
+   {
+    "columns": [
+     "stat",
+     "units"
+    ],
+    "marker": "1",
+    "value": " See chapter 99 statistical note 1. ",
+    "type": "footnote"
+   }
+  ],
+  "quotaQuantity": null,
+  "additionalDuties": "",
+  "addiitionalDuties": null
+ }
+]

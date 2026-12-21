@@ -1,0 +1,47 @@
+# Analysis settings outside the IEEPA refund rules. Legal windows carry a source; see SOURCES.md.
+drawback:
+  refund_share: 0.99
+  substitution_export_window_years: 5
+  claim_filing_window_years: 5
+  matching_level: hts8      # 10-digit when the 8-digit description begins with "Other" (19 U.S.C. 1313(j)(5))
+  source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+  confidence: high
+  note: >-
+    TFTEA substitution unused merchandise drawback: export within 5 years of import, claim within 5 years,
+    refund 99% (19 CFR 190.32 limits it to 99% of the lesser of import duty and the duty on the exported
+    article if imported). IEEPA fentanyl duties carry a no-drawback clause (EOs 14193, 14194, 14195) while
+    reciprocal duties are drawback-eligible (CSMS 64680374). IEEPA duty is excluded from the drawback base here
+    because it is recovered through the refund paths. Section 301 is eligible (CBP drawback FAQ).
+  known_overstatement:
+    text: >-
+      This estimate is overstated and is kept out of the headline results. Every synthetic export goes to
+      Canada or Mexico, and exporting substituted merchandise to a USMCA country does not count as an
+      exportation for substitution drawback (19 U.S.C. 1313(j)(4)(A)). The correction (export destinations
+      outside USMCA and the lesser-of rule) is scheduled with the drawback workbench.
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+    confidence: high
+fta:
+  post_importation_claim_years: 1
+  source_url: "https://www.ecfr.gov/current/title-19/section-182.31"
+  confidence: high
+  note: "Post-importation USMCA claim within 1 year of importation (19 U.S.C. 1520(d); 19 CFR 182.31-182.32)."
+scenario:
+  window_start: "2025-07-01"
+  window_end: "2026-06-30"
+  presets:
+    - name: "IEEPA rates as of 2025-12-01 reinstated"
+      type: ieepa_as_of
+      date: "2025-12-01"
+    - name: "15% global surcharge, USMCA claims exempt"
+      add_rate_pct: 15
+      countries: ALL
+      chapters: ALL
+      exempt_usmca_claimed: true
+    - name: "China +25 points"
+      add_rate_pct: 25
+      countries: [CN]
+      chapters: ALL
+    - name: "Chapter 87 +25% on all origins"
+      add_rate_pct: 25
+      countries: ALL
+      chapters: ["87"]

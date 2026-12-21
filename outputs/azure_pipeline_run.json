@@ -1,0 +1,162 @@
+{
+  "pipeline": "pl_ieepa_refund_triage",
+  "factory": "adf-trt-460db6",
+  "run_id": "f8f683c3-276a-4eb9-b463-92e057a2d086",
+  "status": "Succeeded",
+  "run_start": "2026-11-23T03:59:44.4048688Z",
+  "run_end": "2026-11-23T04:04:09.2873809Z",
+  "duration_s": 264.9,
+  "message": "",
+  "activities": [
+    {
+      "activity": "Load raw files",
+      "type": "ForEach",
+      "status": "Succeeded",
+      "duration_s": 42.7
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 25.6,
+      "table": "raw.hts_reference",
+      "rows_read": 1756,
+      "rows_copied": 1756,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 33.0,
+      "table": "raw.entry_line",
+      "rows_read": 50009,
+      "rows_copied": 50009,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 34.7,
+      "table": "raw.exports",
+      "rows_read": 2661,
+      "rows_copied": 2661,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 25.6,
+      "table": "raw.ieepa_ch99",
+      "rows_read": 171,
+      "rows_copied": 171,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 26.6,
+      "table": "raw.entry_tariff",
+      "rows_read": 86064,
+      "rows_copied": 86064,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 34.9,
+      "table": "raw.entry_header",
+      "rows_read": 10139,
+      "rows_copied": 10139,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 30.3,
+      "table": "raw.ieepa_synth_schedule",
+      "rows_read": 21,
+      "rows_copied": 21,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 24.5,
+      "table": "raw.importer",
+      "rows_read": 3,
+      "rows_copied": 3,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 39.6,
+      "table": "raw.invoices",
+      "rows_read": 49713,
+      "rows_copied": 49713,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 32.1,
+      "table": "raw.part_master",
+      "rows_read": 510,
+      "rows_copied": 510,
+      "diu": 2
+    },
+    {
+      "activity": "Copy CSV to raw table",
+      "type": "Copy",
+      "status": "Succeeded",
+      "duration_s": 37.3,
+      "table": "raw.country",
+      "rows_read": 11,
+      "rows_copied": 11,
+      "diu": 2
+    },
+    {
+      "activity": "IEEPA line duty data flow",
+      "type": "ExecuteDataFlow",
+      "status": "Succeeded",
+      "duration_s": 191.7,
+      "sinks": {
+        "lineDutySink": {
+          "rows_written": 15458,
+          "sources": {
+            "ieepaRef": 171,
+            "tariff": 86064
+          }
+        }
+      }
+    },
+    {
+      "activity": "Build staging and marts",
+      "type": "SqlServerStoredProcedure",
+      "status": "Succeeded",
+      "duration_s": 29.9
+    },
+    {
+      "activity": "Read results for reconciliation",
+      "type": "Lookup",
+      "status": "Succeeded",
+      "duration_s": 19.5,
+      "first_row": {
+        "dataflow_ieepa_duty": 79209927.04,
+        "dataflow_lines": 15458,
+        "due_90d_ieepa_duty": 26150093.65,
+        "triage_entries": 3808,
+        "triage_ieepa_duty": 79209927.04
+      }
+    }
+  ]
+}

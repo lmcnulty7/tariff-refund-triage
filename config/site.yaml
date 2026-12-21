@@ -1,0 +1,10 @@
+# Public links and the public-snapshot author. Rendered into README.md (make docs) and site/ (make site);
+# nothing here is typed into a page by hand. Leave a value empty until it exists: the README then shows a
+# placeholder line and the site pages carry no code link.
+repo_url: "https://github.com/lmcnulty7/tariff-refund-triage"
+site_url: ""        # for example https://tariff-refund-triage.pages.dev
+branch: main        # branch the code links point at
+# Author of the snapshot commit made by make public. Use the GitHub noreply address
+# (GitHub > Settings > Emails), never a personal address.
+public_author_name: "lmcnulty7"
+public_author_email: "184180487+lmcnulty7@users.noreply.github.com"

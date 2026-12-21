@@ -1,0 +1,35 @@
+{
+ "row_counts": {
+  "dim_importer": 3,
+  "dim_entry": 10139,
+  "dim_date": 1827,
+  "dim_hts": 143,
+  "dim_country": 11,
+  "dim_part": 510,
+  "fact_entry_line": 50009,
+  "fact_tariff_line": 86064,
+  "fact_refund": 3808,
+  "dim_recovery_path": 8
+ },
+ "entered_value": 1045143340.0,
+ "total_duty": 190496458.2,
+ "ieepa_duty": 79209927.04,
+ "s301_duty": 65735464.97,
+ "base_duty": 45551066.19,
+ "tariff_duty": 190496458.2,
+ "refund_by_path": {
+  "CAPE_AFTER_PROTEST_WITHDRAWAL": 193193.9,
+  "CAPE_PHASE_1": 13931117.83,
+  "CAPE_PHASE_1_RECENT_LIQ": 16169090.65,
+  "CAPE_PHASE_3_CIT_PLAINTIFF": 22088386.51,
+  "CIT_LITIGATION": 16346141.35,
+  "PROTEST": 9976673.65,
+  "REVIEW_OUTSIDE_WINDOW": 505323.15
+ },
+ "refund_by_importer": {
+  "IMP-A": 24935804.18,
+  "IMP-B": 36292298.93,
+  "IMP-C": 17981823.93
+ },
+ "refund_entries": 3808
+}

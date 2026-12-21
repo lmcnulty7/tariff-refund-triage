@@ -1,0 +1,158 @@
+"""Streamlit page: supporting analysis. Tabs for data quality, drawback, USMCA and the scenario model."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from datetime import date  # noqa: E402
+
+import plotly.express as px  # noqa: E402
+import streamlit as st  # noqa: E402
+import yaml  # noqa: E402
+
+from analytics import scenario  # noqa: E402
+from common.paths import CONFIG  # noqa: E402
+from ui import (  # noqa: E402
+    CHECK_PHRASES,
+    IMPORTER_NAMES,
+    SERIES,
+    banner,
+    csv,
+    importer_filter,
+    metrics,
+    q,
+    require_warehouse,
+    usd,
+)
+
+require_warehouse()
+tx = metrics()["text"]
+st.title("Supporting analysis")
+banner()
+dq_tab, db_tab, fta_tab, sc_tab = st.tabs(["Data quality", "Drawback", "USMCA", "Scenario model"])
+
+with dq_tab:
+    st.markdown(f"**{tx['trust_sentence']}** Each check is scored against the generator's log of planted defects. "
+                "Misses are deliberate hard cases: undervaluation inside the 2 percent tolerance, and re-keyed "
+                "part numbers.")
+    sc = csv("dq_scorecard.csv")
+    st.dataframe(sc.assign(check=sc.check_id.map(CHECK_PHRASES))[
+                     ["check", "flagged", "injected", "true_positives", "precision", "recall"]],
+                 hide_index=True, width="stretch",
+                 column_config={"check": "Check", "flagged": "Flagged", "injected": "Planted",
+                                "true_positives": "Caught",
+                                "precision": st.column_config.ProgressColumn("Precision", min_value=0, max_value=1,
+                                                                             format="%.3f"),
+                                "recall": st.column_config.ProgressColumn("Recall", min_value=0, max_value=1,
+                                                                          format="%.3f")})
+    st.subheader("Exception drill-down")
+    exc = importer_filter(q("SELECT * FROM marts.dq_exceptions ORDER BY check_id, entry_number, line_number"),
+                          "dq_imp")
+    check = st.selectbox("Check", sorted(exc.check_id.unique()), format_func=lambda c: CHECK_PHRASES.get(c, c))
+    e = exc[exc.check_id == check]
+    st.metric("Exceptions", f"{len(e):,}", border=True,
+              help=f"{usd(e.duty_at_stake.fillna(0).sum())} of duty at stake on these lines")
+    st.dataframe(e.assign(importer=e.importer_id.map(IMPORTER_NAMES))[
+                     ["importer", "entry_number", "line_number", "part_number", "detail", "duty_at_stake"]],
+                 hide_index=True, width="stretch",
+                 column_config={"importer": "Importer", "entry_number": "Entry", "line_number": "Line",
+                                "part_number": "Part", "detail": "What was found",
+                                "duty_at_stake": st.column_config.NumberColumn("Duty at stake", format="dollar")})
+    if check == "V10_NEAR_DUP_PART":
+        st.markdown("**Near-duplicate part pairs (rapidfuzz)**")
+        st.dataframe(q("SELECT * FROM marts.dq_near_dup_pairs").drop(columns=["importer_id"]), hide_index=True,
+                     width="stretch")
+
+with db_tab:
+    st.markdown("**Substitution drawback screen (19 U.S.C. 1313(j)(2)).** Exports matched to imports of the same "
+                "8-digit HTS within 5 years, 99% of designated duty. IEEPA duty is excluded because it is recovered "
+                "through the refund routes.")
+    st.warning(tx["drawback_caveat"])
+    s = csv("drawback_summary.csv")
+    st.dataframe(s.assign(importer=s.importer_id.map(IMPORTER_NAMES))[
+                     ["importer", "exports_matched", "exports_total", "designated_import_lines", "designated_duty",
+                      "estimated_drawback", "ieepa_excluded"]],
+                 hide_index=True, width="stretch",
+                 column_config={"importer": "Importer", "exports_matched": "Exports matched",
+                                "exports_total": "Exports", "designated_import_lines": "Import lines designated",
+                                "designated_duty": st.column_config.NumberColumn("Designated duty", format="dollar"),
+                                "estimated_drawback": st.column_config.NumberColumn("Estimated drawback",
+                                                                                    format="dollar"),
+                                "ieepa_excluded": st.column_config.NumberColumn("IEEPA duty excluded",
+                                                                                format="dollar")})
+    m = importer_filter(csv("drawback_matches.csv"), "db_imp")
+    top = m.groupby("match_key", as_index=False).estimated_drawback.sum().nlargest(15, "estimated_drawback")
+    top["match_key"] = top.match_key.astype(str)
+    fig = px.bar(top, x="estimated_drawback", y="match_key", orientation="h",
+                 labels={"estimated_drawback": "Estimated drawback (USD)", "match_key": "HTS match key"},
+                 title="Largest drawback opportunities by HTS match key", color_discrete_sequence=[SERIES[0]])
+    fig.update_layout(height=420, yaxis={"autorange": "reversed", "type": "category"}, xaxis_tickformat="$~s",
+                      barcornerradius=4)
+    st.plotly_chart(fig, width="stretch")
+
+with fta_tab:
+    st.markdown(f"**{tx['fta_overpaid']} of duty overpaid, {tx['fta_recoverable']} still claimable.** "
+                "USMCA-eligible Canadian and Mexican lines filed without the preference claim. Base duty is "
+                "recoverable through a post-importation claim within 1 year of importation (19 CFR 182.31).")
+    s = csv("fta_summary.csv")
+    st.dataframe(s.assign(importer=s.importer_id.map(IMPORTER_NAMES))[
+                     ["importer", "utilization_rate", "missed_lines", "missed_value", "base_duty_overpaid",
+                      "base_duty_recoverable", "ieepa_duty_on_missed"]],
+                 hide_index=True, width="stretch",
+                 column_config={"importer": "Importer",
+                                "utilization_rate": st.column_config.NumberColumn("Utilization", format="percent"),
+                                "missed_lines": "Missed lines",
+                                "missed_value": st.column_config.NumberColumn("Missed value", format="dollar"),
+                                "base_duty_overpaid": st.column_config.NumberColumn("Duty overpaid", format="dollar"),
+                                "base_duty_recoverable": st.column_config.NumberColumn("Still claimable",
+                                                                                       format="dollar"),
+                                "ieepa_duty_on_missed": st.column_config.NumberColumn("IEEPA duty on these lines",
+                                                                                      format="dollar")})
+    m = importer_filter(csv("fta_missed_claims.csv"), "fta_imp")
+    if st.toggle("Only lines still inside the claim window", value=True):
+        m = m[m.claim_window_open]
+    st.dataframe(m.assign(importer=m.importer_id.map(IMPORTER_NAMES))[
+                     ["importer", "entry_number", "line_number", "entry_date", "part_number", "hts10",
+                      "country_of_origin", "entered_value", "base_duty", "ieepa_duty", "claim_deadline"]],
+                 hide_index=True, width="stretch")
+
+with sc_tab:
+    st.markdown("Landed cost (entered value + base duty + Section 301 + allocated MPF) on the scenario window in "
+                "`config/analytics.yaml`, against a what-if additional ad valorem rate.")
+    lines = q("SELECT * FROM marts.fct_entry_line")
+    entries = q("SELECT * FROM marts.fct_entry")
+    win = yaml.safe_load((CONFIG / "analytics.yaml").read_text())["scenario"]
+    base = scenario.base_frame(lines, entries, date.fromisoformat(win["window_start"]),
+                               date.fromisoformat(win["window_end"]))
+    c = st.columns(4, vertical_alignment="bottom")
+    rate = c[0].number_input("Additional rate (%)", 0.0, 200.0, 15.0, 1.0)
+    countries = c[1].multiselect("Countries (empty = all)", sorted(base.country_of_origin.unique()))
+    chapters = c[2].multiselect("HTS chapters (empty = all)", sorted(base.hts_chapter.unique()))
+    exempt = c[3].toggle("Exempt USMCA-claimed lines", value=True)
+    spec = {"name": "custom", "add_rate_pct": rate, "countries": countries or "ALL", "chapters": chapters or "ALL",
+            "exempt_usmca_claimed": exempt}
+    x = scenario.apply(base, spec)
+    by = scenario.summarize(x, ["importer_id"])
+    by["importer"] = by.importer_id.map(IMPORTER_NAMES)
+    with st.container(horizontal=True):
+        st.metric("Baseline landed cost", usd(by.baseline_landed.sum()), border=True)
+        st.metric("Added duty", usd(by.scenario_added_duty.sum()), border=True)
+        st.metric("Change", f"{100 * (by.scenario_landed.sum() / by.baseline_landed.sum() - 1):.1f}%", border=True)
+    fig = px.bar(by, x="importer", y="landed_cost_change_pct", color_discrete_sequence=[SERIES[0]],
+                 labels={"landed_cost_change_pct": "Landed cost change (%)", "importer": ""},
+                 title="Landed cost change by importer")
+    fig.update_layout(height=340, barcornerradius=4)
+    st.plotly_chart(fig, width="stretch")
+    st.markdown("**Preset scenarios**")
+    p = csv("scenario_by_importer.csv")
+    st.dataframe(p.assign(importer=p.importer_id.map(IMPORTER_NAMES))[
+                     ["scenario", "importer", "baseline_landed", "scenario_added_duty", "landed_cost_change_pct"]],
+                 hide_index=True, width="stretch",
+                 column_config={"scenario": "Scenario", "importer": "Importer",
+                                "baseline_landed": st.column_config.NumberColumn("Baseline landed", format="dollar"),
+                                "scenario_added_duty": st.column_config.NumberColumn("Added duty", format="dollar"),
+                                "landed_cost_change_pct": st.column_config.NumberColumn("Change (%)",
+                                                                                        format="%.1f")})
