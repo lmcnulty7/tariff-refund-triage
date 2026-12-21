@@ -466,6 +466,14 @@ def generate(seed: int | None = None, target_lines: int | None = None) -> dict[s
         more = build_exports(cfg, seg_rng, eh, el.iloc[n_lines_seg1:], pm, as_of, id_offset=len(exports))
         exports = pd.concat([exports, more], ignore_index=True)
         break
+    # Lot reference: a share of shipments lost it (the ERP did not keep the receipt lot). Drawn from a fourth
+    # stream, after everything else, so no earlier value moves (D090). Blank means direct identification of the
+    # import cannot be shown from the extract.
+    rng_lot = random.Random(seed + cfg["export_lot"]["seed_offset"])
+    lost = [rng_lot.random() < cfg["export_lot"]["missing_rate"] for _ in range(len(exports))]
+    exports["lot_line_number"] = exports.lot_line_number.astype("Int64")
+    exports.loc[lost, "lot_entry_number"] = None
+    exports.loc[lost, "lot_line_number"] = pd.NA
     inv = pd.DataFrame(invoices)
     # twin_of is generator ground truth (kept in defect_log), not something an ERP would hold
     pm_out = pm.drop(columns=["popularity", "twin_of"])
@@ -504,9 +512,11 @@ def build_exports(cfg, rng, eh, el, pm, as_of, id_offset: int = 0) -> pd.DataFra
                     weighted(rng, imp["export_destinations"]), "quantity": qty, "unit_value": unit_value,
                 "export_value": round(qty * unit_value, 2),
                 "itn": f"X{d:%Y%m%d}{rng.randint(0, 999999):06d}",
+                # the receipt lot the shipment was picked from: the import line itself (no draw needed)
+                "lot_entry_number": x.entry_number, "lot_line_number": int(x.line_number),
             })
     cols = ["export_id", "importer_id", "export_date", "part_number", "schedule_b", "destination_country",
-            "quantity", "unit_value", "export_value", "itn"]
+            "quantity", "unit_value", "export_value", "itn", "lot_entry_number", "lot_line_number"]
     return pd.DataFrame(rows, columns=cols).sort_values(["importer_id", "export_date"]).reset_index(drop=True)
 
 

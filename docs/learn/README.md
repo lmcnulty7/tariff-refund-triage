@@ -13,7 +13,8 @@ Study material for explaining every part of this project. **All entry-level data
 | [06_deliverables_and_handoff.md](06_deliverables_and_handoff.md) | report, app, rendered docs, Power BI, Alteryx, Power Automate, C# LINQ check, Azure deployment (Azure SQL, ADF) |
 | [08_tariff_stack.md](08_tariff_stack.md) | The 2026 duty stack: rules file, engine, product scope from CBP's lists, segments in the generator, four checks, scenario baseline |
 | [09_corrections.md](09_corrections.md) | The correction router: duty impact by re-pricing, the PSC window, tool by direction and entry state, owners, brokers |
-| [review_questions.md](review_questions.md) | 66 review questions with short answers |
+| [10_drawback_workbench.md](10_drawback_workbench.md) | The drawback claim ledger: provision and method, per-unit averaging and the lesser-of limit, Canada and Mexico, the no-split rule, proof gaps |
+| [review_questions.md](review_questions.md) | 69 review questions with short answers |
 | [sql_katas.md](sql_katas.md) | 15 SQL exercises on the warehouse with tested solutions |
 
 Suggested order: overview, then 05 (the headline use case), then 02 to 04, then the drill. Do the katas with the warehouse open. Background reading on the customs side is in [../domain/README.md](../domain/README.md).

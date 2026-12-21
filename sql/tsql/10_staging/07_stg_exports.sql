@@ -17,6 +17,8 @@ FROM (
     CAST(quantity AS BIGINT) AS quantity,
     CAST(unit_value AS NUMERIC(18, 4)) AS unit_value,
     CAST(export_value AS NUMERIC(18, 2)) AS export_value,
-    itn AS itn
+    itn AS itn,
+    lot_entry_number /* import line the shipment was picked from; */ AS lot_entry_number,
+    CAST(lot_line_number AS INTEGER) AS lot_line_number /* NULL when the ERP did not keep it */
   FROM raw.exports
 ) AS temp;

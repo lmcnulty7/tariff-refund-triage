@@ -100,7 +100,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     out["trust_sentence"] = (f"{out['checks']} automated checks caught {out['pooled_recall']} of planted filing errors "
                              f"with {out['pooled_precision']} precision.")
     out["also_found_sentence"] = (
-        f"Also found: an estimated {out['drawback']} of duty drawback on goods re-exported outside North America, "
+        f"Also found: {out['drawback']} of duty drawback claimable on re-exported goods, "
         f"and {out['fta_overpaid']} of duty overpaid on USMCA-eligible goods filed without the claim "
         f"({out['fta_recoverable']} still claimable).")
     out["also_found_sentence"] = out["also_found_sentence"]
@@ -126,7 +126,6 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     fb_days = (pd.to_datetime(fbk.fallback_deadline_date) - pd.Timestamp(out["as_of"])).dt.days
     out["class_fallback_90d_duty"] = usd(fbk[fb_days.between(0, 90)].ieepa_duty.sum())
     out["class_fallback_90d_entries"] = f"{int(fb_days.between(0, 90).sum()):,}"
-    analytics_cfg = yaml.safe_load((CONFIG / "analytics.yaml").read_text())
     # the 2026 duty stack (config/tariff_stack.yaml): duty by program and what the four stacking checks found
     dp = a["duty_by_program"]
     labels = {"SECTION_122": "Section 122 surcharge (2026-02-24 to 2026-07-23)",
@@ -191,14 +190,69 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
          "|---|---:|---:|---:|---:|---:|"]
         + [f"| {r['broker_name']} | {r['candidates']:,} | {r['psc_lines']:,} | {usd(r['overpaid'])} | "
            f"{usd(r['underpaid'])} | {r['due_30d']:,} |" for r in c["by_broker"]])
-    out["drawback_note"] = " ".join(analytics_cfg["drawback"]["method_note"].split())
-    out["drawback_all_exports"] = usd(h["drawback_if_all_exports_counted"])
-    out["drawback_usmca_exports"] = f"{h['drawback_exports_to_usmca']:,}"
-    out["drawback_exports_total"] = f"{h['drawback_exports_total']:,}"
+    # drawback claim ledger (config/drawback_rules.yaml): what is claimable, by which method, and what stands in the way
+    d = a["drawback"]
+    drules = yaml.safe_load((CONFIG / "drawback_rules.yaml").read_text())
+
+    def signed(x):
+        return ("+" if x > 0 else "-" if x < 0 else "") + usd(abs(x))
+
+    out["drawback_note"] = " ".join(drules["method_note"].split())
+    out["dbk_limits_note"] = " ".join(drules["limits_note"].split())
+    out.update({
+        "dbk_substitution": usd(d["substitution"]), "dbk_direct": usd(d["direct"]),
+        "dbk_needs_records": usd(d["needs_records"]), "dbk_held_back": usd(d["held_back_by_limit"]),
+        "dbk_first_estimate": usd(d["first_published_estimate"]),
+        "dbk_limit_binds_share": pct(d["limit_binds_designations"] / max(d["substitution_designations"], 1)),
+        "dbk_exports_total": f"{d['exports_total']:,}", "dbk_exports_usmca": f"{d['exports_usmca']:,}",
+        "dbk_exports_other": f"{d['exports_other']:,}", "dbk_exports_usmca_with_lot": f"{d['exports_usmca_with_lot']:,}",
+        "dbk_exports_usmca_no_lot": f"{d['exports_usmca_no_lot']:,}",
+        "dbk_lot_without_duty": f"{d['exports_lot_without_duty']:,}",
+        "dbk_lines_designated": f"{d['import_lines_designated']:,}", "dbk_entries_designated": f"{d['entries_designated']:,}",
+        "dbk_cape_first_entries": f"{d['cape_first_entries']:,}", "dbk_cape_first": usd(d["cape_first_drawback"]),
+        "dbk_open_corr_rows": f"{d['open_correction_designations']:,}", "dbk_open_corr": usd(d["open_correction_drawback"]),
+        "dbk_ieepa_excluded": usd(d["ieepa_excluded"]), "dbk_s232_excluded": usd(d["s232_excluded"]),
+        "dbk_earliest_deadline": d["earliest_claim_deadline"],
+    })
+    out["dbk_headline_sentence"] = (
+        f"{out['drawback']} of duty drawback is claimable on re-exported goods: {out['dbk_substitution']} by "
+        f"substitution on exports outside Canada and Mexico and {out['dbk_direct']} by direct identification of "
+        f"lot-traced shipments to Canada and Mexico. Another {out['dbk_needs_records']} needs inventory records first.")
+    short = ["", "the lesser-of limit", "designating by recoverable duty instead of duty paid", "the no-split rule",
+             "direct identification of lot-traced shipments to Canada and Mexico"]
+    moves = [f"{short[i]} {'adds' if r['change'] >= 0 else 'takes off'} {usd(abs(r['change']))}"
+             for i, r in enumerate(d["bridge"]) if i]
     out["drawback_bridge_sentence"] = (
-        f"Counting every export would give {out['drawback_all_exports']}; leaving out the "
-        f"{out['drawback_usmca_exports']} of {out['drawback_exports_total']} export shipments that went to Canada "
-        f"or Mexico gives {out['drawback']}.")
+        f"The first published estimate was {out['dbk_first_estimate']}: {', '.join(moves[:-1])}, and {moves[-1]}, "
+        f"which gives {out['drawback']}.")
+    out["dbk_bridge_table"] = "\n".join(
+        ["| Step | Claimable drawback | Change |", "|---|---:|---:|"]
+        + [f"| {r['step']} | {usd(r['claimable_drawback'], 2)} | {signed(r['change']) if i else ''} |"
+           for i, r in enumerate(d["bridge"])])
+    out["dbk_orders_table"] = "\n".join(
+        ["| Designation choice | Claimable | By substitution | By direct identification |", "|---|---:|---:|---:|"]
+        + [f"| {r['choice']} | {usd(r['claimable_drawback'])} | {usd(r['substitution'])} | {usd(r['direct_identification'])} |"
+           for r in d["orders"]])
+    prog: dict = {}
+    for r in d["by_program"]:
+        key = "needs" if r["claim_status"] == "NEEDS_RECORDS" else r["method"]
+        prog.setdefault(r["program"], {}).setdefault(key, 0.0)
+        prog[r["program"]][key] += r["estimated_drawback"]
+    out["dbk_program_table"] = "\n".join(
+        ["| Duty program | Substitution | Direct identification | Needs inventory records |", "|---|---:|---:|---:|"]
+        + [f"| {name} | {usd(v.get('SUBSTITUTION', 0))} | {usd(v.get('DIRECT_IDENTIFICATION', 0))} | {usd(v.get('needs', 0))} |"
+           for name, v in sorted(prog.items(), key=lambda kv: -sum(kv[1].values()))])
+    out["dbk_gaps_table"] = "\n".join(
+        ["| Proof gap | Designations | Shipments | Drawback affected | What to do |", "|---|---:|---:|---:|---|"]
+        + [f"| {r['gap_label']} | {r['designations']:,} | {r['exports']:,} | {usd(r['estimated_drawback'])} | {r['what_to_do']} |"
+           for r in sorted(d["gaps"], key=lambda r: -r["estimated_drawback"])])
+    out["dbk_gaps_sentence"] = (
+        f"{out['dbk_cape_first']} of it sits on {out['dbk_cape_first_entries']} entries that still have an IEEPA "
+        f"refund to claim, which CBP wants filed in CAPE first, and {out['dbk_open_corr']} on lines with an open "
+        f"correction.")
+    out["dbk_calendar_sentence"] = (
+        f"No claim deadline falls before {out['dbk_earliest_deadline']}: the data starts in {out['data_start']} and a "
+        f"claim may be filed up to five years after import.")
     for k, label in ROUTE_KEYS:
         out[f"route_{k}_duty"] = usd(g.get(label, {}).get("duty", 0))
         out[f"route_{k}_entries"] = f"{g.get(label, {}).get('entries', 0):,}"
@@ -270,13 +324,18 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
             sub = e[e.importer_id == imp]
             out[f"imp{imp[-1].lower()}_{cid}_count"] = f"{len(sub):,}"
             out[f"imp{imp[-1].lower()}_{cid}_usd"] = usd(sub.duty_at_stake.fillna(0).sum())
-    for r in a["drawback_summary"]:
+    for r in a["drawback"]["by_importer"]:
         k = r["importer_id"][-1].lower()
-        out[f"imp{k}_drawback"] = usd(r["estimated_drawback"])
+        out[f"imp{k}_drawback"] = usd(r["claimable"])
+        out[f"imp{k}_dbk_substitution"] = usd(r["substitution"])
+        out[f"imp{k}_dbk_direct"] = usd(r["direct"])
+        out[f"imp{k}_dbk_needs_records"] = usd(r["needs_records"])
+        out[f"imp{k}_dbk_held_back"] = usd(r["held_back_by_limit"])
         out[f"imp{k}_drawback_ieepa_excluded"] = usd(r["ieepa_excluded"])
-        out[f"imp{k}_exports_matched"] = f"{int(r['exports_matched']):,}"
-        out[f"imp{k}_drawback_usmca_exports"] = f"{int(r['exports_to_usmca_excluded']):,}"
-        out[f"imp{k}_drawback_all_exports"] = usd(r["estimate_if_all_exports_counted"])
+        out[f"imp{k}_dbk_cape_first_entries"] = f"{r['cape_first_entries']:,}"
+        out[f"imp{k}_dbk_cape_first"] = usd(r["cape_first_drawback"])
+        out[f"imp{k}_dbk_exports_usmca"] = f"{r['exports_usmca']:,}"
+        out[f"imp{k}_dbk_exports_usmca_no_lot"] = f"{r['exports_usmca_no_lot']:,}"
     for r in a["fta_summary"]:
         k = r["importer_id"][-1].lower()
         out[f"imp{k}_fta_util"] = pct(r["utilization_rate"], 1)

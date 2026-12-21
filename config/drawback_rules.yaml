@@ -1,0 +1,172 @@
+# Duty drawback rules used by src/analytics/drawback.py.
+# Every rule was read on 2026-12-20 from the page named in source_url; copies are in data/raw/drawback/.
+# Eligibility by tariff program is not here: it is the drawback_eligible flag of each program in
+# config/tariff_stack.yaml, so one file answers "which duty comes back" for every analysis.
+as_read_date: "2026-12-20"
+
+provision:
+  id: UNUSED_MERCHANDISE
+  label: "Unused merchandise drawback, 19 U.S.C. 1313(j)"
+  rule: >-
+    Imported duty-paid merchandise, or merchandise substituted for it, that is exported or destroyed under
+    customs supervision without being used in the United States.
+  source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+  confidence: high
+  not_modeled: >-
+    Manufacturing drawback (1313(a), (b)) needs a bill of materials and rejected merchandise drawback (1313(c))
+    needs return records; the data has neither.
+
+refund_share: 0.99
+refund_share_rule: "99 percent of the duties, taxes, and fees eligible for drawback (19 U.S.C. 1313(l)(2)(B); 19 CFR 190.51(b)(1))."
+refund_share_source_url: "https://www.law.cornell.edu/cfr/text/19/190.51"
+refund_share_confidence: high
+
+windows:
+  export_within_years_of_import: 5
+  export_rule: "Exported before the close of the 5-year period beginning on the date of importation (1313(j)(1)(A), (j)(2)(B))."
+  claim_within_years_of_import: 5
+  claim_rule: "Drawback entry filed not later than 5 years after the date the merchandise was imported (1313(r)(1); 19 CFR 190.51(e)(1))."
+  source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+  confidence: high
+
+methods:
+  DIRECT_IDENTIFICATION:
+    label: "Direct identification"
+    statute: "19 U.S.C. 1313(j)(1)"
+    amount: duty_paid_on_the_units
+    amount_rule: >-
+      The duties paid for that unit of the designated imported merchandise: the amount actually tendered on
+      the unit, or the amount attributable to it under an approved accounting method (19 CFR 190.51(b)(1)(i)).
+      Not more than 99 percent of the duties paid on the imported merchandise (19 CFR 190.31(a)).
+    source_url: "https://www.law.cornell.edu/cfr/text/19/190.31"
+    confidence: high
+    identification:
+      by_lot: "Units that can be specifically identified must be specifically identified (19 CFR 190.14(b)(2))."
+      accounting_method: FIFO
+      accounting_method_rule: >-
+        Fungible lots in one inventory may be identified by first-in first-out, last-in first-out, low-to-high
+        or average (19 CFR 190.14(c)), with all receipts and withdrawals recorded (190.14(b)(3)) and the method
+        used exclusively for at least one year (190.14(b)(5)).
+      source_url: "https://www.law.cornell.edu/cfr/text/19/190.14"
+      confidence: high
+    usmca:
+      treatment: full_drawback_same_condition
+      rule: >-
+        A good exported to Canada or Mexico in the same condition as imported is eligible under 1313(j)(1)
+        without regard to the USMCA limit on drawback (19 CFR 182.45(b)); such goods are outside the definition
+        of a good subject to USMCA drawback (19 U.S.C. 4534(a)(2)). Testing, cleaning, repacking, sorting,
+        marking and inspecting do not change the condition.
+      source_url: "https://www.law.cornell.edu/cfr/text/19/182.45"
+      confidence: high
+      assumption: "A shipment of the same part number is treated as exported in the same condition."
+  SUBSTITUTION:
+    label: "Substitution"
+    statute: "19 U.S.C. 1313(j)(2)"
+    matching_level: hts8
+    matching_rule: >-
+      Same 8-digit HTS subheading (1313(j)(2)(A)); the 10-digit statistical number when the 8-digit article
+      description begins with "other" (1313(j)(5)). The first 8 digits of the Schedule B number may be used
+      (1313(j)(6)).
+    amount: lesser_of
+    amount_rule: >-
+      Not more than 99 percent of the lesser of (i) the duties paid with respect to the imported merchandise and
+      (ii) the duties that would apply to the exported article if it were imported (19 CFR 190.32(b)(1)). The
+      eligible amount is found by per unit averaging: equal apportionment of the line's duty to each unit on
+      the entry summary line (19 CFR 190.2, 190.32(a)).
+    source_url: "https://www.law.cornell.edu/cfr/text/19/190.32"
+    confidence: high
+    exported_article_duty:
+      method: import_rate_on_export_value
+      rule: >-
+        The regulation does not say which rate and value give amount (ii). CBP's drawback trade remedies FAQ
+        (last modified 2025-03-07) calls it the lesser of value rule: "the amount will be limited by the value
+        of the substituted merchandise when it is lower than the value of the imported merchandise". Applied
+        here as the import line's eligible duty rate times the export's unit value.
+      source_url: "https://www.cbp.gov/trade/automated/news/drawback/drawback-trade-remedies-frequently-asked-questions"
+      confidence: medium
+    not_an_exportation_to: [CA, MX]
+    usmca_rule: >-
+      Exporting merchandise that is fungible with and substituted for imported merchandise to a USMCA country
+      "shall not constitute an exportation" for 1313(j)(2) (19 U.S.C. 1313(j)(4)(A)).
+    usmca_source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+    usmca_confidence: high
+    designation_order: recoverable
+    designation_note: >-
+      The claimant selects the designated import. Default here: the line with the highest recoverable duty per
+      unit for the export; among equals the line with the least duty paid. No primary source names a standard
+      practice, so the choice is compared with earliest expiry first.
+
+no_split:
+  rule: >-
+    A single line on an entry summary may not be split between direct identification and substitution claims;
+    the first complete claim accepted establishes the designation for any remaining merchandise on the line
+    (19 CFR 190.51(a)(3)).
+  source_url: "https://www.law.cornell.edu/cfr/text/19/190.51"
+  confidence: high
+
+before_filing:
+  - id: NOTICE_OF_INTENT
+    label: "Notice of intent to export"
+    rule: >-
+      CBP Form 7553 at least 5 working days before the intended export, unless CBP approves another period or
+      the claimant holds a waiver of prior notice (19 CFR 190.35(a)). A waiver works prospectively only
+      (19 CFR 190.91(c)(2)).
+    source_url: "https://www.law.cornell.edu/cfr/text/19/190.35"
+    confidence: high
+  - id: ONE_TIME_WAIVER
+    label: "Past exports made without notice"
+    rule: >-
+      Merchandise exported without the notice may still be eligible on a written application to the drawback
+      office; the procedure may be used only once unless good cause is shown (19 CFR 190.36(a)).
+    source_url: "https://www.law.cornell.edu/cfr/text/19/190.36"
+    confidence: high
+  - id: ACCELERATED_PAYMENT
+    label: "Accelerated payment"
+    rule: >-
+      Payment of estimated drawback before the drawback entry liquidates, with a bond sufficient to cover the
+      estimated drawback claimed during the bond term (19 CFR 190.92(a), (d)).
+    source_url: "https://www.law.cornell.edu/cfr/text/19/190.92"
+    confidence: high
+  - id: POSSESSION
+    label: "Possession of the substituted goods"
+    rule: >-
+      Before export the substituted merchandise must be unused in the United States and in the possession or
+      under the operational control of the claimant (19 U.S.C. 1313(j)(2)(C)).
+    source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
+    confidence: high
+
+sequencing:
+  cape_before_drawback:
+    rule: >-
+      CAPE does not accept an entry summary associated with a drawback entry, and CBP asks filers to submit
+      the CAPE declaration for entries with IEEPA refunds due before filing a drawback claim (CSMS 68340863).
+    source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/412cc7f"
+    confidence: high
+
+proof_gaps:
+  LOT_REFERENCE_MISSING:
+    label: "Lot reference missing"
+    what_to_do: >-
+      Show the import by inventory records under a 19 CFR 190.14 accounting method (all receipts and
+      withdrawals), or recover the receipt lot from warehouse records.
+  OPEN_CORRECTION:
+    label: "Import line has an open correction"
+    what_to_do: "Settle the correction first; the duty paid on the line, and so the claim, may change."
+  CAPE_FIRST:
+    label: "IEEPA refund to claim first"
+    what_to_do: "File the CAPE declaration for the entry before designating it on a drawback claim."
+
+# Quoted by the README, the report and the app, so a rule change is an edit here and a rerun.
+method_note: >-
+  Unused merchandise drawback (19 U.S.C. 1313(j)), 99% of eligible duty. Exports outside Canada and Mexico are
+  claimed by substitution on the 8-digit HTS, limited to the lesser of the duty paid on the import (averaged
+  per unit over the entry line) and the duty the exported article would pay if imported. Exports to Canada and
+  Mexico cannot be claimed by substitution (19 U.S.C. 1313(j)(4)(A)); they are claimed by direct identification
+  of the import lot, in full when exported in the same condition (19 CFR 182.45(b)). Shipments with no lot
+  reference are sized by first-in first-out and kept out of the claimable figure. IEEPA and Section 232 duty
+  are excluded.
+limits_note: >-
+  The same part number exported is taken to mean unused and in the same condition; entry date stands in for
+  the date of importation; merchandise processing fee and taxes are left out; the exported-article side of the
+  limit follows the wording of CBP's FAQ (medium confidence); first-in first-out sizing has no domestic
+  withdrawals to work with; manufacturing drawback and claim history are not modeled.

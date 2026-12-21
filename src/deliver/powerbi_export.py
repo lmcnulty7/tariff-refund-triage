@@ -41,13 +41,18 @@ QUERIES = {
                           line_number, importer_id, broker_id, check_id, issue, field, value_filed, corrected_value,
                           duty_impact, direction, tool, tool_label, owner, deadline_date, days_remaining,
                           deadline_bucket FROM marts.correction_candidates""",
+    "fact_drawback": """SELECT export_id, entry_number || '|' || CAST(line_number AS VARCHAR) AS line_key, entry_number,
+                        line_number, importer_id, export_date, destination_country, provision, method, claim_status,
+                        designated_qty, duty_per_unit, exported_article_duty_per_unit, recoverable_per_unit,
+                        limited_by, designated_duty, estimated_drawback, held_back_by_limit, claim_deadline_date,
+                        cape_first, open_correction FROM marts.drawback_matches""",
     "fact_refund": """SELECT entry_number, importer_id, entry_date, path_id, route, deadline_date, days_remaining,
                       deadline_bucket, ieepa_duty, entered_value, dq_review_flags, issue, fallback_route,
                       fallback_deadline_date FROM marts.refund_triage""",
 }
 
 
-ORDER = {'dim_importer': 'importer_id', 'dim_entry': 'entry_number', 'dim_date': 'date_key', 'dim_hts': 'hts_number', 'dim_country': 'country_code', 'dim_part': 'part_key', 'fact_entry_line': 'line_key', 'fact_tariff_line': 'line_key, tariff_seq', 'fact_refund': 'entry_number', 'dim_broker': 'broker_id', 'fact_correction': 'line_key, check_id'}
+ORDER = {'dim_importer': 'importer_id', 'dim_entry': 'entry_number', 'dim_date': 'date_key', 'dim_hts': 'hts_number', 'dim_country': 'country_code', 'dim_part': 'part_key', 'fact_entry_line': 'line_key', 'fact_tariff_line': 'line_key, tariff_seq', 'fact_refund': 'entry_number', 'dim_broker': 'broker_id', 'fact_correction': 'line_key, check_id', 'fact_drawback': 'export_id, line_key'}
 
 
 def recovery_path_dim() -> pd.DataFrame:

@@ -15,14 +15,16 @@ import json
 import duckdb
 import pandas as pd
 import plotly.graph_objects as go
+import yaml
 
-from common.labels import CHECK_PHRASES, IMPORTER_NAMES, PROGRAM_LABELS, ROUTE_ORDER
-from common.paths import OUTPUTS, REPORTS, WAREHOUSE
+from common.labels import CHECK_PHRASES, DRAWBACK_METHODS, IMPORTER_NAMES, PROGRAM_LABELS, ROUTE_ORDER
+from common.paths import CONFIG, OUTPUTS, REPORTS, WAREHOUSE
 from deliver.charts import GRID, ROUTE_COLORS, SERIES, SERIES_DARK, SURFACE, chart_deadlines, style
 from deliver.metrics import build, usd
 
 SUMMARY_FILE, FULL_FILE = "ieepa_refund_triage_report.html", "full_report.html"
 CORRECTIONS_FILE = "corrections_report.html"
+DRAWBACK_FILE = "drawback_report.html"
 
 
 # ---------- formatting helpers ----------
@@ -141,6 +143,8 @@ rules are real and sourced.</p>
 <p class="headline" id="headline">{esc(tx['headline_sentence'])}</p>
 <p class="note" id="corrections-link" style="margin:0 0 12px"><a href="{CORRECTIONS_FILE}"><b>Corrections due</b></a>:
 {esc(tx['corr_headline_sentence'])}</p>
+<p class="note" id="drawback-link" style="margin:0 0 12px"><a href="{DRAWBACK_FILE}"><b>Drawback</b></a>:
+{esc(tx['dbk_headline_sentence'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['ieepa_total'])}</div><div class="l">recoverable IEEPA duty</div>
 <div class="s">{esc(tx['ieepa_entries'])} entries</div></div>
@@ -175,7 +179,7 @@ Synthetic data: the importers, entries, parts, invoices and exports are fictiona
 headings, rates and refund rules are real and sourced. Not legal advice; not affiliated with any firm.<br>
 <a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
 <a href="{FULL_FILE}">Full report (every chart and table)</a> &middot;
-<a href="{CORRECTIONS_FILE}">Corrections due</a>
+<a href="{CORRECTIONS_FILE}">Corrections due</a> &middot; <a href="{DRAWBACK_FILE}">Drawback</a>
 </footer>
 </main>"""
 
@@ -313,15 +317,14 @@ def full_page(m: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
     exc = m["validation"]["exceptions_by_check"]
     exc_tbl = table(pd.DataFrame({"Check": [CHECK_PHRASES.get(k, k) for k in exc],
                                   "Exceptions": [f"{v:,}" for v in exc.values()]}), numeric=("Exceptions",))
-    db = pd.read_csv(OUTPUTS / "drawback_summary.csv")
+    db = pd.DataFrame(m["analytics"]["drawback"]["by_importer"])
     db_tbl = table(pd.DataFrame({
-        "Importer": db.importer_id.map(IMPORTER_NAMES), "Exports matched": db.exports_matched.map("{:,}".format),
-        "Exports to Canada or Mexico (left out)": db.exports_to_usmca_excluded.map("{:,}".format),
-        "If every export counted": db.estimate_if_all_exports_counted.map(usd),
-        "Designated duty": db.designated_duty.map(usd), "Estimated drawback": db.estimated_drawback.map(usd),
-        "IEEPA duty excluded": db.ieepa_excluded.map(usd)}),
-        numeric=("Exports matched", "Exports to Canada or Mexico (left out)", "If every export counted",
-                 "Designated duty", "Estimated drawback", "IEEPA duty excluded"))
+        "Importer": db.importer_id.map(IMPORTER_NAMES), "Export shipments": db.exports_total.map("{:,}".format),
+        "To Canada or Mexico": db.exports_usmca.map("{:,}".format), "Claimable": db.claimable.map(usd),
+        "By substitution": db.substitution.map(usd), "By direct identification": db.direct.map(usd),
+        "Needs inventory records": db.needs_records.map(usd), "IEEPA duty excluded": db.ieepa_excluded.map(usd)}),
+        numeric=("Export shipments", "To Canada or Mexico", "Claimable", "By substitution",
+                 "By direct identification", "Needs inventory records", "IEEPA duty excluded"))
     fta = pd.read_csv(OUTPUTS / "fta_summary.csv")
     fta_tbl = table(pd.DataFrame({
         "Importer": fta.importer_id.map(IMPORTER_NAMES), "Utilization": fta.utilization_rate.map("{:.1%}".format),
@@ -383,9 +386,9 @@ score alone would flag {esc(tx['fuzzy_only_pairs'])} pairs at {esc(tx['fuzzy_onl
 <div class="card">{d[4]}</div>
 <div class="card">{score_tbl}</div>
 <div class="card">{exc_tbl}</div>
-<h2>Duty drawback (substitution, 19 U.S.C. 1313(j)(2))</h2>
-<p>Exports to countries outside USMCA matched to imports of the same 8-digit HTS within five years; IEEPA duty
-excluded because it is recovered through the refund routes.</p>
+<h2>Duty drawback (unused merchandise, 19 U.S.C. 1313(j))</h2>
+<p>{esc(tx['dbk_headline_sentence'])} The claim ledger, the designation choices and the proof gaps are on the
+<a href="{DRAWBACK_FILE}">drawback page</a>.</p>
 <p id="drawback-note">{esc(tx['drawback_note'])} {esc(tx['drawback_bridge_sentence'])}</p>
 <div class="card">{db_tbl}</div>
 <h2>USMCA utilization</h2>
@@ -466,7 +469,8 @@ def corrections_page(m: dict, a: pd.DataFrame) -> str:
 <main>
 <header id="report-header">
 <p class="eyebrow">Portfolio project &middot; analysis date {esc(tx['as_of'])} &middot;
-<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{FULL_FILE}">full report</a></p>
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{DRAWBACK_FILE}">drawback</a> &middot;
+<a href="{FULL_FILE}">full report</a></p>
 <h1>Corrections due</h1>
 <p class="notice">All entry-level data is synthetic: three fictional importers and six fictional brokers. The
 correction rules (PSC window, protest, 19 U.S.C. 1520(d), prior disclosure) are real and sourced.</p>
@@ -526,6 +530,161 @@ sourced. Not legal advice; not affiliated with any firm.<br>
 </main>"""
 
 
+# ---------- drawback page ----------
+
+DRAWBACK_SERIES = [("SUBSTITUTION", "Substitution", SERIES[0]), ("DIRECT_IDENTIFICATION", "Direct identification", SERIES[2]),
+                   ("needs", "Direct identification, needs inventory records", "#a8a7a2")]
+
+
+def chart_drawback(rows: list[dict], height: int = 300) -> go.Figure:
+    """Refund by duty program, split by method; the needs-records rows are drawn apart from the claimable ones."""
+    d = pd.DataFrame(rows)
+    d["series"] = d.method.where(d.claim_status == "CLAIMABLE", "needs")
+    p = d.pivot_table(index="program", columns="series", values="estimated_drawback", aggfunc="sum").fillna(0)
+    p = p.loc[p.sum(axis=1).sort_values().index]          # horizontal bars: largest program on top
+    fig = go.Figure()
+    for key, label, color in DRAWBACK_SERIES:
+        if key in p.columns:
+            fig.add_bar(y=list(p.index), x=p[key], name=label, orientation="h", customdata=[usd(v) for v in p[key]],
+                        marker={"color": color, "line": {"color": SURFACE, "width": 2}},
+                        hovertemplate="%{y}<br>" + label + ": %{customdata}<extra></extra>")
+    fig.add_scatter(y=list(p.index), x=p.sum(axis=1), mode="text", text=[usd(v) for v in p.sum(axis=1)],
+                    textposition="middle right", showlegend=False, hoverinfo="skip", cliponaxis=False)
+    fig.update_layout(barmode="stack")
+    fig = style(fig, None, height, yfmt="")
+    fig.update_xaxes(tickformat="$~s", showgrid=True, gridcolor=GRID, range=[0, float(p.sum(axis=1).max()) * 1.3])
+    fig.update_yaxes(automargin=True, showgrid=False, ticksuffix="  ")
+    return fig
+
+
+def drawback_page(m: dict) -> str:
+    tx, d = m["text"], m["analytics"]["drawback"]
+    rules = yaml.safe_load((CONFIG / "drawback_rules.yaml").read_text())
+    chart = figure_divs([chart_drawback(d["by_program"])], "drawback-chart")[0]
+
+    def signed(v):
+        return ("+" if v > 0 else "-" if v < 0 else "") + usd(abs(v))
+
+    b = pd.DataFrame(d["bridge"])
+    bridge_tbl = table(pd.DataFrame({
+        "Step": b.step, "Claimable drawback": b.claimable_drawback.map(lambda v: usd(v, 2)),
+        "Change": [signed(v) if i else "" for i, v in enumerate(b.change)]}), numeric=("Claimable drawback", "Change"))
+    o = pd.DataFrame(d["orders"])
+    orders_tbl = table(pd.DataFrame({
+        "Designation choice": o.choice, "Claimable": o.claimable_drawback.map(usd),
+        "By substitution": o.substitution.map(usd), "By direct identification": o.direct_identification.map(usd),
+        "Import lines used": o.import_lines_designated.map("{:,}".format)}),
+        numeric=("Claimable", "By substitution", "By direct identification", "Import lines used"))
+    g = pd.DataFrame(d["gaps"]).sort_values("estimated_drawback", ascending=False)
+    gaps_tbl = table(pd.DataFrame({
+        "Proof gap": g.gap_label, "Designations": g.designations.map("{:,}".format),
+        "Shipments": g.exports.map("{:,}".format), "Import entries": g.entries.map("{:,}".format),
+        "Drawback affected": g.estimated_drawback.map(usd)}),
+        numeric=("Designations", "Shipments", "Import entries", "Drawback affected"))
+    gaps_todo = "".join(f"<li><b>{esc(r.gap_label)}.</b> {esc(r.what_to_do)}</li>" for r in g.itertuples())
+    c = pd.DataFrame(d["calendar"])
+    cal = c.pivot_table(index="deadline_year", columns="claim_status", values="estimated_drawback", aggfunc="sum").fillna(0)
+    cal_tbl = table(pd.DataFrame({
+        "Claim deadline year": [str(y) for y in cal.index],
+        "Claimable": [usd(v) for v in cal.get("CLAIMABLE", pd.Series(0, index=cal.index))],
+        "Needs inventory records": [usd(v) for v in cal.get("NEEDS_RECORDS", pd.Series(0, index=cal.index))]}),
+        numeric=("Claimable", "Needs inventory records"))
+    before = "".join(f"<li><b>{esc(r['label'])}.</b> {esc(' '.join(r['rule'].split()))}</li>" for r in rules["before_filing"])
+    led = pd.read_csv(OUTPUTS / "drawback_matches.csv")
+    top = led[led.claim_status == "CLAIMABLE"].nlargest(10, "estimated_drawback")
+    top_tbl = table(pd.DataFrame({
+        "Export, destination": top.export_id + ", " + top.destination_country,
+        "Import entry, line": top.entry_number + ", " + top.line_number.map(str),
+        "Method": top.method.map(DRAWBACK_METHODS), "Units": top.designated_qty.map("{:,.0f}".format),
+        "Duty paid per unit": top.duty_per_unit.map("${:,.2f}".format),
+        "Recoverable per unit": top.recoverable_per_unit.map("${:,.2f}".format),
+        "Limited by": top.limited_by, "Drawback": top.estimated_drawback.map(usd),
+        "Claim by": top.claim_deadline_date}),
+        numeric=("Units", "Duty paid per unit", "Recoverable per unit", "Drawback"))
+    return f"""
+<main>
+<header id="report-header">
+<p class="eyebrow">Portfolio project &middot; analysis date {esc(tx['as_of'])} &middot;
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{CORRECTIONS_FILE}">corrections due</a> &middot;
+<a href="{FULL_FILE}">full report</a></p>
+<h1>Duty drawback</h1>
+<p class="notice">All entry-level data is synthetic: fictional importers, entries and export shipments. The drawback
+rules (19 U.S.C. 1313(j), 19 CFR parts 190 and 182) are real and sourced.</p>
+</header>
+<p class="headline" id="headline">{esc(tx['dbk_headline_sentence'])}</p>
+<section class="tiles" id="kpis" aria-label="Key figures">
+<div class="tile"><div class="v">{esc(tx['drawback'])}</div><div class="l">claimable now</div>
+<div class="s">{esc(tx['dbk_substitution'])} substitution, {esc(tx['dbk_direct'])} direct identification</div></div>
+<div class="tile"><div class="v">{esc(tx['dbk_needs_records'])}</div><div class="l">needs inventory records</div>
+<div class="s">{esc(tx['dbk_exports_usmca_no_lot'])} shipments to Canada and Mexico with no lot reference</div></div>
+<div class="tile"><div class="v">{esc(tx['dbk_held_back'])}</div><div class="l">held back by the lesser-of limit</div>
+<div class="s">binds on {esc(tx['dbk_limit_binds_share'])} of substitution designations</div></div>
+</section>
+<section class="row" id="by-program">
+<div class="card"><h2>Drawback by duty program and method</h2>{chart}
+<p class="note" style="margin:4px 0 0">Eligibility by program comes from <code>config/tariff_stack.yaml</code>.
+Not in these figures: {esc(tx['dbk_ieepa_excluded'])} of IEEPA duty on the designated imports (recovered through
+the refund routes) and {esc(tx['dbk_s232_excluded'])} of Section 232 duty (no unused merchandise drawback).</p></div>
+<div class="card side" id="sequence" aria-label="What has to happen first">
+<h2>File CAPE first</h2><div class="v">{esc(tx['dbk_cape_first'])}</div>
+<p>of claimable drawback sits on {esc(tx['dbk_cape_first_entries'])} entries that still have an IEEPA refund to
+claim. CAPE does not accept an entry tied to a drawback claim, so the CAPE declaration goes first.</p>
+<hr><h2>Open corrections</h2><div class="v2">{esc(tx['dbk_open_corr'])}</div>
+<p>on {esc(tx['dbk_open_corr_rows'])} designations whose import line has a correction pending. The duty paid,
+and so the claim, may change.</p>
+</div>
+</section>
+<section class="card" id="method">
+<h2>How each shipment is claimed</h2>
+<p class="note" style="margin:0 0 6px">One provision, unused merchandise (19 U.S.C. 1313(j)), and two methods.
+{esc(tx['dbk_exports_other'])} of the {esc(tx['dbk_exports_total'])} export shipments went outside Canada and Mexico
+and are claimed by <b>substitution</b>: any import of the same 8-digit HTS can be designated, at 99% of the lesser of
+the duty paid on the import, averaged per unit over the entry line, and the duty the exported article would pay if
+imported. The other {esc(tx['dbk_exports_usmca'])} went to Canada or Mexico, where substitution does not count as an
+exportation; they are claimed by <b>direct identification</b> of the import lot, in full when exported in the same
+condition. {esc(tx['dbk_exports_usmca_with_lot'])} of them carry a lot reference
+({esc(tx['dbk_lot_without_duty'])} from lots that paid no eligible duty, so there is nothing to claim);
+{esc(tx['dbk_exports_usmca_no_lot'])} do not, and are sized by first-in first-out but not counted. An entry line is
+never used under both methods, and no unit is designated twice.</p>
+<h2 style="margin-top:12px">From the first estimate to this one</h2>
+{bridge_tbl}
+</section>
+<section class="card" id="choices" style="margin-top:14px">
+<h2>The designation choice</h2>
+<p class="note" style="margin:0 0 6px">In a substitution claim the claimant selects which import to designate.
+The ledger takes the import with the highest recoverable duty per unit for each shipment. The table shows what the
+same shipments are worth under two other choices. The order is a rule of thumb, not an optimum.</p>
+{orders_tbl}
+</section>
+<section class="card" id="gaps" style="margin-top:14px">
+<h2>Proof gaps</h2>
+<p class="note" style="margin:0 0 6px">One row per designation: <code>outputs/drawback_proof_gaps.csv</code>.</p>
+{gaps_tbl}
+<ul class="note" style="margin:8px 0 0 18px;padding:0">{gaps_todo}</ul>
+<h2 style="margin-top:14px">Before the first claim</h2>
+<ul class="note" style="margin:0 0 0 18px;padding:0">{before}</ul>
+</section>
+<section class="card" id="ledger" style="margin-top:14px">
+<h2>Ten largest designations</h2>
+<p class="note" style="margin:0 0 6px">The full ledger is <code>outputs/drawback_matches.csv</code>: one row per
+shipment and import line, with the provision, the method, both per-unit amounts and the refund by duty program.</p>
+{top_tbl}
+</section>
+<section class="card" id="calendar" style="margin-top:14px">
+<h2>Claim deadlines</h2>
+<p class="note" style="margin:0 0 6px">{esc(tx['dbk_calendar_sentence'])}</p>
+{cal_tbl}
+</section>
+<footer id="report-footer">
+Synthetic data: the importers, entries, parts and export shipments are fictional. The drawback rules are real and
+sourced. {esc(tx['dbk_limits_note'])} Not legal advice; not affiliated with any firm.<br>
+<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
+<a href="{SUMMARY_FILE}">IEEPA refund summary</a> &middot; <a href="{CORRECTIONS_FILE}">Corrections due</a> &middot;
+<a href="{FULL_FILE}">Full report</a>
+</footer>
+</main>"""
+
+
 def main() -> None:
     m = build()
     t = pd.read_csv(OUTPUTS / "refund_triage_entries.csv")
@@ -534,7 +693,8 @@ def main() -> None:
     ca = pd.read_csv(OUTPUTS / "correction_action_list.csv")
     for name, title, body in [(SUMMARY_FILE, "IEEPA Refund Triage", summary_page(m["text"], t, a)),
                               (FULL_FILE, "IEEPA Refund Triage Full Report", full_page(m, t, a)),
-                              (CORRECTIONS_FILE, "Corrections Due", corrections_page(m, ca))]:
+                              (CORRECTIONS_FILE, "Corrections Due", corrections_page(m, ca)),
+                              (DRAWBACK_FILE, "Duty Drawback", drawback_page(m))]:
         out = REPORTS / name
         out.write_text(page(title, body))
         print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")

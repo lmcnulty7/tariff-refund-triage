@@ -1,6 +1,6 @@
 # Review questions
 
-66 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
+69 questions about this project, with short answers. Numbers refer to the committed synthetic run (see README.md); regulatory facts are sourced in SOURCES.md. **All entry-level data is synthetic.**
 
 ## A. Domain
 
@@ -213,4 +213,13 @@ Price the line twice with the duty stack engine, as filed and with the one field
 
 **66. Why does the order of filings matter?**
 CBP asks that a PSC for any other issue be filed before a CAPE declaration, and an accepted declaration sets an unliquidated entry to liquidate 45 days later, which shortens the PSC window. The list flags 55 PSC lines on entries that also have a CAPE claim.
+
+**67. Substitution or direct identification: how do you choose?**
+They are two methods inside one provision, unused merchandise. Direct identification claims the duty paid on the actual units and has no lesser-of limit, but you must show which import the exported units came from. Substitution lets any import of the same 8-digit HTS stand in, so you can designate a higher-duty line, but the refund is capped by the export's value and an export to Canada or Mexico does not count. An entry line can only be used one way. On this data: $2.3M of duty drawback is claimable on re-exported goods: $1.7M by substitution on exports outside Canada and Mexico and $555K by direct identification of lot-traced shipments to Canada and Mexico. Another $188K needs inventory records first.
+
+**68. What is the lesser-of limit, and how sure are you of your implementation?**
+A substitution refund is at most 99% of the lesser of the duty paid on the import, averaged per unit over the entry line, and the duty the exported article would pay if imported (19 CFR 190.32(b)). The regulation does not say how to compute the second amount. I follow CBP's FAQ, which describes a limit by value, and apply the import line's duty rate to the export's unit value. That is marked medium confidence in the rules file. It binds on 43% of substitution designations and holds back $366K.
+
+**69. Your drawback figure changed twice. Why should I trust this one?**
+Each change is a rule I had missed, and the bridge shows each one in dollars. The first published estimate was $2.2M: the lesser-of limit takes off $518K, designating by recoverable duty instead of duty paid adds $24K, the no-split rule takes off $3K, and direct identification of lot-traced shipments to Canada and Mexico adds $555K, which gives $2.3M. What I still would not claim without more evidence is stated too: $188K needs inventory records, and $766K of it sits on 476 entries that still have an IEEPA refund to claim, which CBP wants filed in CAPE first, and $177K on lines with an open correction.
 

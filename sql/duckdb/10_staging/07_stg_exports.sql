@@ -11,5 +11,7 @@ SELECT
     CAST(quantity AS BIGINT)                    AS quantity,
     CAST(unit_value AS DECIMAL(18, 4))          AS unit_value,
     CAST(export_value AS DECIMAL(18, 2))        AS export_value,
-    itn
+    itn,
+    lot_entry_number,                                            -- import line the shipment was picked from;
+    CAST(lot_line_number AS INTEGER)            AS lot_line_number   -- NULL when the ERP did not keep it
 FROM raw.exports;

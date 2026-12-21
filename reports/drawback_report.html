@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Duty Drawback</title>
+<style>
+:root { color-scheme: light; --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --ink3:#6f6e69; --line:#e6e5e1;
+  --card:#ffffff; --accent:#2a78d6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --bg:#1a1a19;
+  --ink:#f0efec; --ink2:#c3c2b7; --ink3:#a3a299; --line:#3a3936; --card:#222220; --accent:#3987e5; } }
+:root[data-theme="dark"] { color-scheme: dark; --bg:#1a1a19; --ink:#f0efec; --ink2:#c3c2b7; --ink3:#a3a299;
+  --line:#3a3936; --card:#222220; --accent:#3987e5; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, sans-serif;
+  margin: 0; font-size: 14px; }
+main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+a { color: var(--accent); }
+.eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 6px; }
+.notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
+.headline { font-size: 20px; line-height: 1.35; font-weight: 600; margin: 10px 0 14px; max-width: 900px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.tile .v { font-size: 28px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
+.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+  overflow-x: auto; }
+.side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
+.side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
+.side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
+.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th { color: var(--ink); font-weight: 600; } .tbl td { color: var(--ink2); }
+.tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
+.note { color: var(--ink2); font-size: 13.5px; line-height: 1.5; margin: 10px 0 0; max-width: 900px; }
+footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; font-size: 12px;
+  color: var(--ink3); line-height: 1.6; }
+.full h2 { font-size: 18px; margin: 30px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
+.full h3 { font-size: 15px; margin: 18px 0 6px; } .full p { color: var(--ink2); line-height: 1.5; max-width: 860px; }
+.full .card { margin: 10px 0; }
+@media (max-width: 760px) { .tiles, .row { grid-template-columns: 1fr; } .headline { font-size: 18px; } }
+</style></head><body>
+<main>
+<header id="report-header">
+<p class="eyebrow">Portfolio project &middot; analysis date 2026-12-20 &middot;
+<a href="ieepa_refund_triage_report.html">IEEPA refund summary</a> &middot; <a href="corrections_report.html">corrections due</a> &middot;
+<a href="full_report.html">full report</a></p>
+<h1>Duty drawback</h1>
+<p class="notice">All entry-level data is synthetic: fictional importers, entries and export shipments. The drawback
+rules (19 U.S.C. 1313(j), 19 CFR parts 190 and 182) are real and sourced.</p>
+</header>
+<p class="headline" id="headline">$2.3M of duty drawback is claimable on re-exported goods: $1.7M by substitution on exports outside Canada and Mexico and $555K by direct identification of lot-traced shipments to Canada and Mexico. Another $188K needs inventory records first.</p>
+<section class="tiles" id="kpis" aria-label="Key figures">
+<div class="tile"><div class="v">$2.3M</div><div class="l">claimable now</div>
+<div class="s">$1.7M substitution, $555K direct identification</div></div>
+<div class="tile"><div class="v">$188K</div><div class="l">needs inventory records</div>
+<div class="s">403 shipments to Canada and Mexico with no lot reference</div></div>
+<div class="tile"><div class="v">$366K</div><div class="l">held back by the lesser-of limit</div>
+<div class="s">binds on 43% of substitution designations</div></div>
+</section>
+<section class="row" id="by-program">
+<div class="card"><h2>Drawback by duty program and method</h2><div style="height:300px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="drawback-chart-1" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("drawback-chart-1")) {                    Plotly.newPlot(                        "drawback-chart-1",                        [{"customdata":["$22K","$74K","$94K","$176K","$1.4M"],"hovertemplate":"%{y}\u003cbr\u003eSubstitution: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2a78d6","line":{"color":"#ffffff","width":2}},"name":"Substitution","orientation":"h","x":{"dtype":"f8","bdata":"sw48qSrx1UCPtc3ZSw3yQFz+bjnkEPdAfzDzuc1yBUEPFnBi1xg1QQ=="},"y":["Section 301, Brazil","Section 301, forced labor","Section 122","Column 1 duty","Section 301, China"],"type":"bar"},{"customdata":["$0","$6K","$11K","$124K","$415K"],"hovertemplate":"%{y}\u003cbr\u003eDirect identification: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1baf7a","line":{"color":"#ffffff","width":2}},"name":"Direct identification","orientation":"h","x":{"dtype":"f8","bdata":"AAAAAAAAAAB1AEtoLya2QDxWZxWcQMVAjQu1BeFP\u002fkD\u002fqDKdwk4ZQQ=="},"y":["Section 301, Brazil","Section 301, forced labor","Section 122","Column 1 duty","Section 301, China"],"type":"bar"},{"customdata":["$0","$0","$0","$39K","$149K"],"hovertemplate":"%{y}\u003cbr\u003eDirect identification, needs inventory records: %{customdata}\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#a8a7a2","line":{"color":"#ffffff","width":2}},"name":"Direct identification, needs inventory records","orientation":"h","x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAzHMj92En40DTXop6SykCQQ=="},"y":["Section 301, Brazil","Section 301, forced labor","Section 122","Column 1 duty","Section 301, China"],"type":"bar"},{"cliponaxis":false,"hoverinfo":"skip","mode":"text","showlegend":false,"text":["$22K","$80K","$105K","$339K","$1.9M"],"textposition":"middle right","x":{"dtype":"f8","bdata":"sw48qSrx1UCWZVLQrm\u002fzQCTpG7z3uPlAnElLXUuyFEEpDA55sbE9QQ=="},"y":["Section 301, Brazil","Section 301, forced labor","Section 122","Column 1 duty","Section 301, China"],"type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"barmode":"stack","margin":{"l":56,"r":12,"t":28,"b":40},"font":{"family":"Inter, system-ui, sans-serif","size":12,"color":"#52514e"},"legend":{"orientation":"h","y":1.02,"yanchor":"bottom","x":0,"xanchor":"left","traceorder":"normal"},"hoverlabel":{"font":{"size":12}},"title":{},"height":300,"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","bargap":0.3,"barcornerradius":4,"yaxis":{"gridcolor":"#e6e5e1","zeroline":false,"tickformat":"","automargin":true,"showgrid":false,"ticksuffix":"  "},"xaxis":{"showgrid":true,"linecolor":"#e6e5e1","tickformat":"$~s","gridcolor":"#e6e5e1","range":[0,2529843.5147317774]}},                        {"displaylogo": false, "displayModeBar": false, "responsive": true}                    )                };            </script>        </div>
+<p class="note" style="margin:4px 0 0">Eligibility by program comes from <code>config/tariff_stack.yaml</code>.
+Not in these figures: $1.0M of IEEPA duty on the designated imports (recovered through
+the refund routes) and $181K of Section 232 duty (no unused merchandise drawback).</p></div>
+<div class="card side" id="sequence" aria-label="What has to happen first">
+<h2>File CAPE first</h2><div class="v">$766K</div>
+<p>of claimable drawback sits on 476 entries that still have an IEEPA refund to
+claim. CAPE does not accept an entry tied to a drawback claim, so the CAPE declaration goes first.</p>
+<hr><h2>Open corrections</h2><div class="v2">$177K</div>
+<p>on 134 designations whose import line has a correction pending. The duty paid,
+and so the claim, may change.</p>
+</div>
+</section>
+<section class="card" id="method">
+<h2>How each shipment is claimed</h2>
+<p class="note" style="margin:0 0 6px">One provision, unused merchandise (19 U.S.C. 1313(j)), and two methods.
+1,126 of the 2,759 export shipments went outside Canada and Mexico
+and are claimed by <b>substitution</b>: any import of the same 8-digit HTS can be designated, at 99% of the lesser of
+the duty paid on the import, averaged per unit over the entry line, and the duty the exported article would pay if
+imported. The other 1,633 went to Canada or Mexico, where substitution does not count as an
+exportation; they are claimed by <b>direct identification</b> of the import lot, in full when exported in the same
+condition. 1,230 of them carry a lot reference
+(492 from lots that paid no eligible duty, so there is nothing to claim);
+403 do not, and are sized by first-in first-out but not counted. An entry line is
+never used under both methods, and no unit is designated twice.</p>
+<h2 style="margin-top:12px">From the first estimate to this one</h2>
+<table class="tbl"><thead><tr><th class="">Step</th><th class="num">Claimable drawback</th><th class="num">Change</th></tr></thead><tbody><tr><td class="">First published estimate: substitution, highest duty paid first, no limit</td><td class="num">$2.25M</td><td class="num"></td></tr><tr><td class="">Lesser-of limit: duty on the exported article caps the refund</td><td class="num">$1.73M</td><td class="num">-$518K</td></tr><tr><td class="">Designation by highest recoverable duty instead of highest duty paid</td><td class="num">$1.75M</td><td class="num">+$24K</td></tr><tr><td class="">No-split rule: lines used for direct identification are closed to substitution</td><td class="num">$1.75M</td><td class="num">-$3K</td></tr><tr><td class="">Direct identification of lot-traced shipments to Canada and Mexico</td><td class="num">$2.30M</td><td class="num">+$555K</td></tr></tbody></table>
+</section>
+<section class="card" id="choices" style="margin-top:14px">
+<h2>The designation choice</h2>
+<p class="note" style="margin:0 0 6px">In a substitution claim the claimant selects which import to designate.
+The ledger takes the import with the highest recoverable duty per unit for each shipment. The table shows what the
+same shipments are worth under two other choices. The order is a rule of thumb, not an optimum.</p>
+<table class="tbl"><thead><tr><th class="">Designation choice</th><th class="num">Claimable</th><th class="num">By substitution</th><th class="num">By direct identification</th><th class="num">Import lines used</th></tr></thead><tbody><tr><td class="">Substitution by highest recoverable duty; lots to Canada and Mexico</td><td class="num">$2.3M</td><td class="num">$1.7M</td><td class="num">$555K</td><td class="num">1,694</td></tr><tr><td class="">Substitution by earliest expiry; lots to Canada and Mexico</td><td class="num">$1.4M</td><td class="num">$801K</td><td class="num">$555K</td><td class="num">1,048</td></tr><tr><td class="">Direct identification wherever a lot is known; substitution for the rest</td><td class="num">$1.4M</td><td class="num">$449K</td><td class="num">$982K</td><td class="num">1,573</td></tr></tbody></table>
+</section>
+<section class="card" id="gaps" style="margin-top:14px">
+<h2>Proof gaps</h2>
+<p class="note" style="margin:0 0 6px">One row per designation: <code>outputs/drawback_proof_gaps.csv</code>.</p>
+<table class="tbl"><thead><tr><th class="">Proof gap</th><th class="num">Designations</th><th class="num">Shipments</th><th class="num">Import entries</th><th class="num">Drawback affected</th></tr></thead><tbody><tr><td class="">IEEPA refund to claim first</td><td class="num">879</td><td class="num">715</td><td class="num">476</td><td class="num">$766K</td></tr><tr><td class="">Lot reference missing</td><td class="num">497</td><td class="num">403</td><td class="num">153</td><td class="num">$188K</td></tr><tr><td class="">Import line has an open correction</td><td class="num">134</td><td class="num">127</td><td class="num">77</td><td class="num">$177K</td></tr></tbody></table>
+<ul class="note" style="margin:8px 0 0 18px;padding:0"><li><b>IEEPA refund to claim first.</b> File the CAPE declaration for the entry before designating it on a drawback claim.</li><li><b>Lot reference missing.</b> Show the import by inventory records under a 19 CFR 190.14 accounting method (all receipts and withdrawals), or recover the receipt lot from warehouse records.</li><li><b>Import line has an open correction.</b> Settle the correction first; the duty paid on the line, and so the claim, may change.</li></ul>
+<h2 style="margin-top:14px">Before the first claim</h2>
+<ul class="note" style="margin:0 0 0 18px;padding:0"><li><b>Notice of intent to export.</b> CBP Form 7553 at least 5 working days before the intended export, unless CBP approves another period or the claimant holds a waiver of prior notice (19 CFR 190.35(a)). A waiver works prospectively only (19 CFR 190.91(c)(2)).</li><li><b>Past exports made without notice.</b> Merchandise exported without the notice may still be eligible on a written application to the drawback office; the procedure may be used only once unless good cause is shown (19 CFR 190.36(a)).</li><li><b>Accelerated payment.</b> Payment of estimated drawback before the drawback entry liquidates, with a bond sufficient to cover the estimated drawback claimed during the bond term (19 CFR 190.92(a), (d)).</li><li><b>Possession of the substituted goods.</b> Before export the substituted merchandise must be unused in the United States and in the possession or under the operational control of the claimant (19 U.S.C. 1313(j)(2)(C)).</li></ul>
+</section>
+<section class="card" id="ledger" style="margin-top:14px">
+<h2>Ten largest designations</h2>
+<p class="note" style="margin:0 0 6px">The full ledger is <code>outputs/drawback_matches.csv</code>: one row per
+shipment and import line, with the provision, the method, both per-unit amounts and the refund by duty program.</p>
+<table class="tbl"><thead><tr><th class="">Export, destination</th><th class="">Import entry, line</th><th class="">Method</th><th class="num">Units</th><th class="num">Duty paid per unit</th><th class="num">Recoverable per unit</th><th class="">Limited by</th><th class="num">Drawback</th><th class="">Claim by</th></tr></thead><tbody><tr><td class="">XB002085, AU</td><td class="">HL2-0119618-0, 1</td><td class="">Substitution</td><td class="num">1,401</td><td class="num">$12.22</td><td class="num">$9.62</td><td class="">duty on the exported article</td><td class="num">$13K</td><td class="">2031-09-04</td></tr><tr><td class="">XA001793, CA</td><td class="">NB7-0118753-5, 5</td><td class="">Direct identification</td><td class="num">1,096</td><td class="num">$10.77</td><td class="num">$10.77</td><td class="">no limit applies</td><td class="num">$12K</td><td class="">2029-08-27</td></tr><tr><td class="">XB002171, GB</td><td class="">HL2-0117942-6, 2</td><td class="">Substitution</td><td class="num">1,527</td><td class="num">$7.24</td><td class="num">$7.24</td><td class="">duty paid on the import</td><td class="num">$11K</td><td class="">2031-08-26</td></tr><tr><td class="">XB002617, AU</td><td class="">HL2-0105551-9, 4</td><td class="">Substitution</td><td class="num">1,445</td><td class="num">$7.85</td><td class="num">$7.63</td><td class="">duty on the exported article</td><td class="num">$11K</td><td class="">2029-05-16</td></tr><tr><td class="">XB002754, CA</td><td class="">HL2-0120558-5, 5</td><td class="">Direct identification</td><td class="num">848</td><td class="num">$12.26</td><td class="num">$12.26</td><td class="">no limit applies</td><td class="num">$10K</td><td class="">2031-09-28</td></tr><tr><td class="">XA000838, JP</td><td class="">NB7-0118715-4, 3</td><td class="">Substitution</td><td class="num">104,850</td><td class="num">$0.09</td><td class="num">$0.09</td><td class="">duty paid on the import</td><td class="num">$10K</td><td class="">2030-04-04</td></tr><tr><td class="">XB002155, AU</td><td class="">HL2-0120184-0, 1</td><td class="">Substitution</td><td class="num">1,724</td><td class="num">$10.39</td><td class="num">$5.35</td><td class="">duty on the exported article</td><td class="num">$9K</td><td class="">2031-10-01</td></tr><tr><td class="">XA001645, CA</td><td class="">NB7-0116920-2, 2</td><td class="">Direct identification</td><td class="num">864</td><td class="num">$9.98</td><td class="num">$9.98</td><td class="">no limit applies</td><td class="num">$9K</td><td class="">2029-02-08</td></tr><tr><td class="">XA000813, DE</td><td class="">NB7-0116291-8, 2</td><td class="">Substitution</td><td class="num">303</td><td class="num">$30.11</td><td class="num">$26.81</td><td class="">duty on the exported article</td><td class="num">$8K</td><td class="">2029-02-12</td></tr><tr><td class="">XB002138, CA</td><td class="">HL2-0104458-8, 5</td><td class="">Direct identification</td><td class="num">2,456</td><td class="num">$3.22</td><td class="num">$3.22</td><td class="">no limit applies</td><td class="num">$8K</td><td class="">2029-01-15</td></tr></tbody></table>
+</section>
+<section class="card" id="calendar" style="margin-top:14px">
+<h2>Claim deadlines</h2>
+<p class="note" style="margin:0 0 6px">No claim deadline falls before 2029-01-02: the data starts in 2024-01 and a claim may be filed up to five years after import.</p>
+<table class="tbl"><thead><tr><th class="">Claim deadline year</th><th class="num">Claimable</th><th class="num">Needs inventory records</th></tr></thead><tbody><tr><td class="">2029</td><td class="num">$915K</td><td class="num">$188K</td></tr><tr><td class="">2030</td><td class="num">$666K</td><td class="num">$0</td></tr><tr><td class="">2031</td><td class="num">$724K</td><td class="num">$0</td></tr></tbody></table>
+</section>
+<footer id="report-footer">
+Synthetic data: the importers, entries, parts and export shipments are fictional. The drawback rules are real and
+sourced. The same part number exported is taken to mean unused and in the same condition; entry date stands in for the date of importation; merchandise processing fee and taxes are left out; the exported-article side of the limit follows the wording of CBP&#x27;s FAQ (medium confidence); first-in first-out sizing has no domestic withdrawals to work with; manufacturing drawback and claim history are not modeled. Not legal advice; not affiliated with any firm.<br>
+<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
+<a href="ieepa_refund_triage_report.html">IEEPA refund summary</a> &middot; <a href="corrections_report.html">Corrections due</a> &middot;
+<a href="full_report.html">Full report</a>
+</footer>
+</main>
+<script>
+(function() {
+  var dark = (document.documentElement.getAttribute('data-theme') === 'dark') ||
+    (document.documentElement.getAttribute('data-theme') !== 'light' &&
+     window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (!dark || !window.Plotly) return;
+  var pal = ["#3987e5", "#d95926", "#199e70", "#c98500", "#d55181", "#0ca30c", "#9085e9", "#e66767"], light = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"];
+  document.querySelectorAll('.js-plotly-plot').forEach(function(gd) {
+    Plotly.relayout(gd, {'font.color': '#c3c2b7', 'title.font.color': '#f0efec',
+      'yaxis.gridcolor': '#3a3936', 'xaxis.gridcolor': '#3a3936', 'xaxis.linecolor': '#3a3936'});
+    gd.data.forEach(function(tr, i) {
+      var c = tr.marker && tr.marker.color; var k = light.indexOf(c);
+      if (k >= 0) Plotly.restyle(gd, {'marker.color': pal[k], 'marker.line.color': '#222220'}, [i]);
+    });
+  });
+})();
+</script></body></html>

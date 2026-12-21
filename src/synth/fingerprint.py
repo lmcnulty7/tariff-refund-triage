@@ -26,6 +26,8 @@ ROUND1_HEADER_COLUMNS = ["entry_number", "entry_type", "importer_id", "importer_
                          "entry_summary_date", "port_code", "mode_of_transport", "country_of_export",
                          "liquidation_status", "liquidation_date", "extension_flag", "protest_filed", "protest_date",
                          "header_total_entered_value", "mpf_amount"]   # header_total_duty: see the module docstring
+ROUND1_EXPORT_COLUMNS = ["export_id", "importer_id", "export_date", "part_number", "schedule_b", "destination_country",
+                         "quantity", "unit_value", "export_value", "itn"]   # the lot reference came later (D090)
 ROUND1_DEFECTS = ("MULTI_HTS_PART", "NEAR_DUP_PART", "MISSING_MID", "ORIGIN_MISMATCH", "DUPLICATE_LINE",
                   "VALUE_MISMATCH", "CH99_MISSING", "CH99_OUT_OF_WINDOW", "USMCA_NO_SPI")
 
@@ -64,7 +66,7 @@ def compute(tables: dict[str, pd.DataFrame] | None = None, export_rows: int | No
                               ["entry_number", "line_number", "hts_number"]),
         "invoices": _hash(inv, ["invoice_number", "invoice_line"]),
         "part_master": _hash(t["part_master"], ["importer_id", "part_number"]),
-        "exports": _hash(ex, ["export_id"]),
+        "exports": _hash(ex[ROUND1_EXPORT_COLUMNS], ["export_id"]),
         "defect_log": _hash(dl.drop(columns=["defect_id"]), ["defect_type", "importer_id", "entry_number",
                                                              "line_number", "part_number"]),
     }

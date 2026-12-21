@@ -14,6 +14,7 @@ import streamlit as st  # noqa: E402
 import yaml  # noqa: E402
 
 from analytics import scenario  # noqa: E402
+from common.labels import DRAWBACK_METHODS, DRAWBACK_STATUS  # noqa: E402
 from common.paths import CONFIG  # noqa: E402
 from common.tariff_stack import Stack  # noqa: E402
 from ui import (  # noqa: E402
@@ -101,31 +102,55 @@ with dq_tab:
                      width="stretch")
 
 with db_tab:
-    st.markdown(f"**About {tx['drawback']} of duty drawback.** Substitution drawback (19 U.S.C. 1313(j)(2)): "
-                "exports outside USMCA matched to imports of the same 8-digit HTS within 5 years, 99% of designated "
-                "duty. IEEPA duty is excluded because it is recovered through the refund routes.")
+    st.markdown(f"**{tx['dbk_headline_sentence']}**")
     st.caption(f"{tx['drawback_note']} {tx['drawback_bridge_sentence']}")
-    s = csv("drawback_summary.csv")
-    st.dataframe(s.assign(importer=s.importer_id.map(IMPORTER_NAMES))[
-                     ["importer", "exports_matched", "exports_total", "designated_import_lines", "designated_duty",
-                      "estimated_drawback", "ieepa_excluded"]],
+    led = importer_filter(csv("drawback_matches.csv"), "db_imp")
+    f = st.columns(2)
+    methods = f[0].pills("Method", list(DRAWBACK_METHODS.values()), selection_mode="multi", key="db_method")
+    statuses = f[1].pills("Status", list(DRAWBACK_STATUS.values()), selection_mode="multi", key="db_status")
+    led = led.assign(method_label=led.method.map(DRAWBACK_METHODS), status_label=led.claim_status.map(DRAWBACK_STATUS))
+    v = led
+    for col, chosen in (("method_label", methods), ("status_label", statuses)):
+        if chosen:
+            v = v[v[col].isin(chosen)]
+    claim = v[v.claim_status == "CLAIMABLE"]
+    with st.container(horizontal=True):
+        st.metric("Claimable", usd(claim.estimated_drawback.sum()), border=True)
+        st.metric("Needs inventory records", usd(v[v.claim_status == "NEEDS_RECORDS"].estimated_drawback.sum()), border=True)
+        st.metric("Held back by the lesser-of limit", usd(claim.held_back_by_limit.sum()), border=True)
+        st.metric("On entries to file in CAPE first", usd(claim[claim.cape_first].estimated_drawback.sum()), border=True)
+    st.dataframe(v.sort_values("estimated_drawback", ascending=False)[
+                     ["export_id", "destination_country", "entry_number", "line_number", "method_label", "status_label",
+                      "designated_qty", "duty_per_unit", "exported_article_duty_per_unit", "limited_by",
+                      "estimated_drawback", "claim_deadline_date", "cape_first", "open_correction"]],
                  hide_index=True, width="stretch",
-                 column_config={"importer": "Importer", "exports_matched": "Exports matched",
-                                "exports_total": "Exports", "designated_import_lines": "Import lines designated",
-                                "designated_duty": st.column_config.NumberColumn("Designated duty", format="dollar"),
-                                "estimated_drawback": st.column_config.NumberColumn("Estimated drawback",
-                                                                                    format="dollar"),
-                                "ieepa_excluded": st.column_config.NumberColumn("IEEPA duty excluded",
-                                                                                format="dollar")})
-    m = importer_filter(csv("drawback_matches.csv"), "db_imp")
-    top = m.groupby("match_key", as_index=False).estimated_drawback.sum().nlargest(15, "estimated_drawback")
-    top["match_key"] = top.match_key.astype(str)
-    fig = px.bar(top, x="estimated_drawback", y="match_key", orientation="h",
-                 labels={"estimated_drawback": "Estimated drawback (USD)", "match_key": "HTS match key"},
-                 title="Largest drawback opportunities by HTS match key", color_discrete_sequence=[SERIES[0]])
-    fig.update_layout(height=420, yaxis={"autorange": "reversed", "type": "category"}, xaxis_tickformat="$~s",
-                      barcornerradius=4)
-    st.plotly_chart(fig, width="stretch")
+                 column_config={"export_id": "Export", "destination_country": "To", "entry_number": "Import entry",
+                                "line_number": "Line", "method_label": "Method", "status_label": "Status",
+                                "designated_qty": st.column_config.NumberColumn("Units", format="localized"),
+                                "duty_per_unit": st.column_config.NumberColumn("Duty paid per unit", format="dollar"),
+                                "exported_article_duty_per_unit": st.column_config.NumberColumn(
+                                    "Duty on exported article per unit", format="dollar"),
+                                "limited_by": "Limited by",
+                                "estimated_drawback": st.column_config.NumberColumn("Drawback", format="dollar"),
+                                "claim_deadline_date": "Claim by", "cape_first": "CAPE first",
+                                "open_correction": "Open correction"})
+    c1, c2 = st.columns(2)
+    c1.markdown("**From the first estimate to this one**")
+    bridge = csv("drawback_bridge.csv")
+    c1.dataframe(bridge, hide_index=True, width="stretch",
+                 column_config={"step": "Step",
+                                "claimable_drawback": st.column_config.NumberColumn("Claimable", format="dollar"),
+                                "change": st.column_config.NumberColumn("Change", format="dollar")})
+    c2.markdown("**The designation choice**")
+    c2.dataframe(csv("drawback_order_comparison.csv")[["choice", "claimable_drawback", "substitution",
+                                                         "direct_identification"]],
+                 hide_index=True, width="stretch",
+                 column_config={"choice": "Choice",
+                                "claimable_drawback": st.column_config.NumberColumn("Claimable", format="dollar"),
+                                "substitution": st.column_config.NumberColumn("Substitution", format="dollar"),
+                                "direct_identification": st.column_config.NumberColumn("Direct identification",
+                                                                                       format="dollar")})
+    st.caption("Proof gaps per designation: outputs/drawback_proof_gaps.csv.")
 
 with fta_tab:
     st.markdown(f"**{tx['fta_overpaid']} of duty overpaid, {tx['fta_recoverable']} still claimable.** "

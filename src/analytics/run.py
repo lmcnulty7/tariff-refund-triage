@@ -65,9 +65,7 @@ def main() -> dict:
     col_of = {"SECTION_301_CN": "s301_duty", "SECTION_122": "s122_duty", "SECTION_301_BR": "s301br_duty",
               "SECTION_301_FL": "s301fl_duty"}
     eligible_cols = tuple(col_of[p["id"]] for p in stack.cfg["programs"] if p["id"] in col_of and p["drawback_eligible"])
-    m, ds = drawback.screen(lines, exports, acfg["drawback"], as_of, other8, eligible_cols)
-    _save(con, m, "drawback_matches", "drawback_matches.csv")
-    _save(con, ds, "drawback_summary", "drawback_summary.csv")
+    # the claim ledger itself is step 6, after the correction router, because it flags lines with an open correction
 
     # 3. FTA utilization
     missed, fs = fta.utilization(lines, parts, acfg["fta"], as_of, stack, hts)
@@ -96,6 +94,30 @@ def main() -> dict:
     _save(con, corrections.psc_requests(cact), "psc_requests_by_broker", "psc_requests_by_broker.csv")
     _save(con, corrections.broker_error_rates(cand, entries, lines), "broker_error_rates", "broker_error_rates.csv")
 
+    # 6. drawback claim ledger: every export shipment placed on import lines under a provision and a method
+    drules = drawback.load_rules()
+    imp = drawback.import_lines(lines, drules, as_of, other8, eligible_cols)
+    m, unplaced = drawback.run(imp, exports, drules, other8)
+    moves_duty = cand[cand.tool.ne("CLOSED") & cand.duty_impact.ne(0)]
+    m = drawback.add_flags(m, set(t.entry_number),
+                           {(e, int(ln)) for e, ln in zip(moves_duty.entry_number, moves_duty.line_number, strict=True)})
+    ds = drawback.summary(m, exports, unplaced)
+    dprog = drawback.by_program(m, {"base_duty": "Column 1 duty", "s301_duty": "Section 301, China",
+                                    "s122_duty": "Section 122", "s301br_duty": "Section 301, Brazil",
+                                    "s301fl_duty": "Section 301, forced labor"})
+    dbridge = drawback.bridge(imp, exports, drules, other8, m)
+    dorders = drawback.compare_orders(imp, exports, drules, other8)
+    dgaps = drawback.proof_gaps(m, drules)
+    dcal = drawback.calendar(m)
+    _save(con, m, "drawback_matches", "drawback_matches.csv")
+    _save(con, ds, "drawback_summary", "drawback_summary.csv")
+    _save(con, dprog, "drawback_by_program", "drawback_by_program.csv")
+    _save(con, dgaps, "drawback_proof_gaps", "drawback_proof_gaps.csv")
+    dbridge.to_csv(OUTPUTS / "drawback_bridge.csv", index=False)
+    dorders.to_csv(OUTPUTS / "drawback_order_comparison.csv", index=False)
+    dcal.to_csv(OUTPUTS / "drawback_calendar.csv", index=False)
+    unplaced.to_csv(OUTPUTS / "drawback_unplaced_exports.csv", index=False)
+
     run_sql_dir(con, "40_analytics")
     by_prog = con.execute("""SELECT entry_month, duty_program, SUM(duty) AS duty, SUM(tariff_rows) AS tariff_rows
                              FROM marts.duty_by_program_month GROUP BY entry_month, duty_program
@@ -109,6 +131,9 @@ def main() -> dict:
     con.close()
     metrics = build_metrics(entries, lines, t, s, ds, fs, by_imp, rules)
     metrics["corrections"] = corrections_metrics(cand, cact)
+    metrics["drawback"] = drawback_metrics(m, unplaced, exports, drules, dbridge, dorders, dgaps, dprog, dcal)
+    metrics["headline"]["drawback_estimate"] = metrics["drawback"]["claimable"]
+    metrics["headline"]["drawback_exports_total"] = int(len(exports))
     metrics["duty_by_program"] = by_prog.groupby("duty_program").duty.sum().round(2).to_dict()
     metrics["stack_checks"] = stack_checks.to_dict("records")
     metrics["scenario_window"] = {"start": str(w0), "end": str(w1)}
@@ -119,6 +144,56 @@ def main() -> dict:
     (OUTPUTS / "analytics_metrics.json").write_text(json.dumps(metrics, indent=1, default=str))
     print(json.dumps(metrics["headline"], indent=1, default=str))
     return metrics
+
+
+def drawback_metrics(m, unplaced, exports, rules, bridge, orders, gaps, prog, cal) -> dict:
+    """Totals for the drawback page and the docs. "Claimable" leaves out the rows that still need inventory records."""
+    c, n = m[m.claim_status == drawback.CLAIMABLE], m[m.claim_status == drawback.NEEDS_RECORDS]
+    sub, direct = c[c.method == drawback.SUBSTITUTION], c[c.method == drawback.DIRECT]
+    usmca = exports.destination_country.isin(set(rules["methods"][drawback.SUBSTITUTION]["not_an_exportation_to"]))
+    has_lot = exports.lot_entry_number.notna()
+
+    def total(d, col="estimated_drawback"):
+        return float(d[col].sum())
+
+    def lines_of(d):
+        return int(d[["entry_number", "line_number"]].drop_duplicates().shape[0])
+
+    by_importer = []
+    for imp_id in sorted(exports.importer_id.unique()):
+        ci, ni = c[c.importer_id == imp_id], n[n.importer_id == imp_id]
+        xi = exports.importer_id == imp_id
+        by_importer.append({
+            "importer_id": imp_id, "claimable": total(ci),
+            "substitution": total(ci[ci.method == drawback.SUBSTITUTION]),
+            "direct": total(ci[ci.method == drawback.DIRECT]), "needs_records": total(ni),
+            "held_back_by_limit": total(ci, "held_back_by_limit"), "ieepa_excluded": total(ci, "ieepa_excluded"),
+            "cape_first_entries": int(ci[ci.cape_first].entry_number.nunique()),
+            "cape_first_drawback": total(ci[ci.cape_first]),
+            "exports_total": int(xi.sum()), "exports_usmca": int((xi & usmca).sum()),
+            "exports_usmca_no_lot": int((xi & usmca & ~has_lot).sum()), "exports_other": int((xi & ~usmca).sum()),
+            "import_lines_designated": lines_of(ci)})
+    return {
+        "claimable": total(c), "substitution": total(sub), "direct": total(direct), "needs_records": total(n),
+        "held_back_by_limit": total(sub, "held_back_by_limit"), "substitution_designations": int(len(sub)),
+        "limit_binds_designations": int((sub.limited_by == drawback.LIMIT_EXPORT).sum()),
+        "ieepa_excluded": total(c, "ieepa_excluded"), "s232_excluded": total(c, "s232_excluded"),
+        "exports_total": int(len(exports)), "exports_usmca": int(usmca.sum()), "exports_other": int((~usmca).sum()),
+        "exports_usmca_with_lot": int((usmca & has_lot).sum()), "exports_usmca_no_lot": int((usmca & ~has_lot).sum()),
+        "exports_claimable": int(c.export_id.nunique()), "exports_needs_records": int(n.export_id.nunique()),
+        "exports_not_fully_placed": int(unplaced.export_id.nunique()),
+        "exports_lot_without_duty": int(unplaced[unplaced.reason == drawback.NO_DUTY_ON_LOT].export_id.nunique()),
+        "exports_no_import_for_substitution": int(unplaced[unplaced.reason == drawback.NO_IMPORT_FOR_KEY].export_id.nunique()),
+        "import_lines_designated": lines_of(c), "entries_designated": int(c.entry_number.nunique()),
+        "direct_lines": lines_of(direct),
+        "cape_first_entries": int(c[c.cape_first].entry_number.nunique()), "cape_first_drawback": total(c[c.cape_first]),
+        "open_correction_designations": int(c.open_correction.sum()), "open_correction_drawback": total(c[c.open_correction]),
+        "earliest_claim_deadline": str(c.claim_deadline_date.min()) if len(c) else "",
+        "first_published_estimate": float(bridge.claimable_drawback.iloc[0]),
+        "bridge": bridge.to_dict("records"), "orders": orders.to_dict("records"),
+        "gaps": drawback.gap_summary(gaps).to_dict("records"), "by_program": prog.to_dict("records"),
+        "calendar": cal.to_dict("records"), "by_importer": by_importer,
+    }
 
 
 def corrections_metrics(c: pd.DataFrame, a: pd.DataFrame) -> dict:
@@ -175,10 +250,6 @@ def build_metrics(entries, lines, t, s, ds, fs, by_imp, rules) -> dict:
             "no_deadline_duty": float(no_dl.ieepa_duty.sum()), "no_deadline_entries": int(len(no_dl)),
             "deadline_passed_duty": float(passed.ieepa_duty.sum()), "deadline_passed_entries": int(len(passed)),
             "importers": int(t.importer_id.nunique()),
-            "drawback_estimate": float(ds.estimated_drawback.sum()) if len(ds) else 0.0,
-            "drawback_if_all_exports_counted": float(ds.estimate_if_all_exports_counted.sum()) if len(ds) else 0.0,
-            "drawback_exports_to_usmca": int(ds.exports_to_usmca_excluded.sum()) if len(ds) else 0,
-            "drawback_exports_total": int(ds.exports_total.sum()) if len(ds) else 0,
             "fta_base_duty_overpaid": float(fs.base_duty_overpaid.sum()),
             "fta_base_duty_recoverable": float(fs.base_duty_recoverable.sum()),
         },

@@ -90,7 +90,7 @@ Customs facts below are summarized from `docs/domain/` and `config/refund_rules.
 16. **SPI "S"**: Special Program Indicator for a USMCA preference claim, reported on the line (`spi_code`). Without it, the importer pays the general (MFN) rate.
 17. **USMCA**: the US, Mexico, Canada agreement. A missed claim can be made post-importation within one year (19 CFR 182.31).
 18. **MID** (Manufacturer Identification Code): identifies the foreign manufacturer on each line, built from country, name letters, street number and city. Missing MIDs are defect V02.
-19. **Drawback (j)(2)**: substitution unused merchandise drawback, 19 U.S.C. 1313(j)(2). Export goods of the same 8-digit HTS within five years of import and recover 99% of import duty.
+19. **Drawback (j)**: unused merchandise drawback, 19 U.S.C. 1313(j). By direct identification (j)(1), the imported goods themselves are exported within five years and 99% of their duty comes back. By substitution (j)(2), goods of the same 8-digit HTS stand in, at 99% of the lesser of the duty paid on the import and the duty the exported article would pay.
 20. **MPF** (Merchandise Processing Fee): 0.3464% ad valorem on formal entries, with a minimum of $33.58 and maximum of $651.50 (FY2026 values, applied to all years as a simplification).
 21. **GRI** (General Rules of Interpretation): the six rules that govern HTS classification, applied in order (GRI 1 heading text first). Practiced in `exercises/classification/`.
 22. **HTS10 / HTS8**: the 10-digit statistical line and the 8-digit tariff line. Duty rates are set at 8 digits; digits 9 and 10 are statistical suffixes. Drawback substitution matches on 8 digits.

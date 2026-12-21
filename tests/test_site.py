@@ -43,6 +43,8 @@ def test_site_page(name):
     # numbers come from the outputs: each page carries its own headline sentence
     if name == "corrections.html":
         assert m["corr_headline_sentence"] in text and m["corr_overpaid"] in text
+    elif name == "drawback.html":
+        assert m["dbk_headline_sentence"] in text and m["dbk_needs_records"] in text
     else:
         assert m["headline_sentence"] in text and m["rules_as_of_note"] in text
     assert "../" not in html, "a repo-relative link would be broken on the web host"
@@ -58,7 +60,11 @@ def test_pages_link_to_each_other():
     assert 'href="corrections.html"' in index and 'href="full_report.html"' in index
     corr = (SITE / "corrections.html").read_text()
     assert 'href="index.html"' in corr and 'href="full_report.html"' in corr
-    assert "corrections_report.html" not in index + corr              # report file names do not leak onto the site
+    dbk = (SITE / "drawback.html").read_text()
+    assert 'href="drawback.html"' in index and 'href="drawback.html"' in corr
+    assert 'href="index.html"' in dbk and 'href="corrections.html"' in dbk and 'href="full_report.html"' in dbk
+    for name in ("corrections_report.html", "drawback_report.html"):  # report file names do not leak onto the site
+        assert name not in index + corr + dbk
 
 
 def test_site_matches_reports_except_links():

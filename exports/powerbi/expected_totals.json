@@ -10,6 +10,7 @@
   "fact_tariff_line": 120670,
   "dim_broker": 6,
   "fact_correction": 4596,
+  "fact_drawback": 2985,
   "fact_refund": 3808,
   "dim_recovery_path": 9
  },

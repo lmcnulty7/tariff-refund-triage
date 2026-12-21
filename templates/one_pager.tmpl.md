@@ -18,7 +18,9 @@
 
 **Corrections.** {{corr_headline_sentence}} The router prices each error with the same engine and applies the real rules: a PSC until the earlier of 300 days after entry and 15 days before scheduled liquidation, a protest within 180 days after liquidation for overpayments, a prior disclosure for underpayments, and a 1520(d) claim, never a PSC, for a missed USMCA claim. Output is a ranked list and a request sheet per broker.
 
-**Also in the box.** Drawback screen ({{drawback}} on non-IEEPA duty: 8-digit substitution within five years, counting only exports outside Canada and Mexico, because 19 U.S.C. 1313(j)(4)(A) excludes USMCA destinations), USMCA utilization ({{fta_overpaid}} base duty overpaid), a landed-cost scenario model, a DuckDB warehouse with every SQL file transpiled to T-SQL, a two-page Streamlit app, a one-screen static summary with a full report behind it, a client memo, and Power BI, Alteryx and Power Automate build guides I am rebuilding by hand.
+**Drawback.** {{dbk_headline_sentence}} The ledger applies the rules that decide the dollars: per-unit averaging and the lesser-of limit for substitution, no substitution to Canada or Mexico, direct identification by lot instead, and no entry line split between the two methods. {{drawback_bridge_sentence}}
+
+**Also in the box.** USMCA utilization ({{fta_overpaid}} base duty overpaid), a landed-cost scenario model, a DuckDB warehouse with every SQL file transpiled to T-SQL, a two-page Streamlit app, a one-screen static summary with a full report behind it, a client memo, and Power BI, Alteryx and Power Automate build guides I am rebuilding by hand.
 
 **What I would do next with real data.** Pull ACE reports ES-003 and ES-022 instead of synthetic tables, add Section 232 and the product carve-outs, estimate refund interest, and connect the action list to an approval flow so high-value entries get reviewed before filing.
 

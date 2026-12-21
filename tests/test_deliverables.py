@@ -20,7 +20,8 @@ def test_readme_numbers_match_metrics():
     readme = (ROOT / "README.md").read_text()
     for key in ("ieepa_total", "route_cape_duty", "route_class_duty", "route_review_duty", "what_moved_sentence",
                 "what_moved_table", "class_fallback_90d_duty", "corr_headline_sentence", "corr_by_tool_table",
-                "corr_by_broker_table", "corr_closed_sentence",
+                "corr_by_broker_table", "corr_closed_sentence", "dbk_headline_sentence", "dbk_bridge_table",
+                "dbk_program_table", "dbk_gaps_sentence", "dbk_limits_note",
                 "urgent_90d", "dq_flagged", "fta_overpaid", "macro_precision", "macro_recall",
                 "pooled_recall", "entries", "lines", "headline_sentence", "rules_as_of_note", "drawback",
                 "drawback_note", "drawback_bridge_sentence"):
@@ -37,16 +38,31 @@ def test_readme_opening_order():
     assert blocks[3].startswith("**Live site:**")
 
 
-def test_drawback_figure_is_the_non_usmca_estimate():
-    """D080: the headline drawback figure counts only exports outside USMCA, and the bridge is shown."""
+def test_drawback_figure_is_the_claimable_total():
+    """D090: the headline drawback figure is what the ledger marks claimable, and the bridge from the first
+    published estimate is shown."""
     j = json.loads((OUTPUTS / "metrics.json").read_text())
-    h, m = j["analytics"]["headline"], j["text"]
-    assert 0 < h["drawback_estimate"] < h["drawback_if_all_exports_counted"]
-    assert 0 < h["drawback_exports_to_usmca"] < h["drawback_exports_total"]
+    h, d, m = j["analytics"]["headline"], j["analytics"]["drawback"], j["text"]
+    assert h["drawback_estimate"] == d["claimable"] > 0 and d["needs_records"] > 0
+    assert d["claimable"] < d["claimable"] + d["needs_records"] and 0 < d["exports_usmca"] < d["exports_total"]
     _, summary = _parse("ieepa_refund_triage_report.html")
-    assert m["drawback"] in summary
+    assert m["drawback"] in summary and m["dbk_headline_sentence"] in summary
     _, full = _parse("full_report.html")
     assert m["drawback_note"] in full and m["drawback_bridge_sentence"] in full
+
+
+def test_drawback_report_order_and_plain_labels():
+    p, text = _parse("drawback_report.html")
+    order = ["report-header", "headline", "kpis", "by-program", "sequence", "method", "choices", "gaps", "ledger",
+             "calendar", "report-footer"]
+    assert [i for i in p.ids if i in order] == order
+    m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
+    for key in ("dbk_headline_sentence", "drawback", "dbk_needs_records", "dbk_held_back", "dbk_cape_first",
+                "dbk_calendar_sentence", "dbk_limits_note"):
+        assert m[key] in text, key
+    assert "All entry-level data is synthetic" in text
+    for raw in ("DIRECT_IDENTIFICATION", "NEEDS_RECORDS", "CLAIMABLE", "LOT_REFERENCE_MISSING", "$-"):
+        assert raw not in text, raw
 
 
 class _Visible(HTMLParser):
@@ -82,7 +98,7 @@ def _parse(name):
 
 def test_summary_report_order_and_plain_labels():
     p, text = _parse("ieepa_refund_triage_report.html")
-    order = ["report-header", "headline", "corrections-link", "kpis", "deadlines", "no-deadline", "actions", "trust",
+    order = ["report-header", "headline", "corrections-link", "drawback-link", "kpis", "deadlines", "no-deadline", "actions", "trust",
              "also-found", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     assert not RAW_ID.search(text), RAW_ID.findall(text)

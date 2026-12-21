@@ -105,6 +105,8 @@ Note that `cape_any_phase_duty` in `build_metrics` uses `path_id.str.startswith(
 
 ## `src/analytics/drawback.py`
 
+> **Superseded on 2026-12-20.** The screen described here became a claim ledger with two methods, the lesser-of limit and direct identification for Canada and Mexico. Read [10_drawback_workbench.md](10_drawback_workbench.md) for the current module; the text below describes the first version.
+
 **USMCA destinations are left out (D080).** 19 U.S.C. 1313(j)(4)(A) says exporting substituted merchandise to a USMCA country is not an exportation for substitution drawback. `screen` drops exports whose destination is in `usmca_countries` (config) before matching, then runs the same matching once more with every export, so the summary shows both the estimate and what it would have been (`estimate_if_all_exports_counted`). The first version of this project sent every synthetic export to Canada or Mexico and reported the larger figure; a review caught it. If asked about drawback, lead with this rule.
 
 **Designation logic** (`drawback.py:23-75`). Import pool: formal (type 01) lines with quantity, `eligible_duty = base_duty + s301_duty` (line 33, IEEPA excluded, D026), `duty_per_unit`, and imports still inside the 5-year claim window from `as_of` (line 40). Sorted by `duty_per_unit` descending (line 41), grouped by `(importer_id, match_key)`. Exports are processed in date order; for each, walk the group and draw quantity from import lines entered on or before the export date (line 51) and within 5 years before it (line 53), decrementing `remaining` so no import unit is designated twice. Highest duty per unit first is what claimants do: it maximizes the refund. Refund = 99% x designated duty (line 62).

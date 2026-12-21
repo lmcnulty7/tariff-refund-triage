@@ -10,7 +10,8 @@ TOPICS = {"refunds": "IEEPA ruling and refund paths", "ieepa_ch99": "IEEPA Chapt
           "domain": "Domain primers", "classification": "Classification exercises",
           "project": "Project data pulls and generator settings",
           "tariff_stack": "2026 tariff stack (Section 122, Section 301, Section 232)",
-          "corrections": "Post-entry corrections (PSC, protest, 1520(d), prior disclosure)"}
+          "corrections": "Post-entry corrections (PSC, protest, 1520(d), prior disclosure)",
+          "drawback": "Drawback workbench (unused merchandise, direct identification, substitution)"}
 
 
 def rows(path):

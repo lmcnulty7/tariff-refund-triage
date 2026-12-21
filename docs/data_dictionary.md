@@ -60,7 +60,7 @@ No program label is provided: IEEPA rows are identified by joining `hts_number` 
 **`invoice_number`, `invoice_line`**, `importer_id`, `supplier_name`, `invoice_date`, `part_number`, `quantity`, `unit_price`, `invoice_value`, `currency` (USD), `incoterm` (FOB, so invoice value should equal entered value).
 
 ### exports: client ERP export shipments (drawback proof of export)
-**`export_id`**, `importer_id`, `export_date`, `part_number`, `schedule_b` (10-digit, equal to the part's HTS), `destination_country`, `quantity`, `unit_value`, `export_value`, `itn` (AES internal transaction number format).
+**`export_id`**, `importer_id`, `export_date`, `part_number`, `schedule_b` (10-digit, equal to the part's HTS), `destination_country`, `quantity`, `unit_value`, `export_value`, `itn` (AES internal transaction number format), `lot_entry_number` and `lot_line_number` (the import line the shipment was picked from; blank on about a quarter of rows, a planted proof gap for direct identification drawback).
 
 ### defect_log: ground truth for injected defects
 `defect_id`, `defect_type`, `table_name`, `importer_id`, `entry_number`, `line_number`, `part_number`, `field`, `injected_value`, `expected_value`, `note`. Types: `MULTI_HTS_PART`, `NEAR_DUP_PART` (part level; `expected_value` holds the original part number), `MISSING_MID`, `ORIGIN_MISMATCH`, `DUPLICATE_LINE`, `VALUE_MISMATCH` (note `subtle` marks 1 to 2 percent undervaluation), `CH99_MISSING`, `CH99_OUT_OF_WINDOW`, `USMCA_NO_SPI`. Used only to score the validation suite.
@@ -151,3 +151,16 @@ All entry data is synthetic and the brokers are fictional; the rules are real an
 - `outputs/psc_requests_by_broker.csv`: the PSC rows as a request sheet per broker, soonest last day first.
 - `outputs/broker_error_rates.csv`: candidates per 1,000 lines filed, by broker and issue.
 - Not candidates: IEEPA checks (the refund triage handles them), header totals (the same event as a duplicate line) and near-duplicate parts (a part-master fix).
+
+## Drawback workbench (round 2)
+
+All entry and export data is synthetic; the rules are real and sourced (`docs/domain/06_drawback.md`, `config/drawback_rules.yaml`).
+
+- `outputs/drawback_matches.csv` and `marts.drawback_matches`: the claim ledger, one row per export shipment and import line. `export_id`, `importer_id`, `export_date`, `destination_country`, `part_number`; `match_key` (8-digit HTS, or 10 digits under an "other" description); `entry_number`, `line_number`, `import_date`, `import_part_number`; `provision` (`UNUSED_MERCHANDISE`); `method` (`DIRECT_IDENTIFICATION` or `SUBSTITUTION`); `claim_status` (`CLAIMABLE`, or `NEEDS_RECORDS` for a Canada or Mexico shipment with no lot reference); `designated_qty`; `export_unit_value`, `import_unit_value`; `duty_per_unit` (the line's eligible duty averaged over its units); `exported_article_duty_per_unit` (the import's duty rate times the export's unit value; blank for direct identification); `recoverable_per_unit` (the smaller of the two for substitution); `limited_by`; `designated_duty`; `estimated_drawback` (99% of quantity times recoverable); `held_back_by_limit`; `ieepa_excluded`, `s232_excluded` (duty on the designated units that is not in the base); `claim_deadline_date` (import date plus 5 years); `drawback_base_duty`, `drawback_s301_duty`, `drawback_s122_duty`, `drawback_s301br_duty`, `drawback_s301fl_duty` (the refund by duty program; they sum to `estimated_drawback`); `cape_first` (the entry still has an IEEPA refund to claim); `open_correction` (the line has an open correction that changes its duty).
+- `outputs/drawback_summary.csv`: by importer, method and status.
+- `outputs/drawback_by_program.csv`: refund by duty program, method and status.
+- `outputs/drawback_bridge.csv`: from the first published estimate to the claimable total, one rule at a time.
+- `outputs/drawback_order_comparison.csv`: the same shipments under three designation choices.
+- `outputs/drawback_proof_gaps.csv`: one row per designation and gap (`LOT_REFERENCE_MISSING`, `OPEN_CORRECTION`, `CAPE_FIRST`) with what to do.
+- `outputs/drawback_calendar.csv`: refund by the year its claim deadline falls in.
+- `outputs/drawback_unplaced_exports.csv`: shipment quantity that found no import line, with the reason.

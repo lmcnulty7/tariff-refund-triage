@@ -54,6 +54,10 @@ PROGRAM_LABELS = {
 }
 
 
+DRAWBACK_METHODS = {"DIRECT_IDENTIFICATION": "Direct identification", "SUBSTITUTION": "Substitution"}
+DRAWBACK_STATUS = {"CLAIMABLE": "Claimable", "NEEDS_RECORDS": "Needs inventory records"}
+
+
 def importer_name(importer_id: str) -> str:
     return IMPORTER_NAMES.get(importer_id, importer_id)
 

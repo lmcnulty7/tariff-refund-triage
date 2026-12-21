@@ -1,26 +1,4 @@
-# Analysis settings outside the IEEPA refund rules. Legal windows carry a source; see SOURCES.md.
-drawback:
-  refund_share: 0.99
-  substitution_export_window_years: 5
-  claim_filing_window_years: 5
-  matching_level: hts8      # 10-digit when the 8-digit description begins with "Other" (19 U.S.C. 1313(j)(5))
-  source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
-  confidence: high
-  note: >-
-    TFTEA substitution unused merchandise drawback: export within 5 years of import, claim within 5 years,
-    refund 99% (19 CFR 190.32 limits it to 99% of the lesser of import duty and the duty on the exported
-    article if imported). IEEPA fentanyl duties carry a no-drawback clause (EOs 14193, 14194, 14195) while
-    reciprocal duties are drawback-eligible (CSMS 64680374). IEEPA duty is excluded from the drawback base here
-    because it is recovered through the refund paths. Section 301 is eligible (CBP drawback FAQ).
-  # Exporting merchandise substituted for the import to a USMCA country "shall not constitute an exportation"
-  # for substitution unused drawback, 19 U.S.C. 1313(j)(4)(A). Such exports are left out of the match.
-  usmca_countries: [CA, MX]
-  usmca_rule_source_url: "https://www.law.cornell.edu/uscode/text/19/1313"
-  usmca_rule_confidence: high
-  method_note: >-
-    Substitution claims count only exports to countries outside USMCA: exporting substituted merchandise to
-    Canada or Mexico does not count as an exportation for substitution drawback (19 U.S.C. 1313(j)(4)(A)).
-    Direct identification claims on those exports, and the lesser-of limit, are not modeled.
+# Analytics settings. Drawback rules moved to config/drawback_rules.yaml (D090).
 fta:
   post_importation_claim_years: 1
   source_url: "https://www.ecfr.gov/current/title-19/section-182.31"

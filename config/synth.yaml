@@ -45,6 +45,11 @@ segments:
 # Wrong filings against the 2026 duty stack, drawn from a third stream (seed + offset) so they cannot shift
 # any earlier draw. Rates are per candidate line (a line on which that mistake is possible).
 stack_defect_seed_offset: 2
+# Export shipments carry the import line they were picked from (lot_entry_number, lot_line_number). A share is
+# blank, drawn from a fourth stream (seed + offset): a planted proof gap for direct identification drawback.
+export_lot:
+  seed_offset: 3
+  missing_rate: 0.25
 stack_defect_rates:
   S301FL_MISSING: 0.012        # forced-labor Section 301 duty owed but no 9903.05 row filed
   S301FL_CAP_IGNORED: 0.05     # capped economy (EU, Taiwan, Japan, Korea) charged the full rate on top of column 1

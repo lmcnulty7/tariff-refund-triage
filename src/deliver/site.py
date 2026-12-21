@@ -1,8 +1,9 @@
-"""Static site for Cloudflare Pages: site/ is derived from the two generated reports.
+"""Static site for Cloudflare Pages: site/ is derived from the generated reports.
 
 site/index.html        the one-screen summary (reports/ieepa_refund_triage_report.html)
 site/full_report.html  every chart and table (reports/full_report.html)
 site/corrections.html  the correction router: what to fix, with which tool, by when (reports/corrections_report.html)
+site/drawback.html     the drawback claim ledger: what is claimable, by which method (reports/drawback_report.html)
 site/_headers          response headers Cloudflare Pages applies to every path
 
 Nothing is re-computed and no number is typed here. The only edits are to links: the reports link to
@@ -19,10 +20,11 @@ import re
 import yaml
 
 from common.paths import CONFIG, REPORTS, ROOT
-from deliver.report import CORRECTIONS_FILE, FULL_FILE, SUMMARY_FILE
+from deliver.report import CORRECTIONS_FILE, DRAWBACK_FILE, FULL_FILE, SUMMARY_FILE
 
 SITE = ROOT / "site"
-PAGES = {SUMMARY_FILE: "index.html", FULL_FILE: "full_report.html", CORRECTIONS_FILE: "corrections.html"}
+PAGES = {SUMMARY_FILE: "index.html", FULL_FILE: "full_report.html", CORRECTIONS_FILE: "corrections.html",
+         DRAWBACK_FILE: "drawback.html"}
 REPO_RELATIVE = re.compile(r'<a href="\.\./([^"]+)">(.*?)</a>')
 EYEBROW = '<p class="eyebrow">Portfolio project'
 HEADERS = """/*

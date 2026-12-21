@@ -148,7 +148,7 @@ USMCA Utilization = DIVIDE ( [USMCA Claimed Lines], [USMCA Eligible Lines] )
 
 1. **Action list.** Cards: IEEPA Duty, Due Within 90 Days, Held Up By Filing Errors (the same three numbers as the static summary). Column chart: `dim_date[year_month]` by `Refund Duty by Deadline Month`, legend `dim_recovery_path[route]` (four routes: Claim in CAPE, File protest, File at CIT, Review filing first). Table: `fact_refund` sorted by `deadline_bucket` ascending then `ieepa_duty` descending (deadline first, dollars second, the same rule as `outputs/refund_action_list.csv`), showing `dim_importer[importer_name]`, `route`, `deadline_date`, `days_remaining`, `issue`. Show company names and routes, not `importer_id` or `path_id`. Slicers: importer name, route, deadline bucket.
 2. **Where the duty came from.** Column chart `dim_date[year_month]` by `IEEPA Duty` (filter `in_ieepa_window` to compare); bar of `fact_tariff_line[ieepa_program]` by `IEEPA Duty by Program`; matrix of `dim_country` by importer with `IEEPA Duty` and `Effective Duty Rate`.
-3. **USMCA and drawback.** Card `USMCA Utilization`; table of USMCA-eligible lines without `spi_code`. For drawback, load `outputs/drawback_summary.csv` as a separate table (not part of the star).
+3. **USMCA and drawback.** Card `USMCA Utilization`; table of USMCA-eligible lines without `spi_code`. For drawback, load `exports/powerbi/fact_drawback.csv` (one row per shipment and import line; relate `line_key` to `fact_entry_line`) and slice by `method` and `claim_status`.
 4. **Rules.** Table of `dim_recovery_path` (evaluation order, label, action, confidence, source_url) so a reviewer sees the logic behind each path.
 
 Conditional formatting: `days_remaining` background red at 30 or below, amber at 90 or below.
