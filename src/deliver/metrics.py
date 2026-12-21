@@ -241,6 +241,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         out[f"imp{k}_fta_overpaid"] = usd(r["base_duty_overpaid"])
         out[f"imp{k}_fta_recoverable"] = usd(r["base_duty_recoverable"])
         out[f"imp{k}_fta_ieepa"] = usd(r["ieepa_duty_on_missed"])
+        out[f"imp{k}_fta_stack_avoidable"] = usd(r["stack_duty_avoidable"])
     for r in a["scenario_by_importer"]:
         k = r["importer_id"][-1].lower()
         s = f"s_{r['scenario_key']}"   # the key of the preset in config/analytics.yaml
