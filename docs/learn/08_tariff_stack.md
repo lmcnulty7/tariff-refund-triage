@@ -8,7 +8,7 @@ All entry data is synthetic. Figures are from the run with analysis date 2026-12
 - Keeps the answer in data, not code: `config/tariff_stack.yaml` (programs) and `data/reference/stack_scope.csv` (products).
 - Uses the same answer three times: the generator files it, four checks compare filings with it, and the scenario model re-prices lines with it.
 
-Result on this data: From 2026-02-24 the same importers paid $46.6M under the duties that replaced IEEPA: the Section 122 surcharge ($10.1M), the two 2026 Section 301 actions ($10.5M and $1.1M) and Section 232 on auto parts and metals ($12.2M and $12.8M). Four stacking checks found 231 lines carrying $458K of duty that was not owed or not filed.
+Result on this data: From 2026-02-24 the same importers paid $46.6M under the duties that apply after IEEPA: the Section 122 surcharge ($10.1M), the two 2026 Section 301 actions ($10.5M and $1.1M) and Section 232 on auto parts and metals ($12.2M and $12.8M). Four stacking checks found 231 lines carrying $458K of duty that was not owed or not filed.
 
 ## Files, in the order to read them
 

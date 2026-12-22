@@ -1,0 +1,23 @@
+check_id,importer_id,entry_number,line_number,part_number,detail,duty_at_stake
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0120164-2,2,B00050-58,column 1 rate 3.9 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,897.16
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0113616-1,4,C00006-34,column 1 rate 16.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,750.5
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0114562-6,2,C00063-80,column 1 rate 16.6 plus Section 301 rate 12.5000 exceeds the 12.5 percent cap for KR,1922.75
+V13_S301FL_CAP_IGNORED,IMP-A,NB7-0120183-1,3,A00187-64,column 1 rate 2.5 plus Section 301 rate 12.5000 exceeds the 12.5 percent cap for JP,324.38
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0120596-5,3,B00100-73,column 1 rate 5.3 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,390.56
+V13_S301FL_CAP_IGNORED,IMP-A,NB7-0123113-5,4,A00187-64,column 1 rate 2.5 plus Section 301 rate 12.5000 exceeds the 12.5 percent cap for JP,365.4
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0119706-3,3,B00050-58,column 1 rate 3.9 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,479.31
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0118857-5,2,B00134-85,column 1 rate 3.4 plus Section 301 rate 12.5000 exceeds the 12.5 percent cap for KR,442.03
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0120451-3,3,B00100-73,column 1 rate 5.3 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,1704.64
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0113616-1,1,C00006-34,column 1 rate 16.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,4044.0
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0114866-1,3,C00022-26,column 1 rate 16.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,1073.4
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0119376-5,8,B00134-85,column 1 rate 3.4 plus Section 301 rate 12.5000 exceeds the 12.5 percent cap for KR,280.67
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0113956-1,1,C00022-26,column 1 rate 16.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,6342.3
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0114615-2,1,C00006-34,column 1 rate 16.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,2722.8
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0113534-6,2,C00090-89,column 1 rate 7.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,133.95
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0113015-6,2,C00100-69,column 1 rate 7.0 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,1016.19
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0113596-5,3,C00110-65,column 1 rate 7.0 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,1452.08
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0120273-1,4,B00050-58,column 1 rate 3.9 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,472.6
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0114149-2,5,C00085-67,column 1 rate 20.0 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,867.3
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0118523-3,1,B00054-28,column 1 rate 6.0 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,224.64
+V13_S301FL_CAP_IGNORED,IMP-B,HL2-0119749-3,2,B00054-28,column 1 rate 6.0 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,2222.94
+V13_S301FL_CAP_IGNORED,IMP-C,CR5-0114727-5,4,C00138-39,column 1 rate 7.5 plus Section 301 rate 10.0000 exceeds the 10.0 percent cap for TW,1629.97

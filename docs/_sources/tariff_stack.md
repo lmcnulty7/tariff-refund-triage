@@ -1,6 +1,6 @@
 # Sources: the 2026 tariff stack
 
-All primary (P), read on 2026-12-20; copies cached in `data/raw/tariff_stack/`.
+Primary (P) unless marked (S), read on 2026-12-20; the court rows at the end were read on 2026-12-21. Copies cached in `data/raw/tariff_stack/` unless a row says otherwise.
 
 | fact | url | accessed |
 |---|---|---|
@@ -21,3 +21,8 @@ All primary (P), read on 2026-12-20; copies cached in `data/raw/tariff_stack/`.
 | (P) CSMS 68253075: Section 232 metals from 2026-04-06 on full customs value; headings 9903.82.02 to .17; 15% metal-weight threshold; manufacturing drawback only | https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4117593 | 2026-12-20 |
 | (P) CSMS 68855869: June adjustment effective 2026-06-08 (Proclamation 11032, 91 FR 34085); headings 9903.82.01 to .26; Metals HTS List attachment | https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d | 2026-12-20 |
 | (P) Proclamation 11021 of 2026-04-02, 91 FR 18201: clauses 13 and 14 limit drawback to manufacturing claims under conditions | https://www.federalregister.gov/documents/full_text/html/2026/04/09/2026-06960.html | 2026-12-20 |
+| (P) Court of International Trade, list of 2026 slip opinions (26-01 to 26-158): no opinion in the Section 301 forced-labor cases as of 2026-12-21. Copy cached | https://www.cit.uscourts.gov/slip-opinions | 2026-12-21 |
+| (P) Complaint, Burlap and Barrel, Inc. v. Greer, Court of International Trade No. 26-03345, filed 2026-07-24: challenges the Section 301 action on 60 economies; asks the court to set it aside, stop collection and refund the plaintiffs and a proposed class. Read from a docket mirror's copy of the filed document, not cached | https://storage.courtlistener.com/recap/gov.uscourts.cit.21433/gov.uscourts.cit.21433.2.0.pdf | 2026-12-21 |
+| (P) Complaint, State of Oregon et al. v. Trump, Court of International Trade No. 26-03467, filed 2026-08-03 by 25 states: three-judge court requested; asks for refunds to the plaintiff states. Read from a plaintiff state's copy of the filed document, not cached | https://oag.ca.gov/system/files/attachments/press-docs/tariffs-section-301-states-complaint-ecf-2.pdf | 2026-12-21 |
+| (S) Press report, published 2026-09-30: a panel of three judges of the Court of International Trade heard the consolidated challenges to the forced-labor duties that day and had not ruled. Not confirmed from a court document (confidence low) | https://www.cnbc.com/2026/09/30/trump-tariffs-trade-lawsuit.html | 2026-12-21 |
+| Not found on 2026-12-21: a court challenge to the Section 301 action on Brazil (web search only). Not searched: court challenges to the China Section 301 duties and to Section 232 | https://www.cit.uscourts.gov/slip-opinions | 2026-12-21 |

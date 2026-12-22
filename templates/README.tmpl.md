@@ -6,9 +6,9 @@
 >
 > **Rules as of {{as_of}}.** {{rules_as_of_note}}
 
-{{site_line}} In the repo, the same pages are [reports/ieepa_refund_triage_report.html](reports/ieepa_refund_triage_report.html) (one screen: headline, three numbers, deadline chart, top 10 actions), [corrections due](reports/corrections_report.html), [drawback](reports/drawback_report.html), [Section 122](reports/s122_report.html) and the [full report](reports/full_report.html).
+{{site_line}} In the repo, the same pages are [reports/index.html](reports/index.html) (home), [corrections due](reports/corrections_report.html), [drawback](reports/drawback_report.html), [2026 tariffs](reports/tariffs_2026_report.html) with the [Section 122 refund calendar](reports/s122_report.html), [IEEPA refunds](reports/ieepa_refund_triage_report.html) (headline, three numbers, top 10 actions, deadline chart) and the [full report](reports/full_report.html).
 
-This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into a route (claim in CAPE now, wait for the CAPE class phase, or review the filing first, with protest and Court of International Trade filings kept as the fallback) and ranks the work by deadline, then dollars. It then follows the same entries into the duties that replaced IEEPA in 2026 (the Section 122 surcharge, two Section 301 actions and Section 232), prices every line from one rules file, and checks the filings against it. Every filing error it finds is routed to the correction that can still fix it (post summary correction, protest, USMCA claim or prior disclosure) with an owner and a deadline. It also builds a drawback claim ledger, screens for missed USMCA claims, and models tariff scenarios against today's stack.
+This project takes ACE-style entry data, isolates IEEPA duty at line level, sorts every entry into a route (claim in CAPE now, wait for the CAPE class phase, or review the filing first, with protest and Court of International Trade filings kept as the fallback) and ranks the work by deadline, then dollars. It then follows the same entries into the duties that apply after IEEPA (the Section 122 surcharge, two 2026 Section 301 actions and Section 232), prices every line from one rules file, and checks the filings against it. Every filing error it finds is routed to the correction that can still fix it (post summary correction, protest, USMCA claim or prior disclosure) with an owner and a deadline. It also builds a drawback claim ledger, screens for missed USMCA claims, and models tariff scenarios against today's stack.
 
 Built with Claude Code under my direction: I set the scope and rules, reviewed the sources and can explain every part. The reasoning behind each choice is in [DECISIONS.md](DECISIONS.md).
 
@@ -84,8 +84,8 @@ The client memo is in [deliverables/client_memo.md](deliverables/client_memo.md)
 ```bash
 make all      # venv, reference pulls, synthetic data, warehouse, validations, analytics, T-SQL, deliverables, lint, tests
 make app      # Streamlit app: "Action list" (default) and "Supporting analysis" (data quality, drawback, USMCA, scenarios)
-make report   # rebuild reports/ieepa_refund_triage_report.html (summary) and reports/full_report.html
-make site     # rebuild site/ (the same two pages, with web links) for Cloudflare Pages
+make report   # rebuild reports/: the home page, the topic pages and full_report.html
+make site     # rebuild site/ (the same pages with web links, plus the list downloads) for Cloudflare Pages
 make csharp   # check V03 in C# with LINQ (part of make all; skipped with a message if .NET is not in ./.dotnet)
 ```
 
@@ -125,7 +125,7 @@ The pipeline was deployed and run on Azure on 2026-11-23: raw files in ADLS Gen2
 | `src/` | `refdata`, `synth`, `warehouse`, `validation`, `analytics`, `deliver`, `azure_deploy` |
 | `sql/duckdb/`, `sql/tsql/`, `sql/tsql_overrides/` | staging, marts, validation, triage and analytics SQL; T-SQL transpiles; hand-tuned T-SQL for Azure SQL |
 | `app/` | Streamlit app (`main.py`, two pages in `app_pages/`) |
-| `reports/` | one-screen summary, corrections due, drawback, Section 122, and the full static report |
+| `reports/` | home page, corrections due, drawback, 2026 tariffs, the Section 122 calendar, IEEPA refunds, and the full static report |
 | `deliverables/` | client memo, one-pager |
 | `exports/powerbi/`, `handoff/` | star schema exports; Power BI, Alteryx and Power Automate build guides; deployed ADF definitions and a Fabric reference layout |
 | `scripts/` | `azure_up.sh` (create and load the Azure deployment, idempotent), `azure_down.sh` (delete it) |
@@ -134,5 +134,5 @@ The pipeline was deployed and run on Azure on 2026-11-23: raw files in ADLS Gen2
 | `docs/learn/` | module walkthroughs, review questions, SQL katas |
 | `exercises/classification/` | 20 classification exercises with GRI reasoning and CBP rulings |
 | `docs/data_dictionary.md` | every table and field |
-| `site/` | static site served by Cloudflare Pages, built from the reports by `make site` |
+| `site/` | static site served by Cloudflare Pages, built from the reports by `make site`; `site/data/` holds the lists the pages offer as CSV downloads |
 | `DECISIONS.md`, `SOURCES.md`, `DATA_SOURCES.md`, `LICENSE` | decisions log, sources for every rule, data terms and attribution, MIT license |

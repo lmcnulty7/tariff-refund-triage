@@ -171,6 +171,16 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         f"({out['s301fl_total']} and {out['s301br_total']}) and Section 232 on auto parts and metals "
         f"({out['s232_auto_total']} and {out['s232_metals_total']}). Four stacking checks found "
         f"{out['stack_exceptions']} lines carrying {out['stack_duty_not_owed']} of duty that was not owed or not filed.")
+    # the 2026 tariffs page: a one-sentence headline, with the breakdown of the total as body text
+    out["stack_headline_short"] = (
+        f"Since IEEPA collection ended, the same importers paid {out['stack_2026_total']} under the 2026 duty stack, "
+        f"and {out['stack_exceptions']} entry lines carry {out['stack_duty_not_owed']} of duty that was not owed or "
+        f"not filed.")
+    out["stack_breakdown_sentence"] = (
+        f"The {out['stack_2026_total']} was paid from 2026-02-24, the day after IEEPA collection ended: the Section "
+        f"122 surcharge ({out['s122_total']}), the two 2026 Section 301 actions ({out['s301fl_total']} and "
+        f"{out['s301br_total']}) and Section 232 on auto parts and metals ({out['s232_auto_total']} and "
+        f"{out['s232_metals_total']}).")
     # correction router (config/correction_rules.yaml): what can still be fixed, by which tool and by when
     c = a["corrections"]
     out.update({
@@ -186,13 +196,16 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         "corr_due30_lines": f"{c['due_30d_lines']:,}", "corr_due30_duty": usd(c["due_30d_duty"]),
         "corr_psc_before_cape": f"{c['psc_before_cape_lines']:,}",
     })
-    out["corr_headline_sentence"] = (
+    # one sentence for the page headline; the rest is body text on the page and follows it in the docs
+    out["corr_headline_short"] = (
         f"{out['corr_overpaid']} of overpaid duty can still be recovered and {out['corr_underpaid']} of underpaid "
-        f"duty still has to be put right, on {out['corr_dollar_lines']} entry lines. Another "
-        f"{out['corr_no_duty_lines']} lines need a correction that changes no duty, and "
+        f"duty still has to be put right, on {out['corr_dollar_lines']} entry lines.")
+    out["corr_headline_detail"] = (
+        f"Another {out['corr_no_duty_lines']} lines need a correction that changes no duty, and "
         f"{out['corr_fix_at_source_lines']} can no longer be corrected on the entry and are fixed at source. "
         f"{out['corr_due30_lines']} lines have a filing deadline within 30 days, {out['corr_due30_dollar_lines']} of "
         f"them with duty at stake.")
+    out["corr_headline_sentence"] = f"{out['corr_headline_short']} {out['corr_headline_detail']}"
     out["corr_closed_sentence"] = (
         f"{out['corr_closed_overpaid']} of overpaid duty on {out['corr_closed_lines']} lines can no longer be "
         f"recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended.")
@@ -277,6 +290,7 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     s = a["s122"]
     srules = yaml.safe_load((CONFIG / "s122_rules.yaml").read_text())
     out["s122_status_note"] = " ".join(srules["status"]["reader_note"].split()).format(as_read=srules["as_read_date"])
+    out["s122_status_short"] = " ".join(srules["status"]["reader_short"].split())
     out["s122_limits_note"] = " ".join(srules["limits_note"].split())
     out.update({
         "s122_in_dispute": usd(s["in_dispute_duty"]), "s122_in_dispute_entries": f"{s['in_dispute_entries']:,}",

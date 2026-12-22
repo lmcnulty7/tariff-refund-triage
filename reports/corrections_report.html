@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Corrections Due</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Corrections due: Trade duty recovery workbench</title>
 <style>
 :root { color-scheme: light; --bg:#fcfcfb; --ink:#0b0b0b; --ink2:#52514e; --ink3:#6f6e69; --line:#e6e5e1;
   --card:#ffffff; --accent:#2a78d6; }
@@ -12,6 +12,47 @@ body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, 
   margin: 0; font-size: 14px; }
 main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
 a { color: var(--accent); }
+.nav { background: var(--card); border-bottom: 1px solid var(--line); }
+.nav-in { max-width: 1120px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.nav a { color: var(--ink2); text-decoration: none; font-size: 13.5px; padding: 10px 0 8px;
+  border-bottom: 2px solid transparent; white-space: nowrap; }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+.question { font-size: 15px; line-height: 1.45; color: var(--ink2); margin: 4px 0 0; max-width: 900px; }
+.dl { font-weight: 600; }
+.lead { font-size: 15px; line-height: 1.45; margin: -6px 0 14px; max-width: 900px; }
+.btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600;
+  font-size: 14px; padding: 8px 14px; border-radius: 6px; margin-top: 10px; }
+.tbl.wrap th, .tbl.wrap td { white-space: normal; vertical-align: top; line-height: 1.45; }
+.tbl.wrap td:first-child, .tbl.wrap tr.total td { color: var(--ink); font-weight: 600; }
+.tbl.wrap .num { white-space: nowrap; }
+.tbl.wrap .sub { display: block; font-weight: 400; color: var(--ink3); font-size: 12px; white-space: normal; }
+.tbl.wrap .src { display: block; color: var(--ink3); font-size: 12px; margin-top: 3px; }
+main > section.card { margin-bottom: 14px; }
+.home h1 { font-size: 30px; margin: 8px 0 2px; }
+.byline { font-size: 14px; color: var(--ink2); margin: 0 0 10px; }
+.lede { font-size: 18px; line-height: 1.4; margin: 0 0 8px; max-width: 840px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 16px 0 18px; }
+.qcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+  border-radius: 8px; padding: 14px; color: var(--ink); text-decoration: none; }
+@supports (grid-template-rows: subgrid) { .qcard { display: grid; grid-template-rows: subgrid; grid-row: span 5;
+  row-gap: 0; } }
+.qcard:hover, .qcard:focus-visible { border-color: var(--accent); }
+.qcard h2 { font-size: 16px; margin: 0 0 6px; color: var(--accent); }
+.qcard .q { font-size: 13.5px; line-height: 1.4; margin: 0 0 12px; flex: 1 0 auto; }
+.qcard .v { font-size: 30px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.qcard .l { font-size: 12.5px; color: var(--ink2); }
+.qcard .in { font-size: 12.5px; line-height: 1.45; color: var(--ink3); margin: 10px 0 0; padding-top: 10px;
+  border-top: 1px solid var(--line); }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin: 0; padding: 0;
+  list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding-left: 30px; font-size: 13px; line-height: 1.45;
+  color: var(--ink2); }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 21px; height: 21px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 12px;
+  font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.steps b { display: block; color: var(--ink); font-size: 14px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0 0 6px; }
@@ -38,18 +79,26 @@ footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px;
 .full h2 { font-size: 18px; margin: 30px 0 8px; border-top: 1px solid var(--line); padding-top: 18px; }
 .full h3 { font-size: 15px; margin: 18px 0 6px; } .full p { color: var(--ink2); line-height: 1.5; max-width: 860px; }
 .full .card { margin: 10px 0; }
-@media (max-width: 760px) { .tiles, .row { grid-template-columns: 1fr; } .headline { font-size: 18px; } }
-</style></head><body>
+@media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .tiles, .row, .steps { grid-template-columns: 1fr; } .headline { font-size: 18px; }
+  .nav-in { gap: 0 16px; }
+  .tbl.wrap, .tbl.wrap tbody { display: block; width: 100%; } .tbl.wrap colgroup, .tbl.wrap thead { display: none; }
+  .tbl.wrap tr { display: block; padding: 8px 0;
+    border-bottom: 1px solid var(--line); }
+  .tbl.wrap td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; border: 0; padding: 3px 0;
+    text-align: left; }
+  .tbl.wrap td::before { content: attr(data-label); color: var(--ink3); font-weight: 400; }
+  .tbl.wrap td > * { grid-column: 2; } .tbl.wrap td:empty { display: none; } }
+@media (max-width: 560px) { .cards { grid-template-columns: 1fr; } .home h1 { font-size: 25px; }
+  .lede { font-size: 16.5px; } }
+</style></head><body><nav class="nav" aria-label="Pages"><div class="nav-in"><a href="index.html">Home</a><a href="corrections_report.html" aria-current="page">Corrections</a><a href="drawback_report.html">Drawback</a><a href="tariffs_2026_report.html">2026 tariffs</a><a href="ieepa_refund_triage_report.html">IEEPA refunds</a><a href="full_report.html">Full report</a><a href="../">Code</a></div></nav>
 <main>
 <header id="report-header">
-<p class="eyebrow">Portfolio project &middot; analysis date 2026-12-20 &middot;
-<a href="ieepa_refund_triage_report.html">IEEPA refund summary</a> &middot; <a href="drawback_report.html">drawback</a> &middot;
-<a href="full_report.html">full report</a></p>
+<p class="eyebrow">All entry-level data is synthetic &middot; analysis date 2026-12-20</p>
 <h1>Corrections due</h1>
-<p class="notice">All entry-level data is synthetic: three fictional importers and six fictional brokers. The
-correction rules (PSC window, protest, 19 U.S.C. 1520(d), prior disclosure) are real and sourced.</p>
+<p class="question" id="question">Which filing errors can still be corrected, with which tool, and by when?</p>
 </header>
-<p class="headline" id="headline">$1.78M of overpaid duty can still be recovered and $1.85M of underpaid duty still has to be put right, on 1,662 entry lines. Another 514 lines need a correction that changes no duty, and 1,193 can no longer be corrected on the entry and are fixed at source. 153 lines have a filing deadline within 30 days, 109 of them with duty at stake.</p>
+<p class="headline" id="headline">$1.78M of overpaid duty can still be recovered and $1.85M of underpaid duty still has to be put right, on 1,662 entry lines.</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">$1.78M</div><div class="l">overpaid, still recoverable</div>
 <div class="s">910 lines: PSC, protest or USMCA claim</div></div>
@@ -57,6 +106,15 @@ correction rules (PSC window, protest, 19 U.S.C. 1520(d), prior disclosure) are 
 <div class="s">752 lines: PSC with payment, or prior disclosure</div></div>
 <div class="tile"><div class="v">153</div><div class="l">lines due within 30 days</div>
 <div class="s">$197K of duty; 69 of the lines are PSCs</div></div>
+</section>
+<p class="note" id="headline-detail" style="margin:0 0 14px">Another 514 lines need a correction that changes no duty, and 1,193 can no longer be corrected on the entry and are fixed at source. 153 lines have a filing deadline within 30 days, 109 of them with duty at stake.</p>
+<section class="card" id="actions">
+<h2>Top 10 corrections</h2>
+<p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90, none), then by
+duty. A plus sign is duty to recover, a minus sign is duty owed.
+<a class="dl" href="../outputs/correction_action_list.csv" download>Download the ranked list (CSV)</a>: the first 1,000 corrections.
+<a class="dl" href="../outputs/psc_requests_by_broker.csv" download>Download the request sheet for each broker (CSV)</a>.</p>
+<table class="tbl"><thead><tr><th class="num">Rank</th><th class="">Entry, line</th><th class="">Broker</th><th class="">Issue</th><th class="">Tool</th><th class="num">Duty</th><th class="">Deadline</th><th class="num">Days left</th></tr></thead><tbody><tr><td class="num">1</td><td class="">CR5-0106181-5, 4</td><td class="">Tamsin Vale Customs Brokers</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$8K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">2</td><td class="">CR5-0102680-0, 7</td><td class="">Tamsin Vale Customs Brokers</td><td class="">duplicate line</td><td class="">Post summary correction</td><td class="num">+$7K</td><td class="">2026-12-21</td><td class="num">1</td></tr><tr><td class="num">3</td><td class="">HL2-0105743-2, 8</td><td class="">Brightwater Quay Brokerage</td><td class="">duplicate line</td><td class="">Post summary correction</td><td class="num">+$5K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">4</td><td class="">HL2-0117756-0, 3</td><td class="">Brightwater Quay Brokerage</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$3K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">5</td><td class="">CR5-0103597-5, 9</td><td class="">Larkhaven Border Brokerage</td><td class="">part filed under several HTS codes</td><td class="">Post summary correction</td><td class="num">+$3K</td><td class="">2026-12-22</td><td class="num">2</td></tr><tr><td class="num">6</td><td class="">NB7-0119478-8, 7</td><td class="">Quillfeather Border Brokerage</td><td class="">USMCA claim not made</td><td class="">Post-importation USMCA claim</td><td class="num">+$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">7</td><td class="">HL2-0107840-4, 4</td><td class="">Brightwater Quay Brokerage</td><td class="">value does not match invoice</td><td class="">Post summary correction</td><td class="num">-$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">8</td><td class="">CR5-0102434-2, 3</td><td class="">Tamsin Vale Customs Brokers</td><td class="">value does not match invoice</td><td class="">Protest</td><td class="num">+$2K</td><td class="">2026-12-23</td><td class="num">3</td></tr><tr><td class="num">9</td><td class="">HL2-0103463-9, 2</td><td class="">Brightwater Quay Brokerage</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">10</td><td class="">NB7-0114149-0, 2</td><td class="">Marrowstone Ocean Brokerage</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr></tbody></table>
 </section>
 <section class="row" id="deadlines">
 <div class="card"><h2>Duty to correct by deadline month and tool, next 12 months</h2><div style="height:300px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
@@ -71,15 +129,7 @@ only helps before CBP opens a formal investigation.</p>
 USMCA claim period.</p>
 </div>
 </section>
-<section class="card" id="actions">
-<h2>Top 10 corrections</h2>
-<p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90, none), then by
-duty. A plus sign is duty to recover, a minus sign is duty owed. Full list:
-<code>outputs/correction_action_list.csv</code>; the sheet to send each broker:
-<code>outputs/psc_requests_by_broker.csv</code>.</p>
-<table class="tbl"><thead><tr><th class="num">Rank</th><th class="">Entry, line</th><th class="">Broker</th><th class="">Issue</th><th class="">Tool</th><th class="num">Duty</th><th class="">Deadline</th><th class="num">Days left</th></tr></thead><tbody><tr><td class="num">1</td><td class="">CR5-0106181-5, 4</td><td class="">Tamsin Vale Customs Brokers</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$8K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">2</td><td class="">CR5-0102680-0, 7</td><td class="">Tamsin Vale Customs Brokers</td><td class="">duplicate line</td><td class="">Post summary correction</td><td class="num">+$7K</td><td class="">2026-12-21</td><td class="num">1</td></tr><tr><td class="num">3</td><td class="">HL2-0105743-2, 8</td><td class="">Brightwater Quay Brokerage</td><td class="">duplicate line</td><td class="">Post summary correction</td><td class="num">+$5K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">4</td><td class="">HL2-0117756-0, 3</td><td class="">Brightwater Quay Brokerage</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$3K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">5</td><td class="">CR5-0103597-5, 9</td><td class="">Larkhaven Border Brokerage</td><td class="">part filed under several HTS codes</td><td class="">Post summary correction</td><td class="num">+$3K</td><td class="">2026-12-22</td><td class="num">2</td></tr><tr><td class="num">6</td><td class="">NB7-0119478-8, 7</td><td class="">Quillfeather Border Brokerage</td><td class="">USMCA claim not made</td><td class="">Post-importation USMCA claim</td><td class="num">+$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">7</td><td class="">HL2-0107840-4, 4</td><td class="">Brightwater Quay Brokerage</td><td class="">value does not match invoice</td><td class="">Post summary correction</td><td class="num">-$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">8</td><td class="">CR5-0102434-2, 3</td><td class="">Tamsin Vale Customs Brokers</td><td class="">value does not match invoice</td><td class="">Protest</td><td class="num">+$2K</td><td class="">2026-12-23</td><td class="num">3</td></tr><tr><td class="num">9</td><td class="">HL2-0103463-9, 2</td><td class="">Brightwater Quay Brokerage</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr><tr><td class="num">10</td><td class="">NB7-0114149-0, 2</td><td class="">Marrowstone Ocean Brokerage</td><td class="">Section 122 duty outside its dates</td><td class="">Extension request, then PSC</td><td class="num">+$2K</td><td class="">2026-12-24</td><td class="num">4</td></tr></tbody></table>
-</section>
-<section class="card" id="by-tool" style="margin-top:14px">
+<section class="card" id="by-tool">
 <h2>Which tool applies</h2>
 <p class="note" style="margin:0 0 6px">A post summary correction is possible until the earlier of 300 days after
 entry and 15 days before scheduled liquidation. After liquidation an overpayment needs a protest within 180 days and
@@ -87,7 +137,7 @@ an underpayment a prior disclosure. A USMCA claim that was not made is a 19 U.S.
 importation, never a PSC. IEEPA duty is not in these figures: it is recovered through the refund routes.</p>
 <table class="tbl"><thead><tr><th class="">Tool</th><th class="num">Lines</th><th class="num">Entries</th><th class="num">Overpaid, to recover</th><th class="num">Underpaid, owed</th><th class="">Earliest deadline</th></tr></thead><tbody><tr><td class="">Post summary correction</td><td class="num">1,078</td><td class="num">888</td><td class="num">$1.1M</td><td class="num">$915K</td><td class="">2026-12-20</td></tr><tr><td class="">Extension request, then PSC</td><td class="num">33</td><td class="num">30</td><td class="num">$54K</td><td class="num">$0</td><td class="">2026-12-24</td></tr><tr><td class="">Protest</td><td class="num">117</td><td class="num">106</td><td class="num">$268K</td><td class="num">$0</td><td class="">2026-12-23</td></tr><tr><td class="">Post-importation USMCA claim</td><td class="num">492</td><td class="num">381</td><td class="num">$402K</td><td class="num">$0</td><td class="">2026-12-23</td></tr><tr><td class="">Prior disclosure</td><td class="num">456</td><td class="num">429</td><td class="num">$0</td><td class="num">$926K</td><td class="">none</td></tr><tr><td class="">Fix at source</td><td class="num">1,193</td><td class="num">1,064</td><td class="num">$0</td><td class="num">$0</td><td class="">none</td></tr><tr><td class="">Closed</td><td class="num">1,227</td><td class="num">1,020</td><td class="num">$1.7M</td><td class="num">$0</td><td class="">none</td></tr></tbody></table>
 </section>
-<section class="card" id="by-broker" style="margin-top:14px">
+<section class="card" id="by-broker">
 <h2>By broker</h2>
 <p class="note" style="margin:0 0 6px">Each importer uses one broker for land-border entries and one for ocean
 entries. 55 PSC lines sit on entries that also have an IEEPA refund to claim in
@@ -97,10 +147,10 @@ CAPE: CBP asks for the PSC first.</p>
 <table class="tbl"><thead><tr><th class="">Broker (fictional)</th><th class="">Most frequent issue</th><th class="num">Per 1,000 lines filed</th><th class="num">Candidates</th></tr></thead><tbody><tr><td class="">Quillfeather Border Brokerage</td><td class="">USMCA claim not made</td><td class="num">100.3</td><td class="num">1,082</td></tr><tr><td class="">Quillfeather Border Brokerage</td><td class="">origin differs from part master</td><td class="num">13.3</td><td class="num">143</td></tr><tr><td class="">Marrowstone Ocean Brokerage</td><td class="">origin differs from part master</td><td class="num">14.0</td><td class="num">181</td></tr><tr><td class="">Marrowstone Ocean Brokerage</td><td class="">value does not match invoice</td><td class="num">12.2</td><td class="num">157</td></tr><tr><td class="">Copperline Border Services</td><td class="">USMCA claim not made</td><td class="num">63.4</td><td class="num">104</td></tr><tr><td class="">Copperline Border Services</td><td class="">part filed under several HTS codes</td><td class="num">28.7</td><td class="num">47</td></tr><tr><td class="">Brightwater Quay Brokerage</td><td class="">part filed under several HTS codes</td><td class="num">15.4</td><td class="num">294</td></tr><tr><td class="">Brightwater Quay Brokerage</td><td class="">origin differs from part master</td><td class="num">12.3</td><td class="num">235</td></tr><tr><td class="">Larkhaven Border Brokerage</td><td class="">USMCA claim not made</td><td class="num">98.1</td><td class="num">208</td></tr><tr><td class="">Larkhaven Border Brokerage</td><td class="">part filed under several HTS codes</td><td class="num">19.8</td><td class="num">42</td></tr><tr><td class="">Tamsin Vale Customs Brokers</td><td class="">part filed under several HTS codes</td><td class="num">14.7</td><td class="num">186</td></tr><tr><td class="">Tamsin Vale Customs Brokers</td><td class="">origin differs from part master</td><td class="num">13.9</td><td class="num">177</td></tr></tbody></table>
 </section>
 <footer id="report-footer">
-Synthetic data: the importers, brokers, entries, parts and invoices are fictional. The correction rules are real and
-sourced. Not legal advice; not affiliated with any firm.<br>
-<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a> &middot;
-<a href="ieepa_refund_triage_report.html">IEEPA refund summary</a> &middot; <a href="full_report.html">Full report</a>
+All entry-level data is synthetic: three fictional importers and six fictional brokers, with fictional entries, parts
+and invoices. The correction rules (PSC window, protest, 19 U.S.C. 1520(d), prior disclosure) are real and sourced.
+Not legal advice; not affiliated with any firm.<br>
+<a href="../README.md">README</a> &middot; <a href="../SOURCES.md">SOURCES.md</a>
 </footer>
 </main>
 <script>

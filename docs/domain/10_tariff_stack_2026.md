@@ -64,6 +64,13 @@ Each line has an entered value of $10,000. "Base" is the column 1 duty on the Ch
 | 31 | Germany, steel bolt | 2026-03-10 | before 2026-04-06, not modeled as Section 232: base $850; Section 122 $1,000 | $1,000 | $1,850 |
 | 32 | Kenya, mug (not one of the 60 economies) | 2026-08-15 | base $1,000; no additional duty | $0 | $1,000 |
 
+## Legal status, read on 2026-12-21
+
+- **Section 122.** Ended 2026-07-23. Held unlawful on 2026-05-07 for three importers only, and that judgment is stayed on appeal; see `12_section_122_refunds.md`.
+- **Section 301, forced labor.** In force and under challenge at the Court of International Trade. Importers sued on 2026-07-24 (No. 26-03345) and 25 states on 2026-08-03 (No. 26-03467); both complaints ask the court to set the action aside and order refunds [12][13]. The court's list of slip opinions had no decision in these cases on 2026-12-21 [14]. A press report says the cases were consolidated and argued before three judges on 2026-09-30; that was not confirmed from a court document [15]. Nothing is sized as recoverable.
+- **Section 301, Brazil.** In force. A web search found no court challenge.
+- **Section 301, China, and Section 232.** In force. Court challenges were not researched.
+
 ## Common data quality issues
 
 - A Section 232 duty row and a forced-labor duty row on the same line (the exemption heading 9903.05.90 should replace the second).
@@ -93,3 +100,7 @@ Each line has an entered value of $10,000. "Base" is the column 1 duty on the Ch
 9. Proclamation 11021 of 2026-04-02, 91 FR 18201, https://www.federalregister.gov/documents/full_text/html/2026/04/09/2026-06960.html
 10. CBP, CSMS 68253075 and CSMS 68855869 (June adjustment, Proclamation 11032, 91 FR 34085), with the Metals HTS List, https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d
 11. CBP, CSMS 69668138, order of reporting (2026-08-27), https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4270d2a
+12. Complaint, Burlap and Barrel, Inc. v. Greer, Court of International Trade No. 26-03345 (filed 2026-07-24), copy on a docket mirror, https://storage.courtlistener.com/recap/gov.uscourts.cit.21433/gov.uscourts.cit.21433.2.0.pdf
+13. Complaint, State of Oregon et al. v. Trump, Court of International Trade No. 26-03467 (filed 2026-08-03), copy on a plaintiff state's site, https://oag.ca.gov/system/files/attachments/press-docs/tariffs-section-301-states-complaint-ecf-2.pdf
+14. Court of International Trade, slip opinions (26-01 to 26-158 on 2026-12-21), https://www.cit.uscourts.gov/slip-opinions
+15. CNBC, report of the hearing (2026-09-30), https://www.cnbc.com/2026/09/30/trump-tariffs-trade-lawsuit.html

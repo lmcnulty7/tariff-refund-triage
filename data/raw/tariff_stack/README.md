@@ -14,6 +14,7 @@ Fetched on 2026-12-20 with a plain script (no login, no key). CBP CSMS bulletins
 | `csms_69302472_s301_brazil.html`, `s301_brazil_hts_list.pdf` | CSMS 69302472 and its HTS list, https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42178c8 |
 | `fr_2026-14542_s301_brazil.txt` | 91 FR 45516, https://www.federalregister.gov/documents/full_text/text/2026/07/20/2026-14542.txt |
 | `csms_69535943_drawback_block.html`, `csms_69567203_drawback_fix.html` | Drawback validations for the two Section 301 actions, https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42508c7 and .../42582e3 |
+| `cit_slip_opinions_2026-12-21.html` | Court of International Trade, list of 2026 slip opinions (26-01 to 26-158), fetched 2026-12-21 to check for a decision in the Section 301 forced-labor cases (none listed), https://www.cit.uscourts.gov/slip-opinions |
 | `csms_69668138_reporting_order.html` | Order of reporting, https://content.govdelivery.com/accounts/USDHSCBP/bulletins/4270d2a |
 | `csms_64913145_s232_autoparts.html`, `csms_64916652_s232_autoparts_upd.html`, `auto_parts_hts_list.pdf` | Section 232 auto parts and the note 33(g) list, https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3de7ef9 |
 | `csms_65236574_s232_usmca_parts.html` | Stacking priority under EO 14289, https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3e36e5e |

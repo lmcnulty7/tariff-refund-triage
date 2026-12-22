@@ -41,7 +41,7 @@ analytics:    ## refund triage, drawback, FTA utilization, tariff scenarios
 transpile:    ## sql/duckdb -> sql/tsql via sqlglot
 	$(PY) -m warehouse.transpile
 
-report:       ## static plotly reports: one-screen summary plus full_report.html in reports/
+report:       ## static plotly reports in reports/: home, four topic pages, full report
 	$(PY) -m deliver.report
 
 exports:      ## Power BI star schema as CSV and parquet
@@ -50,7 +50,7 @@ exports:      ## Power BI star schema as CSV and parquet
 docs:         ## render README, memo, one-pager and handoff guides with numbers from outputs/metrics.json
 	$(PY) -m deliver.render_docs
 
-site:         ## static site for Cloudflare Pages (site/), derived from the two reports
+site:         ## static site for Cloudflare Pages (site/), derived from the reports, with the list downloads
 	$(PY) -m deliver.site
 
 deliverables: report exports docs site

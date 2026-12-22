@@ -1,33 +1,51 @@
 """Static site for Cloudflare Pages: site/ is derived from the generated reports.
 
-site/index.html        the one-screen summary (reports/ieepa_refund_triage_report.html)
-site/full_report.html  every chart and table (reports/full_report.html)
+site/index.html        the home page: what the project does, one card per topic (reports/index.html)
 site/corrections.html  the correction router: what to fix, with which tool, by when (reports/corrections_report.html)
 site/drawback.html     the drawback claim ledger: what is claimable, by which method (reports/drawback_report.html)
+site/tariffs-2026.html which tariffs apply after IEEPA, what was paid, what was filed wrong (reports/tariffs_2026_report.html)
 site/section122.html   the Section 122 calendar: dates that keep a refund possible (reports/s122_report.html)
+site/ieepa.html        the IEEPA refund triage (reports/ieepa_refund_triage_report.html)
+site/full_report.html  every chart and table (reports/full_report.html)
+site/data/*.csv        the lists the pages offer as downloads, copied byte for byte from outputs/
 site/_headers          response headers Cloudflare Pages applies to every path
 
-Nothing is re-computed and no number is typed here. The only edits are to links: the reports link to
+Nothing is re-computed and no number is typed here. The only edits are to links. The reports link to
 ../README.md and ../SOURCES.md, which do not exist on a web host, so they become absolute links to the public
-repository named in config/site.yaml, and each page gets a link to the code. With no repository configured yet
-the links become plain text. Each edit asserts that it found its target, so a change to the report layout
-fails here instead of silently shipping a broken page.
+repository named in config/site.yaml, and the menu's Code item becomes the link to that repository. With no
+repository configured yet those links become plain text and the Code item is dropped. Download links point at
+../outputs/ in the reports and at data/ here. Each edit asserts that it found its target, so a change to the
+report layout fails here instead of silently shipping a broken page.
 """
 from __future__ import annotations
 
 import html
 import re
+import shutil
 
 import yaml
 
-from common.paths import CONFIG, REPORTS, ROOT
-from deliver.report import CORRECTIONS_FILE, DRAWBACK_FILE, FULL_FILE, S122_FILE, SUMMARY_FILE
+from common.paths import CONFIG, OUTPUTS, REPORTS, ROOT
+from deliver.report import (
+    CORRECTIONS_FILE,
+    DRAWBACK_FILE,
+    FULL_FILE,
+    HOME_FILE,
+    S122_FILE,
+    SUMMARY_FILE,
+    TARIFFS_FILE,
+)
 
 SITE = ROOT / "site"
-PAGES = {SUMMARY_FILE: "index.html", FULL_FILE: "full_report.html", CORRECTIONS_FILE: "corrections.html",
-         DRAWBACK_FILE: "drawback.html", S122_FILE: "section122.html"}
+DATA_DIR = "data"
+PAGES = {HOME_FILE: "index.html", CORRECTIONS_FILE: "corrections.html", DRAWBACK_FILE: "drawback.html",
+         TARIFFS_FILE: "tariffs-2026.html", S122_FILE: "section122.html", SUMMARY_FILE: "ieepa.html",
+         FULL_FILE: "full_report.html"}
 REPO_RELATIVE = re.compile(r'<a href="\.\./([^"]+)">(.*?)</a>')
-EYEBROW = '<p class="eyebrow">Portfolio project'
+CODE_LINK = re.compile(r'<a href="\.\./">(.*?)</a>')                      # the repository root (deliver.report.CODE_HREF)
+# a download link (deliver.report.csv_link): a file in outputs/ or one folder below it; site/data/ is flat
+OUTPUT_LINK = re.compile(r'href="\.\./outputs/((?:[a-z_]+/)?([A-Za-z0-9_]+\.csv))"')
+NAV = '<nav class="nav"'
 HEADERS = """/*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -52,8 +70,14 @@ def template_values() -> dict:
     s = load_site()
     if s["site_url"]:
         host = s["site_url"].removeprefix("https://")
-        line = (f"**Live site:** [{host}]({s['site_url']}) (the one-screen summary and the full report, "
-                "nothing to install).")
+        url = s["site_url"]
+        topics = ", ".join(f"[{label}]({url}/{PAGES[src]})" for label, src in
+                           (("corrections", CORRECTIONS_FILE), ("drawback", DRAWBACK_FILE),
+                            ("2026 tariffs", TARIFFS_FILE), ("IEEPA refunds", SUMMARY_FILE)))
+        line = (f"**Live site:** [{host}]({url}) (nothing to install). The home page says what the project does "
+                f"and links one page per question: {topics}, and the [full report]({url}/{PAGES[FULL_FILE]}). "
+                f"The [Section 122 refund calendar]({url}/{PAGES[S122_FILE]}) sits under 2026 tariffs. "
+                "Every list on a page is a CSV download.")
     else:
         line = "**Live site:** link to be added when the site is deployed."
     return {"site_line": line}
@@ -66,15 +90,20 @@ def to_site(page: str, site: dict) -> str:
     def repo_link(m: re.Match) -> str:
         return f'<a href="{html.escape(repo)}/blob/{branch}/{m.group(1)}">{m.group(2)}</a>' if repo else m.group(2)
 
+    assert page.count(NAV) == 1, "report menu changed; update deliver/site.py"
+    page = OUTPUT_LINK.sub(rf'href="{DATA_DIR}/\2"', page)
+    page = CODE_LINK.sub(lambda m: f'<a href="{html.escape(repo)}">{m.group(1)}</a>' if repo else "", page)
     page = REPO_RELATIVE.sub(repo_link, page)
     assert "../" not in page, "a repo-relative link survived"
     for src, dest in PAGES.items():  # links between the report pages follow their site names
         page = page.replace(f'href="{src}"', f'href="{dest}"')
-    assert page.count(EYEBROW) == 1, "report header changed; update deliver/site.py"
-    if repo:
-        page = page.replace(EYEBROW, f'<p class="eyebrow"><a href="{html.escape(repo)}">Code on GitHub</a> '
-                                     f'&middot; Portfolio project')
     return page
+
+
+def downloads() -> dict[str, str]:
+    """The files the report pages offer as downloads: name in site/data/ -> path under outputs/."""
+    found = {name: rel for src in PAGES for rel, name in OUTPUT_LINK.findall((REPORTS / src).read_text())}
+    return dict(sorted(found.items()))
 
 
 def main() -> None:
@@ -84,9 +113,22 @@ def main() -> None:
         out = SITE / dest
         out.write_text(to_site((REPORTS / src).read_text(), site))
         print(f"wrote {out.relative_to(ROOT)} ({out.stat().st_size / 1024:.0f} KB)")
+    data = SITE / DATA_DIR
+    data.mkdir(exist_ok=True)
+    wanted = downloads()
+    for old in data.iterdir():  # a list no page links to any more is not left behind
+        if old.name not in wanted:
+            old.unlink()
+    for name, rel in wanted.items():
+        shutil.copyfile(OUTPUTS / rel, data / name)
+    print(f"wrote {data.relative_to(ROOT)}/ ({len(wanted)} lists, "
+          f"{sum((data / n).stat().st_size for n in wanted) / 1024:.0f} KB)")
     (SITE / "_headers").write_text(HEADERS)
     if not site["repo_url"]:
         print("site: no repo_url in config/site.yaml yet, pages carry no code link")
+    for stale in SITE.glob("*.html"):  # a page that was renamed is not left behind
+        if stale.name not in PAGES.values():
+            stale.unlink()
 
 
 if __name__ == "__main__":

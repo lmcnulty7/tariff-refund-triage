@@ -65,7 +65,7 @@ These numbers have changed several times. On 2026-12-20 and 2026-12-21 the corre
 3. `03_warehouse_sql.md`: the DuckDB layers and how IEEPA duty is identified.
 4. `04_validation.md`: the first ten checks and how they are scored (the four duty stack checks are in `08_tariff_stack.md`).
 5. `05_analytics.md`: the refund rule engine with worked examples, drawback, FTA, scenarios.
-6. `06_deliverables_and_handoff.md`: plain labels, the one-screen summary and full report, the two-page app, templates, Power BI, Alteryx, Power Automate.
+6. `06_deliverables_and_handoff.md`: plain labels, the home page, the topic pages and the full report, the two-page app, templates, Power BI, Alteryx, Power Automate.
 7. `08_tariff_stack.md`, `09_corrections.md`, `10_drawback_workbench.md`, `11_section_122_calendar.md`: the 2026 duty stack and the three modules built on it.
 8. Then `review_questions.md` and `sql_katas.md` in this folder, and the customs primers in `docs/domain/`.
 

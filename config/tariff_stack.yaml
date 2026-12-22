@@ -15,7 +15,12 @@
 # Section 232 is not a country program: it is decided by product (stack_scope.csv) and sits in its own block.
 # Every rule carries source_url and confidence; tests/test_stack_reference.py fails if one is missing or if a
 # heading here cannot be found in the cached source it cites.
+#
+# Each program shown on the "2026 tariffs" page also has a `reader` block: the plain-language rate and coverage
+# for that page's table, and the program's legal status with the document it was read from. The legal status
+# was read on legal_status_read_date; "not researched" means no search was made, not that no case exists.
 version: 1
+legal_status_read_date: "2026-12-21"
 verification_note: >-
   The USITC HTS API returned HTTP 403 to this project on 2026-12-20, so these headings are verified against
   the CBP CSMS message and Federal Register document that announce them (cached), not against the live HTS.
@@ -59,6 +64,16 @@ programs:
     source_url: "https://www.cbp.gov/trade/programs-administration/entry-summary/section-301-trade-remedies/faqs"
     confidence: medium
     note: "Chapter-level simplification carried over from round 1; rates and headings were verified then."
+    reader:
+      name: "Section 301, China"
+      predates_2026: true
+      dates: "In force before 2026, still in force"
+      rate: "25% or 7.5%, by list"
+      covered: "Products of China on Lists 1 to 4A (assigned here by HTS chapter)."
+      legal_status: "In force. Court challenges were not researched for this project."
+      legal_status_confidence: medium
+      legal_status_sources:
+        - {label: "CBP, Section 301 trade remedies FAQ", url: "https://www.cbp.gov/trade/programs-administration/entry-summary/section-301-trade-remedies/faqs"}
 
   - id: SECTION_122
     label: "Section 122 temporary import surcharge"
@@ -85,6 +100,18 @@ programs:
     source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/40b3b7b"
     legal_source_url: "https://www.federalregister.gov/documents/2026/02/25/2026-03824/imposing-a-temporary-import-surcharge-to-address-fundamental-international-payments-problems"
     confidence: high
+    reader:
+      name: "Section 122 surcharge"
+      rate: "10%"
+      covered: "Products of every country. Exempt: listed products, Section 232 goods, and goods of Canada or Mexico entered duty free under USMCA."
+      legal_status: >-
+        Ended. Held unlawful by the Court of International Trade on 2026-05-07, with refunds ordered for three
+        importers only. That judgment is stayed while the Federal Circuit hears the appeal. No refund process
+        exists for any other importer.
+      legal_status_confidence: medium
+      legal_status_sources:
+        - {label: "CIT Slip Op. 26-47", url: "https://www.cit.uscourts.gov/sites/cit/files/26-47.pdf"}
+        - {label: "CIT Slip Op. 26-53", url: "https://www.cit.uscourts.gov/sites/cit/files/26-53.pdf"}
 
   - id: SECTION_301_BR
     label: "Section 301, Brazil"
@@ -101,6 +128,14 @@ programs:
     source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42178c8"
     legal_source_url: "https://www.federalregister.gov/documents/2026/07/20/2026-14542/notice-of-action-brazils-acts-policies-and-practices-related-to-digital-trade-and-electronic-payment"
     confidence: high
+    reader:
+      name: "Section 301, Brazil"
+      rate: "25%"
+      covered: "Products of Brazil. Exempt: listed products and Section 232 goods."
+      legal_status: "In force. A web search on 2026-12-21 found no court challenge to this action."
+      legal_status_confidence: medium
+      legal_status_sources:
+        - {label: "91 FR 45516", url: "https://www.federalregister.gov/documents/2026/07/20/2026-14542/notice-of-action-brazils-acts-policies-and-practices-related-to-digital-trade-and-electronic-payment"}
 
   - id: SECTION_301_FL
     label: "Section 301, forced labor (60 economies)"
@@ -146,11 +181,34 @@ programs:
     stacks_confidence: medium
     drawback_eligible: true
     drawback_source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/42582e3"
-    refund_status: "Under challenge at the Court of International Trade (reported; no opinion read). Watch item only."
-    refund_status_confidence: low
+    refund_status: >-
+      Under challenge at the Court of International Trade. Two complaints were read (No. 26-03345 of 2026-07-24
+      and No. 26-03467 of 2026-08-03); both ask the court to set the action aside and order refunds. The court's
+      list of slip opinions, read on 2026-12-21, has no opinion in these cases. Watch item only: nothing is sized
+      as recoverable.
+    # medium: the complaints were read from copies (a docket mirror and a plaintiff state's site), the absence of
+    # an opinion from the court's own list, and the consolidation and hearing date from press reports only.
+    refund_status_confidence: medium
     source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/421d887"
     legal_source_url: "https://www.federalregister.gov/documents/2026/07/28/2026-15181/notice-of-actions-in-section-301-investigations-of-acts-policies-and-practices-of-various-economies"
     confidence: high
+    reader:
+      name: "Section 301, forced labor"
+      rate: "10% or 12.5%, by economy. For the EU, Japan, South Korea, Switzerland and Taiwan that rate is a cap that includes the column 1 duty."
+      covered: "Products of 60 economies. Exempt: listed products, Section 232 goods, and goods of Canada or Mexico entered duty free under USMCA."
+      legal_status: >-
+        In force and under challenge. Importers sued at the Court of International Trade on 2026-07-24
+        (No. 26-03345) and 25 states on 2026-08-03 (No. 26-03467). Both complaints ask the court to set the
+        duty aside and order refunds. The court's list of opinions shows no decision as of 2026-12-21.
+      legal_status_unconfirmed: >-
+        Reported in the press but not confirmed from a court document: the cases were consolidated and argued
+        before three judges on 2026-09-30, and the court had not ruled.
+      legal_status_confidence: medium
+      legal_status_sources:
+        - {label: "CIT slip opinions", url: "https://www.cit.uscourts.gov/slip-opinions"}
+        - {label: "complaint, No. 26-03345", url: "https://storage.courtlistener.com/recap/gov.uscourts.cit.21433/gov.uscourts.cit.21433.2.0.pdf"}
+        - {label: "complaint, No. 26-03467", url: "https://oag.ca.gov/system/files/attachments/press-docs/tariffs-section-301-states-complaint-ecf-2.pdf"}
+        - {label: "press report of the hearing", url: "https://www.cnbc.com/2026/09/30/trump-tariffs-trade-lawsuit.html"}
 
 section_232:
   scope_file: data/reference/stack_scope.csv        # built by src/refdata/stack_scope.py from CBP's lists
@@ -182,6 +240,16 @@ section_232:
     drawback_note: "CSMS 64913145: no drawback. A later opening for manufacturing claims is reported, not read; the substitution screen here stays at none."
     source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3de7ef9"
     confidence: high
+    reader:
+      name: "Section 232, auto parts"
+      dates: "In force since 2025-05-03; counted here from 2026-02-24"
+      rate: "25%. Capped at 15% including the column 1 duty for Japan, the EU and South Korea. 0% for parts that qualify under USMCA."
+      covered: "Parts of passenger vehicles and light trucks, from every country."
+      drawback: "No"
+      legal_status: "In force. Court challenges were not researched for this project."
+      legal_status_confidence: medium
+      legal_status_sources:
+        - {label: "CSMS 64913145", url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/3de7ef9"}
   metals:
     id: SECTION_232_METALS
     label: "Section 232, steel, aluminum and copper articles and derivatives"
@@ -203,3 +271,13 @@ section_232:
     source_url: "https://content.govdelivery.com/accounts/USDHSCBP/bulletins/41aa83d"
     legal_source_url: "https://www.federalregister.gov/documents/full_text/html/2026/04/09/2026-06960.html"
     confidence: medium
+    reader:
+      name: "Section 232, steel, aluminum and copper"
+      dates: "Duty on the full value from 2026-04-06; earlier weeks not modeled"
+      rate: "50% or 25%, by product group"
+      covered: "Steel, aluminum and copper articles and their derivatives, from every country."
+      drawback: "No (manufacturing claims only, under conditions)"
+      legal_status: "In force. Court challenges were not researched for this project."
+      legal_status_confidence: medium
+      legal_status_sources:
+        - {label: "Proclamation 11021, 91 FR 18201", url: "https://www.federalregister.gov/documents/full_text/html/2026/04/09/2026-06960.html"}

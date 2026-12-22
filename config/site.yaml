@@ -4,6 +4,8 @@
 repo_url: "https://github.com/lmcnulty7/tariff-refund-triage"
 site_url: "https://tariff-refund-triage.pages.dev"
 branch: main        # branch the code links point at
+# Name shown under the title on the home page. Leave empty to show no name.
+author_name: "Lucien McNulty"
 # Author of the snapshot commit made by make public. Use the GitHub noreply address
 # (GitHub > Settings > Emails), never a personal address.
 public_author_name: "lmcnulty7"

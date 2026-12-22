@@ -22,7 +22,7 @@
 
 **Section 122.** {{s122_headline_sentence}} The court held the surcharge unlawful for three importers only and the ruling is stayed, so the output is a calendar: last day to ask for an extension of liquidation, protest deadline, court deadline, and the drawback alternative, per entry. Surcharge charged outside its dates is split off as a filing error.
 
-**Also in the box.** USMCA utilization ({{fta_overpaid}} base duty overpaid), a landed-cost scenario model, a DuckDB warehouse with every SQL file transpiled to T-SQL, a two-page Streamlit app, a one-screen static summary with a full report behind it, a client memo, and Power BI, Alteryx and Power Automate build guides I am rebuilding by hand.
+**Also in the box.** USMCA utilization ({{fta_overpaid}} base duty overpaid), a landed-cost scenario model, a DuckDB warehouse with every SQL file transpiled to T-SQL, a two-page Streamlit app, a static site (home page, four topic pages) with a full report behind it, a client memo, and Power BI, Alteryx and Power Automate build guides I am rebuilding by hand.
 
 **What I would do next with real data.** Pull ACE reports ES-003 and ES-022 instead of synthetic tables, add Section 232 and the product carve-outs, estimate refund interest, and connect the action list to an approval flow so high-value entries get reviewed before filing.
 

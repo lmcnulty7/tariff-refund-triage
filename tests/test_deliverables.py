@@ -55,8 +55,8 @@ def test_drawback_figure_is_the_claimable_total():
 def test_s122_report_says_what_it_is():
     """The page is a calendar, not a refund estimate, and says where the litigation stands."""
     p, text = _parse("s122_report.html")
-    order = ["report-header", "status-note", "headline", "kpis", "by-month", "alternatives", "actions", "by-step",
-             "options", "status", "report-footer"]
+    order = ["report-header", "question", "headline", "status-short", "kpis", "actions", "by-month", "alternatives",
+             "status", "status-note", "by-step", "options", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     for key in ("s122_status_note", "s122_headline_sentence", "s122_in_dispute", "s122_liq30_entries",
@@ -72,10 +72,81 @@ def test_s122_report_says_what_it_is():
         assert raw not in text, raw
 
 
+def test_tariffs_2026_report_table_total_and_status():
+    """The 2026 tariffs page: the program table adds up to the 2026 total without the China duties, every legal
+    status names its source, and what could not be confirmed for the forced-labor cases is said on the page."""
+    import yaml
+
+    from common.paths import CONFIG
+    from deliver.metrics import usd
+    from deliver.report import stack_programs
+    p, text = _parse("tariffs_2026_report.html")
+    order = ["report-header", "question", "headline", "programs", "headline-detail", "program-table",
+             "filing-errors", "checks-table",
+             "s122-calendar", "s122-link", "by-month", "report-footer"]
+    assert [i for i in p.ids if i in order] == order
+    j = json.loads((OUTPUTS / "metrics.json").read_text())
+    m, dp = j["text"], j["analytics"]["duty_by_program"]
+    programs, cfg = stack_programs()
+    assert [q["id"] for q in programs] == ["SECTION_122", "SECTION_301_CN", "SECTION_301_FL", "SECTION_301_BR",
+                                           "SECTION_232_AUTO_PARTS", "SECTION_232_METALS"]
+    in_total = [q for q in programs if not q["reader"].get("predates_2026")]
+    assert [q["id"] for q in programs if q["reader"].get("predates_2026")] == ["SECTION_301_CN"]
+    assert usd(sum(dp[q["id"]] for q in in_total)) == m["stack_2026_total"]          # China is not in the total
+    assert f"2026 total {m['stack_2026_total']}" in " ".join(text.split())
+    assert "In force before 2026; not in the 2026 total" in text and usd(dp["SECTION_301"]) in text
+    html = (ROOT / "reports" / "tariffs_2026_report.html").read_text()
+    for q in programs:
+        r = q["reader"]
+        for part in (r["name"], r["rate"], r["covered"], " ".join(r["legal_status"].split())):
+            assert part in " ".join(text.split()), (q["id"], part)
+        assert r["legal_status_confidence"] in ("high", "medium", "low") and r["legal_status_sources"]
+        for s in r["legal_status_sources"]:
+            assert s["url"].startswith("https://") and f'href="{s["url"]}"' in html, s
+        assert isinstance(q["drawback_eligible"], bool)
+    assert f"Legal status as read on {cfg['legal_status_read_date']}" in " ".join(text.split())
+    # the forced-labor cases: confirmed from the court's own list, and the unconfirmed part is labeled
+    fl = next(q for q in programs if q["id"] == "SECTION_301_FL")["reader"]
+    assert "no decision as of" in " ".join(fl["legal_status"].split())
+    assert "not confirmed from a court document" in " ".join(fl["legal_status_unconfirmed"].split())
+    assert " ".join(fl["legal_status_unconfirmed"].split()) in " ".join(text.split())
+    assert fl["legal_status_confidence"] != "high"
+    assert any(s["url"].startswith("https://www.cit.uscourts.gov/") for s in fl["legal_status_sources"])
+    srules = yaml.safe_load((CONFIG / "s122_rules.yaml").read_text())
+    assert " ".join(srules["status"]["reader_short"].split()) == m["s122_status_short"] and m["s122_status_short"] in text
+    # the four stacking checks, each with its lines as a download, and the totals of the headline
+    sk = j["analytics"]["stack_checks"]
+    assert len(sk) == 4 and f"{sum(k['exceptions'] for k in sk):,}" == m["stack_exceptions"]
+    for k in sk:
+        assert f'href="../outputs/exceptions/{k["check_id"]}.csv" download' in html and usd(k["duty_at_stake"]) in text
+        assert k["check_id"] not in text
+    assert m["stack_headline_short"] in text and m["stack_breakdown_sentence"] in text
+    assert m["s122_headline_sentence"] in text
+    assert "All entry-level data is synthetic" in text and not RAW_ID.search(text), RAW_ID.findall(text)
+
+
+def test_reader_rates_are_the_rates_in_the_rules():
+    """Every percentage in a program's plain-language rate is a rate or a cap of that program in the rules file."""
+    from deliver.report import stack_programs
+
+    def numbers(node) -> set[float]:
+        if isinstance(node, dict):
+            own = {float(v) for k, v in node.items() if k in ("rate_pct", "cap_pct") and v is not None}
+            return own.union(*(numbers(v) for v in node.values()))
+        if isinstance(node, list):
+            return set().union(*(numbers(v) for v in node)) if node else set()
+        return set()
+
+    for q in stack_programs()[0]:
+        rules = numbers({k: v for k, v in q.items() if k != "reader"})
+        said = {float(x) for x in re.findall(r"(\d+(?:\.\d+)?)%", q["reader"]["rate"])}
+        assert said and said <= rules, (q["id"], said, rules)
+
+
 def test_drawback_report_order_and_plain_labels():
     p, text = _parse("drawback_report.html")
-    order = ["report-header", "headline", "kpis", "by-program", "sequence", "method", "choices", "gaps", "ledger",
-             "calendar", "report-footer"]
+    order = ["report-header", "question", "headline", "kpis", "ledger", "by-program", "sequence", "gaps",
+             "calendar", "method", "choices", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     for key in ("dbk_headline_sentence", "drawback", "dbk_needs_records", "dbk_held_back", "dbk_cape_first",
@@ -119,8 +190,8 @@ def _parse(name):
 
 def test_summary_report_order_and_plain_labels():
     p, text = _parse("ieepa_refund_triage_report.html")
-    order = ["report-header", "headline", "corrections-link", "drawback-link", "s122-link", "kpis", "deadlines", "no-deadline", "actions", "trust",
-             "also-found", "report-footer"]
+    order = ["report-header", "question", "headline", "kpis", "actions", "deadlines", "no-deadline", "rules-as-of",
+             "rules-note", "trust", "also-found", "corrections-link", "drawback-link", "s122-link", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     assert not RAW_ID.search(text), RAW_ID.findall(text)
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
@@ -134,12 +205,12 @@ def test_summary_report_order_and_plain_labels():
 
 def test_corrections_report_order_and_plain_labels():
     p, text = _parse("corrections_report.html")
-    order = ["report-header", "headline", "kpis", "deadlines", "no-deadline", "actions", "by-tool", "by-broker",
-             "report-footer"]
+    order = ["report-header", "question", "headline", "kpis", "headline-detail", "actions", "deadlines",
+             "no-deadline", "by-tool", "by-broker", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     assert not RAW_ID.search(text), RAW_ID.findall(text)
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
-    for key in ("corr_headline_sentence", "corr_overpaid", "corr_underpaid", "corr_due30_lines", "corr_closed_overpaid"):
+    for key in ("corr_headline_short", "corr_headline_detail", "corr_overpaid", "corr_underpaid", "corr_due30_lines", "corr_closed_overpaid"):
         assert m[key] in text, key
     # the headline counts only lines that carry dollars, and names the other two groups
     c = json.loads((OUTPUTS / "metrics.json").read_text())["analytics"]["corrections"]
