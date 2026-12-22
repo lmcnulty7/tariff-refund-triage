@@ -11,6 +11,7 @@ from deliver.report import (
     DESCRIPTIONS,
     FLOW_ALT,
     FLOW_INPUTS,
+    FLOW_LINK,
     FLOW_STEPS,
     NAV,
     PAGE_JOBS,
@@ -200,7 +201,9 @@ def test_how_it_works_is_a_flow_of_four_boxes():
     assert re.findall(r"<dt>([^<]+)</dt><dd>([^<]+)</dd>", flow) == FLOW_INPUTS
     for _, _, head, sentence in FLOW_STEPS:
         assert head in text and sentence in text
-    assert "<a " not in flow                                                     # no third set of links
+    # one link only, on the words that name the filing calendar: the four cards are not linked a second time
+    assert re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', flow) == [("calendar.html", FLOW_LINK)]
+    assert f'one <a href="calendar.html">{FLOW_LINK}</a> across them' in flow
     for t in TOPICS:
         assert t["title"] not in flow, t["title"]                                # the card names are not repeated
     assert "One entry, start to finish" not in text and "CR5-0102680-0" not in text   # the example is gone
@@ -244,6 +247,23 @@ def test_home_page_has_no_dashes_and_links_out():
     text, html = visible("index.html"), (SITE / "index.html").read_text()
     assert "\u2014" not in text and "\u2013" not in text
     assert 'href="full_report.html"' in html and "/blob/main/SOURCES.md" in html or not load_site()["repo_url"]
+
+
+def test_home_page_ends_with_three_links_and_the_disclaimer_on_its_own_line():
+    """Nothing the menu already offers is repeated at the bottom of the home page."""
+    html = (SITE / "index.html").read_text()
+    row = re.search(r'<div class="links" id="more-links">(.*?)</div>', html, re.S).group(1)
+    labels = [" ".join(t.split()) for t in re.findall(r"<a [^>]*>(.*?)</a>", row, re.S)]
+    wanted = ["Section 122 refund deadlines", "Full report", "Sources"]
+    assert labels == (wanted if load_site()["repo_url"] else wanted[:2])        # in this order, and nothing else
+    assert "Not legal advice" not in row                                         # the disclaimer is not in the row
+    after = html[html.index(row) + len(row):]
+    assert re.match(r'</div>\s*<p class="fine" id="disclaimer">Not legal advice\. Not affiliated with any firm\.</p>',
+                    after)                                                       # its own line, right under the row
+    css = html[html.index("<style>"):html.index("</style>")]
+    assert re.search(r"\.fine \{ font-size: 11px; color: var\(--ink3\)", css)   # smaller than the links, and gray
+    menu = [label for _, label, _ in parse("index.html").nav]
+    assert "Filing calendar" in menu and "Code" in menu
 
 
 def load_site_author() -> str:

@@ -111,6 +111,7 @@ FLOW_STEPS = [
     ("flow-out", "", "What comes out", "The four pages above and one filing calendar across them. Every list can "
      "be downloaded."),
 ]
+FLOW_LINK = "filing calendar"  # the words of "What comes out" that link to that page; the flow's only link
 FLOW_ALT = ("Flow: customs entries, the importer's parts list, invoices and export records, and the published rules "
             "go in. Each filing is checked. The rules are applied. Four pages come out.")
 FAVICON, ICON_PNG = "favicon.svg", "icon.png"
@@ -274,14 +275,14 @@ a { color: var(--accent); }
 .tbl.wrap .sub { display: block; font-weight: 400; color: var(--ink3); font-size: 12px; white-space: normal; }
 .tbl.wrap .src { display: block; color: var(--ink3); font-size: 12px; margin-top: 3px; }
 main > section.card { margin-bottom: 14px; }
-main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8px; }
-.home h1 { font-size: 30px; margin: 6px 0 2px; }
+main.home { padding-top: 8px; } .home footer { margin-top: 8px; padding-top: 6px; }
+.home h1 { font-size: 30px; margin: 4px 0 2px; }
 .byline { font-size: 14px; color: var(--ink2); margin: 0 0 10px; }
 .finding { font-size: 15px; line-height: 1.35; margin: 0 0 6px; max-width: 760px; }
 .lede { font-size: 18px; line-height: 1.4; margin: 0 0 8px; max-width: 840px; }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 10px 0 12px; }
 .qcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
-  border-radius: 8px; padding: 12px 14px; color: var(--ink); text-decoration: none; }
+  border-radius: 8px; padding: 10px 14px; color: var(--ink); text-decoration: none; }
 @supports (grid-template-rows: subgrid) { .qcard { display: grid; grid-template-rows: subgrid; grid-row: span 5;
   row-gap: 0; } }
 .qcard:hover, .qcard:focus-visible { border-color: var(--accent); }
@@ -294,7 +295,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
 .flow { display: grid; grid-template-columns: 1.35fr 1fr 1fr 0.85fr; gap: 28px; margin: 0; padding: 0;
   list-style: none; }
 .fbox { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-  padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--ink2); }
+  padding: 8px 12px; font-size: 13px; line-height: 1.45; color: var(--ink2); }
 .fbox h3 { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--ink3); margin: 0 0 6px; }
 .fbox h3 .n { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
@@ -306,6 +307,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
 .farrow { position: absolute; right: -25px; top: 50%; margin-top: -10px; width: 20px; height: 20px;
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.fine { font-size: 11px; color: var(--ink3); margin: 3px 0 0; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
 .trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
@@ -515,7 +517,11 @@ def home_flow() -> str:
     for i, (key, number, head, text) in enumerate(FLOW_STEPS):
         n = f'<span class="n">{number}</span>' if number else ""
         last = i == len(FLOW_STEPS) - 1
-        boxes.append(f'<li class="fbox" id="{key}"><h3>{n}{esc(head)}</h3><p>{esc(text)}</p>{"" if last else arrow}</li>')
+        body = esc(text)
+        if key == "flow-out":   # the calendar is in the menu too; here its own words are the way to it
+            assert body.count(FLOW_LINK) == 1, "the last box no longer names the filing calendar"
+            body = body.replace(FLOW_LINK, f'<a href="{CALENDAR_FILE}">{FLOW_LINK}</a>')
+        boxes.append(f'<li class="fbox" id="{key}"><h3>{n}{esc(head)}</h3><p>{body}</p>{"" if last else arrow}</li>')
     return f'<ol class="flow" aria-label="{esc(FLOW_ALT)}">{"".join(boxes)}</ol>'
 
 
@@ -557,10 +563,9 @@ and sourced.</p>
 {home_flow()}
 </section>
 <footer id="report-footer">
-<div class="links"><a href="{CALENDAR_FILE}">{esc(PAGE_NAMES[CALENDAR_FILE])}</a>
-<a href="{S122_FILE}">{esc(PAGE_NAMES[S122_FILE])}</a> <a href="{FULL_FILE}">{esc(PAGE_NAMES[FULL_FILE])}</a>
-<a href="{CODE_HREF}">Code</a>
-<a href="../SOURCES.md">Sources</a> <span>Not legal advice; not affiliated with any firm.</span></div>
+<div class="links" id="more-links"><a href="{S122_FILE}">{esc(PAGE_NAMES[S122_FILE])}</a>
+<a href="{FULL_FILE}">{esc(PAGE_NAMES[FULL_FILE])}</a> <a href="../SOURCES.md">Sources</a></div>
+<p class="fine" id="disclaimer">Not legal advice. Not affiliated with any firm.</p>
 </footer>
 </main>"""
 

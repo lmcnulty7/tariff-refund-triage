@@ -34,14 +34,14 @@ a { color: var(--accent); }
 .tbl.wrap .sub { display: block; font-weight: 400; color: var(--ink3); font-size: 12px; white-space: normal; }
 .tbl.wrap .src { display: block; color: var(--ink3); font-size: 12px; margin-top: 3px; }
 main > section.card { margin-bottom: 14px; }
-main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8px; }
-.home h1 { font-size: 30px; margin: 6px 0 2px; }
+main.home { padding-top: 8px; } .home footer { margin-top: 8px; padding-top: 6px; }
+.home h1 { font-size: 30px; margin: 4px 0 2px; }
 .byline { font-size: 14px; color: var(--ink2); margin: 0 0 10px; }
 .finding { font-size: 15px; line-height: 1.35; margin: 0 0 6px; max-width: 760px; }
 .lede { font-size: 18px; line-height: 1.4; margin: 0 0 8px; max-width: 840px; }
-.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 10px 0 12px; }
 .qcard { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
-  border-radius: 8px; padding: 12px 14px; color: var(--ink); text-decoration: none; }
+  border-radius: 8px; padding: 10px 14px; color: var(--ink); text-decoration: none; }
 @supports (grid-template-rows: subgrid) { .qcard { display: grid; grid-template-rows: subgrid; grid-row: span 5;
   row-gap: 0; } }
 .qcard:hover, .qcard:focus-visible { border-color: var(--accent); }
@@ -54,7 +54,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
 .flow { display: grid; grid-template-columns: 1.35fr 1fr 1fr 0.85fr; gap: 28px; margin: 0; padding: 0;
   list-style: none; }
 .fbox { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
-  padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--ink2); }
+  padding: 8px 12px; font-size: 13px; line-height: 1.45; color: var(--ink2); }
 .fbox h3 { font-size: 11.5px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--ink3); margin: 0 0 6px; }
 .fbox h3 .n { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px;
@@ -66,6 +66,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
 .farrow { position: absolute; right: -25px; top: 50%; margin-top: -10px; width: 20px; height: 20px;
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.fine { font-size: 11px; color: var(--ink3); margin: 3px 0 0; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
 .trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
@@ -161,13 +162,12 @@ and sourced.</p>
 </section>
 <section id="how">
 <h2>How it works</h2>
-<ol class="flow" aria-label="Flow: customs entries, the importer&#x27;s parts list, invoices and export records, and the published rules go in. Each filing is checked. The rules are applied. Four pages come out."><li class="fbox" id="flow-in"><h3>What goes in</h3><dl class="inputs"><div><dt>Customs entries</dt><dd>every page</dd></div><div><dt>Parts list and invoices</dt><dd>to check the filings</dd></div><div><dt>Export records</dt><dd>drawback only</dd></div><div><dt>Published rules</dt><dd>every page</dd></div></dl><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-check"><h3><span class="n">1</span>Check the filings</h3><p>Each entry line is compared with the importer&#x27;s records and the published rules. Errors are flagged, never silently fixed.</p><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-rules"><h3><span class="n">2</span>Apply the rules</h3><p>One set of rules sets the duty owed, what can come back and the filing deadlines. Every rule names its source.</p><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-out"><h3>What comes out</h3><p>The four pages above and one filing calendar across them. Every list can be downloaded.</p></li></ol>
+<ol class="flow" aria-label="Flow: customs entries, the importer&#x27;s parts list, invoices and export records, and the published rules go in. Each filing is checked. The rules are applied. Four pages come out."><li class="fbox" id="flow-in"><h3>What goes in</h3><dl class="inputs"><div><dt>Customs entries</dt><dd>every page</dd></div><div><dt>Parts list and invoices</dt><dd>to check the filings</dd></div><div><dt>Export records</dt><dd>drawback only</dd></div><div><dt>Published rules</dt><dd>every page</dd></div></dl><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-check"><h3><span class="n">1</span>Check the filings</h3><p>Each entry line is compared with the importer&#x27;s records and the published rules. Errors are flagged, never silently fixed.</p><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-rules"><h3><span class="n">2</span>Apply the rules</h3><p>One set of rules sets the duty owed, what can come back and the filing deadlines. Every rule names its source.</p><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-out"><h3>What comes out</h3><p>The four pages above and one <a href="calendar_report.html">filing calendar</a> across them. Every list can be downloaded.</p></li></ol>
 </section>
 <footer id="report-footer">
-<div class="links"><a href="calendar_report.html">Filing calendar</a>
-<a href="s122_report.html">Section 122 refund deadlines</a> <a href="full_report.html">Full report</a>
-<a href="../">Code</a>
-<a href="../SOURCES.md">Sources</a> <span>Not legal advice; not affiliated with any firm.</span></div>
+<div class="links" id="more-links"><a href="s122_report.html">Section 122 refund deadlines</a>
+<a href="full_report.html">Full report</a> <a href="../SOURCES.md">Sources</a></div>
+<p class="fine" id="disclaimer">Not legal advice. Not affiliated with any firm.</p>
 </footer>
 </main>
 <script>
