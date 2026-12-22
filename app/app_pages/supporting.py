@@ -66,7 +66,7 @@ with co_tab:
                                 "tool_label": "Tool", "owner": "Who acts",
                                 "duty_impact": st.column_config.NumberColumn("Duty (+ recover, - owed)", format="dollar"),
                                 "deadline_date": "Last day", "days_remaining": "Days left", "note": "Note"})
-    st.caption("The full list is outputs/correction_action_list.csv (first 1,000 by rank); the sheet for each broker is "
+    st.caption("The full list is outputs/correction_action_list.csv (every correction that can still be made, by rank); the sheet for each broker is "
                "outputs/psc_requests_by_broker.csv.")
 
 with dq_tab:

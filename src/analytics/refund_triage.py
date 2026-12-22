@@ -16,7 +16,17 @@ from datetime import date, timedelta
 import pandas as pd
 import yaml
 
-from common.labels import importer_name, issue_text, route
+from common.labels import (
+    ROUTE_CLASS,
+    ROUTE_REVIEW,
+    STATE_CLOSED,
+    STATE_READY,
+    STATE_STEP,
+    STATE_WAITING,
+    importer_name,
+    issue_text,
+    route,
+)
 from common.paths import CONFIG
 
 ALLOWED_CONDITIONS = {"liquidation_status_in", "max_days_since_liquidation", "min_days_since_liquidation",
@@ -144,7 +154,22 @@ def triage(entries: pd.DataFrame, rules: dict, dq_flags: pd.DataFrame | None = N
     df.insert(2, "importer_name", df.importer_id.map(importer_name))
     df.insert(df.columns.get_loc("path_id") + 1, "route", df.path_id.map(route))
     df["issue"] = df.dq_review_flags.map(issue_text)
+    df["state"] = [state_of(r, d, f) for r, d, f in zip(df.route, df.days_remaining, df.dq_review_flags, strict=True)]
     return df
+
+
+def state_of(route_label: str, days_remaining, flags: str) -> str:
+    """Where an entry's IEEPA refund stands (the four states of common.labels), from fields the triage already
+    has. Closed: the last day has passed. Waiting: the class phase, which CBP has not opened. Needs a step first:
+    the IEEPA line was itself filed in error, or the entry carries a filing error the project settles before a
+    claim. Ready: everything else."""
+    if not pd.isna(days_remaining) and days_remaining < 0:
+        return STATE_CLOSED
+    if route_label == ROUTE_CLASS:
+        return STATE_WAITING
+    if route_label == ROUTE_REVIEW or flags:
+        return STATE_STEP
+    return STATE_READY
 
 
 RANK_ORDER = (["deadline_bucket", "ieepa_duty", "days_remaining", "entry_number"], [True, False, True, True])

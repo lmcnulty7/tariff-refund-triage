@@ -6,7 +6,7 @@ This project never pushes and never adds a remote. `make public` prepares a filt
 
 1. **Tear down Azure.** `make azure-down`, then confirm in the Azure portal that the resource group `rg-tariff-refund-triage` is gone. The tracked ADF definitions name the SQL server, so it should not be running when they become public. `make azure-up` recreates everything later.
 2. **Set the commit author.** In `config/site.yaml` set `public_author_email` to your GitHub noreply address (GitHub, Settings, Emails, "Keep my email addresses private"; it ends in `@users.noreply.github.com`). Commit that change.
-3. **Build the snapshot.** `make all` (tests must pass, `git status` clean), then `make public`. It exports the committed files to `dist/public/`, drops the paths in `.publicignore`, scans the result and makes one commit. If the scan prints "FOUND", fix the source file, commit, and rerun.
+3. **Build the snapshot.** `make all` (tests must pass, `git status` clean), then `make public`. The scan lets one personal email address through: `author_email` in `config/site.yaml`, the address shown on the home page; any other personal address stops the snapshot. It exports the committed files to `dist/public/`, drops the paths in `.publicignore`, scans the result and makes one commit. If the scan prints "FOUND", fix the source file, commit, and rerun.
 4. **Look before you push.** In `dist/public/`:
    - `git log --format='%an %ae %s'` shows one commit with the noreply address.
    - `git ls-files` is the complete list of what becomes public.

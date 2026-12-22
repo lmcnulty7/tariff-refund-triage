@@ -18,25 +18,29 @@ def test_rendered_docs_have_no_placeholders():
 def test_readme_numbers_match_metrics():
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
     readme = (ROOT / "README.md").read_text()
-    for key in ("ieepa_total", "route_cape_duty", "route_class_duty", "route_review_duty", "what_moved_sentence",
-                "what_moved_table", "class_fallback_90d_duty", "corr_headline_sentence", "corr_by_tool_table",
-                "corr_by_broker_table", "corr_closed_sentence", "dbk_headline_sentence", "dbk_bridge_table",
-                "dbk_program_table", "dbk_gaps_sentence", "dbk_limits_note", "s122_headline_sentence",
-                "s122_status_note", "s122_by_step_table", "s122_options_table", "s122_limits_note",
-                "urgent_90d", "dq_flagged", "fta_overpaid", "macro_precision", "macro_recall",
-                "pooled_recall", "entries", "lines", "headline_sentence", "rules_as_of_note", "drawback",
-                "drawback_note", "drawback_bridge_sentence"):
+    for key in ("ieepa_total", "ieepa_ready", "ieepa_step", "ieepa_waiting", "ieepa_closed", "urgent_90d",
+                "cal_due30", "cal_due30_money", "corr_overpaid", "corr_underpaid", "corr_dollar_lines",
+                "corr_due30_lines", "dbk_total", "dbk_ready", "dbk_after", "dbk_needs_records", "stack_2026_total",
+                "stack_exceptions", "stack_not_owed", "stack_owed", "s122_in_dispute", "s122_in_dispute_entries",
+                "s122_liq30_entries", "checks", "pooled_recall", "pooled_precision", "planted_defects", "entries",
+                "lines", "entered_value", "total_duty", "dbk_limits_note", "s122_limits_note", "drawback_note"):
         assert m[key] in readme, key
 
 
 def test_readme_opening_order():
-    """Headline first, then the synthetic-data note with the rules date, then the site line."""
+    """The site's title and sentence, the synthetic-data note, the site line, the questions, then how to run."""
+    from deliver.report import SITE_SENTENCE, SITE_TITLE, TOPICS
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
-    blocks = [b.strip() for b in (ROOT / "README.md").read_text().split("\n\n")]
-    assert blocks[0].startswith("# ")
-    assert blocks[1] == f"**{m['headline_sentence']}**"
-    assert blocks[2].startswith("> **All entry-level data is synthetic.**") and m["rules_as_of_note"] in blocks[2]
+    readme = (ROOT / "README.md").read_text()
+    blocks = [b.strip() for b in readme.split("\n\n")]
+    assert blocks[0] == f"# {SITE_TITLE}" and blocks[1] == f"**{SITE_SENTENCE}**"
+    assert blocks[2].startswith("> **All entry-level data is synthetic.**") and m["as_of"] in blocks[2]
     assert blocks[3].startswith("**Live site:**")
+    lines = readme.splitlines()
+    assert len(lines) <= 120, len(lines)                                         # about half its earlier length
+    assert lines.index("## What it answers") < lines.index("## How to run") <= 40
+    for t in TOPICS:                                                             # the same questions as the cards
+        assert f"| {t['question']} |" in readme, t["key"]
 
 
 def test_drawback_figure_is_the_claimable_total():
@@ -46,10 +50,9 @@ def test_drawback_figure_is_the_claimable_total():
     h, d, m = j["analytics"]["headline"], j["analytics"]["drawback"], j["text"]
     assert h["drawback_estimate"] == d["claimable"] > 0 and d["needs_records"] > 0
     assert d["claimable"] < d["claimable"] + d["needs_records"] and 0 < d["exports_usmca"] < d["exports_total"]
-    _, summary = _parse("ieepa_refund_triage_report.html")
-    assert m["drawback"] in summary and m["dbk_headline_sentence"] in summary
-    _, full = _parse("full_report.html")
-    assert m["drawback_note"] in full and m["drawback_bridge_sentence"] in full
+    _, page = _parse("drawback_report.html")
+    assert m["dbk_total"] in page and m["dbk_headline_short"] in page
+    assert "From the first estimate" not in page       # the project's own history is not the reader's problem
 
 
 def test_s122_report_says_what_it_is():
@@ -78,7 +81,7 @@ def test_tariffs_2026_report_table_total_and_status():
     import yaml
 
     from common.paths import CONFIG
-    from deliver.metrics import usd
+    from deliver.metrics import usd, usd_down, usd_up
     from deliver.report import stack_programs
     p, text = _parse("tariffs_2026_report.html")
     order = ["report-header", "question", "headline", "programs", "headline-detail", "program-table",
@@ -118,10 +121,12 @@ def test_tariffs_2026_report_table_total_and_status():
     sk = j["analytics"]["stack_checks"]
     assert len(sk) == 4 and f"{sum(k['exceptions'] for k in sk):,}" == m["stack_exceptions"]
     for k in sk:
-        assert f'href="../outputs/exceptions/{k["check_id"]}.csv" download' in html and usd(k["duty_at_stake"]) in text
+        assert f'href="../outputs/exceptions/{k["check_id"]}.csv" download' in html
+        shown = (usd_down if k["direction"] == "not owed" else usd_up)(k["duty_at_stake"])
+        assert f"{shown} {k['direction']}" in " ".join(text.split()), k["check_id"]
         assert k["check_id"] not in text
     assert m["stack_headline_short"] in text and m["stack_breakdown_sentence"] in text
-    assert m["s122_headline_sentence"] in text
+    assert m["s122_status_short"] in text and f"{m['s122_in_dispute']} is in dispute" in " ".join(text.split())
     assert "All entry-level data is synthetic" in text and not RAW_ID.search(text), RAW_ID.findall(text)
 
 
@@ -145,11 +150,12 @@ def test_reader_rates_are_the_rates_in_the_rules():
 
 def test_drawback_report_order_and_plain_labels():
     p, text = _parse("drawback_report.html")
-    order = ["report-header", "question", "headline", "kpis", "ledger", "by-program", "sequence", "gaps",
-             "calendar", "method", "choices", "report-footer"]
+    order = ["report-header", "question", "headline", "kpis", "ledger", "waterfall", "by-program", "sequence",
+             "gaps", "calendar", "method", "choices", "report-footer"]
     assert [i for i in p.ids if i in order] == order
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
-    for key in ("dbk_headline_sentence", "drawback", "dbk_needs_records", "dbk_held_back", "dbk_cape_first",
+    for key in ("dbk_headline_short", "dbk_total", "dbk_ready", "dbk_after", "dbk_needs_records", "dbk_held_back",
+                "dbk_cape_first",
                 "dbk_calendar_sentence", "dbk_limits_note"):
         assert m[key] in text, key
     assert "All entry-level data is synthetic" in text
@@ -191,11 +197,13 @@ def _parse(name):
 def test_summary_report_order_and_plain_labels():
     p, text = _parse("ieepa_refund_triage_report.html")
     order = ["report-header", "question", "headline", "kpis", "actions", "deadlines", "no-deadline", "rules-as-of",
-             "rules-note", "trust", "also-found", "corrections-link", "drawback-link", "s122-link", "report-footer"]
+             "rules-note", "trust", "report-footer"]
+    for gone in ("also-found", "stack-2026", "more-pages", "corrections-link"):   # leftovers of the old home page
+        assert gone not in p.ids, gone
     assert [i for i in p.ids if i in order] == order
     assert not RAW_ID.search(text), RAW_ID.findall(text)
     m = json.loads((OUTPUTS / "metrics.json").read_text())["text"]
-    for key in ("headline_sentence", "trust_sentence", "also_found_sentence", "dq_flagged", "no_deadline",
+    for key in ("headline_sentence", "trust_sentence", "ieepa_ready", "ieepa_step", "no_deadline",
                 "rules_as_of_note"):
         assert m[key] in text, key
     assert "All entry-level data is synthetic" in text and "will be lost" not in text
@@ -221,6 +229,87 @@ def test_corrections_report_order_and_plain_labels():
     assert m["corr_open_lines"] not in m["corr_headline_sentence"]
     assert "All entry-level data is synthetic" in text and "fictional brokers" in text
     assert "$-0" not in text and "EXTENSION_THEN_PSC" not in text and "CLAIM_1520D" not in text
+
+
+def test_corrections_chart_is_two_series_around_zero_from_every_candidate():
+    """Diverging columns: duty to recover above zero, duty owed below, two colors, every bar labeled; drawn from
+    the full candidates file, not the capped action list."""
+    import pandas as pd
+
+    from deliver.metrics import usd_down, usd_up
+    from deliver.report import (
+        CORRECTIONS_CHART_DAYS,
+        OWED_COLOR,
+        RECOVER_COLOR,
+        chart_corrections,
+        corrections_by_month,
+    )
+    c = pd.read_csv(OUTPUTS / "correction_candidates.csv")
+    g = corrections_by_month(c)
+    d = c[(c.tool != "CLOSED") & c.days_remaining.between(0, CORRECTIONS_CHART_DAYS)]
+    assert abs(g.recover.sum() - d.duty_impact.clip(lower=0).sum()) < 0.01
+    assert abs(g.owed.sum() + d.duty_impact.clip(upper=0).sum()) < 0.01
+    assert (g.recover >= 0).all() and (g.owed >= 0).all() and len(g) <= 13
+    capped = corrections_by_month(pd.read_csv(OUTPUTS / "correction_action_list.csv"))
+    assert g.recover.sum() >= capped.recover.sum() and len(d) > 1000      # the capped list would leave rows out
+    fig = chart_corrections(g)
+    assert [t.type for t in fig.data] == ["bar", "bar"] and fig.layout.barmode == "relative"
+    assert [t.marker.color for t in fig.data] == [RECOVER_COLOR, OWED_COLOR] and RECOVER_COLOR != OWED_COLOR
+    assert min(fig.data[0].y) >= 0 and max(fig.data[1].y) <= 0             # recover above zero, owed below
+    lo, hi = fig.layout.yaxis.range
+    assert lo < 0 < hi
+    for t, col in zip(fig.data, ("recover", "owed"), strict=True):         # a label on every bar that has a value
+        assert [bool(x) for x in t.text] == [v > 0 for v in g[col]]
+    _, text = _parse("corrections_report.html")
+    assert f"{usd_down(g.recover.sum(), 2)} to recover and {usd_up(g.owed.sum(), 2)} owed fall due" in text
+    assert "The split by tool is in the table below." in text and "Which tool applies" in text
+
+
+def test_drawback_waterfall_reconciles_to_the_outputs():
+    """Potential drawback, less the lesser-of limit, less shipments needing records, is the claimable figure."""
+    import pandas as pd
+
+    from deliver.metrics import usd
+    from deliver.report import chart_drawback_waterfall, drawback_steps
+    j = json.loads((OUTPUTS / "metrics.json").read_text())
+    d, m = j["analytics"]["drawback"], j["text"]
+    led = pd.read_csv(OUTPUTS / "drawback_matches.csv")
+    v = drawback_steps(led)
+    assert abs(v["potential"] - v["held"] - v["needs"] - v["claimable"]) < 0.005
+    assert abs(v["held"] - d["held_back_by_limit"]) < 0.01 and abs(v["needs"] - d["needs_records"]) < 0.01
+    assert abs(v["claimable"] - d["claimable"]) < 0.01
+    assert abs(v["potential"] - 0.99 * led.designated_duty.sum()) < 0.01   # 99% of the duty on designated imports
+    assert (usd(v["held"]), usd(v["needs"])) == (m["dbk_held_back"], m["dbk_needs_records"])
+    bar = chart_drawback_waterfall(v).data[0]
+    ends = [b + x for b, x in zip(bar.base, bar.x, strict=True)]
+    assert bar.base[0] == 0 and bar.base[3] == 0 and min(bar.base) == 0     # both totals start at zero
+    assert abs(ends[1] - ends[0]) < 0.005 and abs(bar.base[1] - ends[2]) < 0.005 and abs(bar.base[2] - ends[3]) < 0.005
+    assert all(bar.text) and bar.text[3] == usd(v["claimable"], 2) == m["dbk_total"]
+    p, text = _parse("drawback_report.html")
+    assert bar.text[0] in text and "meets the drawback rules: the lesser-of limit holds back" in text
+    assert p.ids.index("ledger") < p.ids.index("waterfall") < p.ids.index("by-program")
+    assert m["dbk_held_back"] in text and m["dbk_limit_binds_share"] in text  # both stay beside the waterfall
+
+
+def test_ieepa_deadline_chart_drops_empty_months_and_notes_the_small_route():
+    import pandas as pd
+
+    from deliver.charts import deadline_frame
+    from deliver.metrics import usd
+    from deliver.report import NOTE_ROUTE, chart_summary_deadlines, summary_deadlines
+    t = pd.read_csv(OUTPUTS / "refund_triage_entries.csv")
+    main, noted = summary_deadlines(t)
+    full = deadline_frame(t)
+    assert NOTE_ROUTE not in main.columns and main.sum(axis=1).iloc[-1] > 0   # no empty month at the end
+    assert abs(main.to_numpy().sum() + noted.sum() - full.to_numpy().sum()) < 0.01  # nothing dropped, only moved
+    fig = chart_summary_deadlines(main)
+    assert fig.layout.yaxis.range[0] == 0 and fig.layout.showlegend is (len(main.columns) > 1)
+    labels = next(tr for tr in fig.data if tr.showlegend is False and not any(tr.y))
+    assert list(labels.text) == [usd(v) for v in main.sum(axis=1)]            # every column is labeled
+    _, text = _parse("ieepa_refund_triage_report.html")
+    assert f"{usd(main.to_numpy().sum())} of" in text and "is the heaviest month" in text
+    if len(noted):
+        assert f"Not drawn: {usd(noted.sum())} on" in text and f"on the {NOTE_ROUTE} route" in text
 
 
 def test_correction_dollars_are_rounded_against_the_reader():

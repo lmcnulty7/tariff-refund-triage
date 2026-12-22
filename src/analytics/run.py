@@ -7,7 +7,8 @@ from datetime import date
 import pandas as pd
 import yaml
 
-from analytics import corrections, drawback, fta, refund_triage, s122_calendar, scenario
+from analytics import corrections, drawback, filing_calendar, fta, refund_triage, s122_calendar, scenario
+from common.labels import ROUTE_REVIEW, STATE_READY, STATE_STEP
 from common.paths import CONFIG, OUTPUTS
 from common.tariff_stack import Stack
 from warehouse.build import connect, run_sql_dir
@@ -52,7 +53,7 @@ def main() -> dict:
     a = refund_triage.action_list(t)
     _save(con, t, "refund_triage", "refund_triage_entries.csv")
     _save(con, s, "refund_summary", "refund_summary.csv")
-    _save(con, a.head(500), "refund_action_list", "refund_action_list.csv")
+    _save(con, a, "refund_action_list", "refund_action_list.csv")  # every entry: a download is a whole list
     moved = refund_triage.what_moved(t_before, t)
     moved.to_csv(OUTPUTS / "refund_what_moved.csv", index=False)
 
@@ -89,7 +90,7 @@ def main() -> dict:
     cand = corrections.build(exc_all, lines.copy(), entries.copy(), parts, invoices, brokers, t, hts, as_of, stack=stack)
     cact = corrections.action_list(cand)
     _save(con, cand.drop(columns=["abs_impact"]), "correction_candidates", "correction_candidates.csv")
-    _save(con, cact.drop(columns=["abs_impact"]).head(1000), "correction_action_list", "correction_action_list.csv")
+    _save(con, cact.drop(columns=["abs_impact"]), "correction_action_list", "correction_action_list.csv")
     _save(con, corrections.summary(cand), "corrections_summary", "corrections_summary.csv")
     _save(con, corrections.psc_requests(cact), "psc_requests_by_broker", "psc_requests_by_broker.csv")
     _save(con, corrections.broker_error_rates(cand, entries, lines), "broker_error_rates", "broker_error_rates.csv")
@@ -129,6 +130,12 @@ def main() -> dict:
     ssoon.to_csv(OUTPUTS / "s122_liquidating_30d.csv", index=False)
     s122_calendar.summary(scal).to_csv(OUTPUTS / "s122_summary.csv", index=False)
 
+    # 8. one filing calendar across the four lists: every filing with a last day, whole and per importer
+    fcal = filing_calendar.build(t, cand, scal, m, entries, brokers, as_of)
+    _save(con, fcal, "filing_calendar", "filing_calendar.csv")
+    for imp_id in sorted(fcal.importer_id.unique()):
+        fcal[fcal.importer_id == imp_id].to_csv(OUTPUTS / filing_calendar.importer_file(imp_id), index=False)
+
     run_sql_dir(con, "40_analytics")
     by_prog = con.execute("""SELECT entry_month, duty_program, SUM(duty) AS duty, SUM(tariff_rows) AS tariff_rows
                              FROM marts.duty_by_program_month GROUP BY entry_month, duty_program
@@ -144,10 +151,17 @@ def main() -> dict:
     metrics["corrections"] = corrections_metrics(cand, cact)
     metrics["drawback"] = drawback_metrics(m, unplaced, exports, drules, dbridge, dorders, dgaps, dprog, dcal)
     metrics["s122"] = s122_metrics(scal, ssoon, as_of, ieepa_review)
+    metrics["calendar"] = filing_calendar.metrics(fcal)
     metrics["headline"]["drawback_estimate"] = metrics["drawback"]["claimable"]
     metrics["headline"]["drawback_exports_total"] = int(len(exports))
     metrics["duty_by_program"] = by_prog.groupby("duty_program").duty.sum().round(2).to_dict()
+    stack_cand = cand[cand.check_id.isin(stack_checks.check_id)]
+    by_check = stack_cand.groupby("check_id").duty_impact.agg(lambda v: "not owed" if (v >= 0).all() else "owed")
+    stack_checks["direction"] = stack_checks.check_id.map(by_check)       # each check runs one way only
+    assert set(stack_checks.direction) <= {"not owed", "owed"} and stack_checks.direction.notna().all()
     metrics["stack_checks"] = stack_checks.to_dict("records")
+    metrics["stack_not_owed"] = float(stack_cand.duty_impact.clip(lower=0).sum())
+    metrics["stack_owed"] = float(-stack_cand.duty_impact.clip(upper=0).sum())
     metrics["scenario_window"] = {"start": str(w0), "end": str(w1)}
     metrics["headline"]["fta_stack_duty_avoidable"] = float(fs.stack_duty_avoidable.sum())
     metrics["what_moved"] = moved.to_dict("records")
@@ -233,6 +247,10 @@ def drawback_metrics(m, unplaced, exports, rules, bridge, orders, gaps, prog, ca
             "exports_usmca_no_lot": int((xi & usmca & ~has_lot).sum()), "exports_other": int((xi & ~usmca).sum()),
             "import_lines_designated": lines_of(ci)})
     return {
+        # by state (common.labels): what can be claimed with nothing ahead of it, and what follows another filing
+        "ready": total(c[c.state == STATE_READY]), "after_filing": total(c[c.state == STATE_STEP]),
+        "after_both": total(c[c.cape_first & c.open_correction]),
+        "ready_designations": int((c.state == STATE_READY).sum()),
         "claimable": total(c), "substitution": total(sub), "direct": total(direct), "needs_records": total(n),
         "held_back_by_limit": total(sub, "held_back_by_limit"), "substitution_designations": int(len(sub)),
         "limit_binds_designations": int((sub.limited_by == drawback.LIMIT_EXPORT).sum()),
@@ -282,8 +300,13 @@ def corrections_metrics(c: pd.DataFrame, a: pd.DataFrame) -> dict:
         "no_duty_open_lines": int(len(open_) - len(over) - len(under) - open_.tool.eq("FIX_AT_SOURCE").sum()),
         "closed_overpaid": float(closed[closed.duty_impact > 0].duty_impact.sum()), "closed_lines": int(len(closed)),
         "psc_lines": int(len(psc)), "psc_entries": int(psc.entry_number.nunique()),
-        "psc_30d_lines": int(len(psc30)), "psc_30d_duty": float(psc30.duty_impact.abs().sum()),
-        "due_30d_lines": int(len(due30)), "due_30d_duty": float(due30.duty_impact.abs().sum()),
+        "psc_30d_lines": int(len(psc30)),
+        "due_30d_lines": int(len(due30)),
+        # dollars are kept per direction: duty to recover and duty owed are never added together
+        "due_30d_recover": float(due30.duty_impact.clip(lower=0).sum()),
+        "due_30d_owed": float(-due30.duty_impact.clip(upper=0).sum()),
+        "prior_disclosure_underpaid": float(-open_[open_.tool.eq("PRIOR_DISCLOSURE")].duty_impact.clip(upper=0).sum()),
+        "dollar_open_distinct_lines": int(pd.concat([over, under])[["entry_number", "line_number"]].drop_duplicates().shape[0]),
         "due_30d_dollar_lines": int(due30.duty_impact.ne(0).sum()),
         "psc_before_cape_lines": int(a.note.str.contains("CAPE", na=False).sum()),
         "by_tool": by_tool.to_dict("records"), "by_broker": by_broker.to_dict("records"),
@@ -317,6 +340,13 @@ def build_metrics(entries, lines, t, s, ds, fs, by_imp, rules) -> dict:
             "fta_base_duty_overpaid": float(fs.base_duty_overpaid.sum()),
             "fta_base_duty_recoverable": float(fs.base_duty_recoverable.sum()),
         },
+        "ieepa_by_state": t.groupby("state").agg(entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum"))
+                           .reset_index().to_dict("records"),
+        "ieepa_step_first": {
+            "review_route": float(t[(t.state == STATE_STEP) & (t.route == ROUTE_REVIEW)].ieepa_duty.sum()),
+            "flagged_cape": float(t[(t.state == STATE_STEP) & (t.route != ROUTE_REVIEW)].ieepa_duty.sum()),
+            "due_90d": float(t[(t.state == STATE_STEP) & t.days_remaining.between(0, 90)].ieepa_duty.sum())},
+        "ieepa_ready_due_90d": float(t[(t.state == STATE_READY) & t.days_remaining.between(0, 90)].ieepa_duty.sum()),
         "ieepa_by_path": path_tot.reset_index().to_dict("records"),
         "ieepa_by_route": t.groupby("route").agg(entries=("entry_number", "count"), ieepa_duty=("ieepa_duty", "sum"))
                            .reset_index().to_dict("records"),

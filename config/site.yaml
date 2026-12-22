@@ -6,6 +6,10 @@ site_url: "https://tariff-refund-triage.pages.dev"
 branch: main        # branch the code links point at
 # Name shown under the title on the home page. Leave empty to show no name.
 author_name: "Lucien McNulty"
+# Links shown beside the name. Leave empty to show none. The email address here is the only personal address
+# the public-snapshot scan lets through (scripts/make_public_snapshot.sh).
+author_linkedin: "https://www.linkedin.com/in/lucien-mcnulty"
+author_email: ""
 # Author of the snapshot commit made by make public. Use the GitHub noreply address
 # (GitHub > Settings > Emails), never a personal address.
 public_author_name: "lmcnulty7"

@@ -27,6 +27,7 @@ from pathlib import Path
 import pandas as pd
 import yaml
 
+from common.labels import STATE_READY, STATE_STEP
 from common.paths import CONFIG
 
 DIRECT, SUBSTITUTION = "DIRECT_IDENTIFICATION", "SUBSTITUTION"
@@ -283,6 +284,10 @@ def add_flags(m: pd.DataFrame, ieepa_entries: set[str], open_corrections: set[tu
     m = m.copy()
     m["cape_first"] = m.entry_number.isin(ieepa_entries)
     m["open_correction"] = [(e, int(ln)) in open_corrections for e, ln in zip(m.entry_number, m.line_number, strict=True)]
+    # ready to file: claimable with nothing ahead of it. Needs a step first: a CAPE claim, a correction or the
+    # inventory records come before the claim (common.labels).
+    waits = m.cape_first | m.open_correction | (m.claim_status != CLAIMABLE)
+    m["state"] = waits.map({True: STATE_STEP, False: STATE_READY})
     return m
 
 

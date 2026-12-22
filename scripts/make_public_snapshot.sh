@@ -29,20 +29,31 @@ while IFS= read -r p; do
 done < .publicignore
 
 fail=0
-scan() {  # scan <label> <grep flags> <pattern>
+# The one personal address that may be published: author_email in config/site.yaml (shown on the home page at the
+# owner's request). Every other personal address still stops the snapshot.
+ALLOW_EMAIL="$("$PY" -c 'import sys; sys.path.insert(0, "src"); from deliver.site import load_site; print(load_site()["author_email"])')"
+scan() {  # scan <label> <grep flags> <pattern> [<text allowed to match>]
     local hits
-    hits="$(grep -rIn $2 --exclude-dir=.git --exclude="$(basename "$SELF")" -e "$3" "$OUT" | cut -c1-200 || true)"
+    hits="$(grep -rIn $2 --exclude-dir=.git --exclude="$(basename "$SELF")" -e "$3" "$OUT" || true)"
+    if [ -n "${4:-}" ] && [ -n "$hits" ]; then
+        # take the allowed text out of each hit (only where it is a whole address, not the tail of a longer
+        # one), then keep only the lines that still match
+        local allowed
+        allowed="$(printf '%s' "$4" | sed 's/[][\\.^$*+?(){}|/]/\\&/g')"
+        hits="$(printf '%s\n' "$hits" | sed -E "s/(^|[^A-Za-z0-9._%+-])$allowed/\\1/g" | grep $2 -e "$3" || true)"
+    fi
+    hits="$(printf '%s' "$hits" | cut -c1-200)"
     if [ -n "$hits" ]; then
         echo "public: FOUND $1" >&2
         echo "$hits" | head -20 >&2
         fail=1
     fi
 }
-scan "a personal email domain" "-iE" '@(gmail|yahoo|hotmail|outlook|icloud|proton|protonmail)\.'
+scan "a personal email domain" "-iE" '@(gmail|yahoo|hotmail|outlook|icloud|proton|protonmail)\.' "$ALLOW_EMAIL"
 scan "a home-folder path" "-E" '/Users/[A-Za-z]|/home/[a-z]+/'
 scan "a credential pattern" "-E" 'AccountKey=|SharedAccessSignature=|-----BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9]|[Pp]assword *[=:] *["'"'"'][^"'"'"'$ ]{6,}'
 while IFS= read -r addr; do
-    [ -n "$addr" ] && scan "a committer address of the working repo" "-F" "$addr"
+    [ -n "$addr" ] && [ "$addr" != "$ALLOW_EMAIL" ] && scan "a committer address of the working repo" "-F" "$addr"
 done < <(git log --format='%ae%n%ce' | sort -u)
 if [ -f .private_terms ]; then
     # Python, not grep: chart pages embed base64 number arrays ("bdata"), where three random letters can

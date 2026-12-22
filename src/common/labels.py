@@ -14,6 +14,16 @@ IMPORTER_NAMES = {"IMP-A": "Northbridge Auto Components", "IMP-B": "Harborline H
 ROUTE_CAPE, ROUTE_CLASS, ROUTE_PROTEST, ROUTE_CIT, ROUTE_REVIEW = (
     "Claim in CAPE", "Wait for CAPE class phase", "File protest", "File at CIT", "Review filing first")
 ROUTE_ORDER = [ROUTE_CAPE, ROUTE_CLASS, ROUTE_PROTEST, ROUTE_CIT, ROUTE_REVIEW]
+
+# Where a dollar stands. Every amount a page calls a refund or a claim carries one of these four states, and a
+# total is shown with its split by state, so no word promises more than the number holds (DECISIONS.md D106).
+#   ready to file              nothing has to happen before the filing
+#   needs a step first         another filing, a correction or a record comes first
+#   waiting on CBP or a court  no filing can be made until they act
+#   closed                     the last day has passed
+STATE_READY, STATE_STEP, STATE_WAITING, STATE_CLOSED = (
+    "ready to file", "needs a step first", "waiting on CBP or a court", "closed")
+STATE_ORDER = [STATE_READY, STATE_STEP, STATE_WAITING, STATE_CLOSED]
 ROUTE_OF_PATH = {
     "CLASS_MEMBER_CAPE_PHASE_3": ROUTE_CLASS,
     "CAPE_PHASE_1": ROUTE_CAPE,

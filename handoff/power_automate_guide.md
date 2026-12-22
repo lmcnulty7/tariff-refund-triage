@@ -57,7 +57,7 @@ Trigger: **Recurrence**, daily 07:00. **Get items** with filter query `ReviewSta
 | DQ flag | an item at or above threshold with DqFlags `V04_DUPLICATE_LINE` | Needs data fix, data team emailed |
 | Approve | an item at or above threshold, no flags, reviewer approves | Approved, filing team emailed |
 | Timeout | approval not answered within the timeout (use `PT5M` while testing) | escalation email sent |
-| Volume | import all rows of `outputs/refund_action_list.csv` | 293 items at or above 50,000 USD in the full triage; the 500-row action list contains the most urgent subset |
+| Volume | import all rows of `outputs/refund_action_list.csv` | 293 items at or above 50,000 USD in the action list, which holds every entry |
 
 ## 5. Controls worth mentioning
 

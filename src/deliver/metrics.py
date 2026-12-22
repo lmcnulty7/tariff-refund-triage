@@ -16,6 +16,10 @@ from common.labels import (
     ROUTE_ORDER,
     ROUTE_PROTEST,
     ROUTE_REVIEW,
+    STATE_CLOSED,
+    STATE_READY,
+    STATE_STEP,
+    STATE_WAITING,
     count_word,
 )
 from common.paths import CONFIG, OUTPUTS
@@ -55,8 +59,9 @@ def pct(x: float, digits: int = 0) -> str:
 
 def headline_sentence(tx: dict) -> str:
     """The one sentence a reader should leave with. Every number comes from metrics.json."""
-    return (f"{tx['ieepa_total']} of IEEPA duty is recoverable across {tx['importers_word']} importers; "
-            f"{tx['urgent_90d']} has a filing deadline within 90 days.")
+    return (f"{tx['ieepa_total']} of IEEPA duty was paid: {tx['ieepa_ready']} is ready to claim, {tx['ieepa_step']} "
+            f"needs a filing error settled first, {tx['ieepa_waiting']} waits for CBP and {tx['ieepa_closed']} is past "
+            f"its last day.")
 
 
 def build() -> dict:
@@ -108,11 +113,21 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         "pooled_recall": pct(v["pooled_recall"], 1), "pooled_precision": pct(v["pooled_precision"], 1),
         "planted_defects": f"{sum(r['injected'] for r in v['scorecard']):,}",
     }
+    # the IEEPA total split by state (common.labels): the four parts add to the total, so they are rounded to
+    # the nearest unit like it, not against the reader
+    st = {r["state"]: r for r in a["ieepa_by_state"]}
+    for key, state in (("ready", STATE_READY), ("step", STATE_STEP), ("waiting", STATE_WAITING), ("closed", STATE_CLOSED)):
+        r = st.get(state, {"ieepa_duty": 0.0, "entries": 0})
+        out[f"ieepa_{key}"], out[f"ieepa_{key}_entries"] = usd(r["ieepa_duty"]), f"{r['entries']:,}"
+    out["ieepa_ready_90d"] = usd(a["ieepa_ready_due_90d"])
+    out["ieepa_step_90d"] = usd(a["ieepa_step_first"]["due_90d"])
+    out["ieepa_step_flagged"] = usd(a["ieepa_step_first"]["flagged_cape"])
+    out["ieepa_step_review"] = usd(a["ieepa_step_first"]["review_route"])
     out["headline_sentence"] = headline_sentence(out)
     out["trust_sentence"] = (f"{out['checks']} automated checks caught {out['pooled_recall']} of planted filing errors "
                              f"with {out['pooled_precision']} precision.")
     out["also_found_sentence"] = (
-        f"Also found: {out['drawback']} of duty drawback claimable on re-exported goods, "
+        f"Also found: {out['drawback']} of duty drawback identified on re-exported goods, "
         f"and {out['fta_overpaid']} of duty overpaid on USMCA-eligible goods filed without the claim "
         f"({out['fta_recoverable']} still claimable).")
     out["also_found_sentence"] = out["also_found_sentence"]
@@ -158,10 +173,17 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
     out["stack_2026_total"] = usd(sum(dp.get(k, 0) for k in order[3:]))
     sk = a["stack_checks"]
     out["stack_exceptions"] = f"{sum(int(r['exceptions']) for r in sk):,}"
-    out["stack_duty_not_owed"] = usd(sum(float(r["duty_at_stake"]) for r in sk))
+    # two figures, never one: duty paid that was not owed (comes back, rounded down) and duty owed that was not
+    # filed (rounded up)
+    out["stack_not_owed"], out["stack_owed"] = usd_down(a["stack_not_owed"]), usd_up(a["stack_owed"])
+    out["stack_errors_sentence"] = (
+        f"Four stacking checks found {out['stack_exceptions']} filing errors: {out['stack_not_owed']} of duty that "
+        f"was paid and not owed, and {out['stack_owed']} that was owed and not filed.")
     out["stack_checks_table"] = "\n".join(
-        ["| Check | Lines | Duty at stake |", "|---|---:|---:|"]
-        + [f"| {CHECK_PHRASES[r['check_id']]} | {int(r['exceptions']):,} | {usd(r['duty_at_stake'])} |" for r in sk])
+        ["| Check | Filing errors | Duty | Which is |", "|---|---:|---:|---|"]
+        + [f"| {CHECK_PHRASES[r['check_id']]} | {int(r['exceptions']):,} | "
+           f"{(usd_down if r['direction'] == 'not owed' else usd_up)(r['duty_at_stake'])} | {r['direction']} |"
+           for r in sk])
     out["fta_stack_avoidable"] = usd(h["fta_stack_duty_avoidable"])
     out["data_start"], out["data_end"] = h["first_entry_date"][:7], h["last_entry_date"]
     out["stack_sentence"] = (
@@ -169,13 +191,12 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         f"2026 duty stack: "
         f"the Section 122 surcharge ({out['s122_total']}), the two 2026 Section 301 actions "
         f"({out['s301fl_total']} and {out['s301br_total']}) and Section 232 on auto parts and metals "
-        f"({out['s232_auto_total']} and {out['s232_metals_total']}). Four stacking checks found "
-        f"{out['stack_exceptions']} lines carrying {out['stack_duty_not_owed']} of duty that was not owed or not filed.")
+        f"({out['s232_auto_total']} and {out['s232_metals_total']}). {out['stack_errors_sentence']}")
     # the 2026 tariffs page: a one-sentence headline, with the breakdown of the total as body text
     out["stack_headline_short"] = (
-        f"Since IEEPA collection ended, the same importers paid {out['stack_2026_total']} under the 2026 duty stack, "
-        f"and {out['stack_exceptions']} entry lines carry {out['stack_duty_not_owed']} of duty that was not owed or "
-        f"not filed.")
+        f"Since IEEPA collection ended, the same importers paid {out['stack_2026_total']} under the 2026 duty stack; "
+        f"{out['stack_exceptions']} filing errors left {out['stack_not_owed']} paid that was not owed and "
+        f"{out['stack_owed']} owed and not filed.")
     out["stack_breakdown_sentence"] = (
         f"The {out['stack_2026_total']} was paid from 2026-02-24, the day after IEEPA collection ended: the Section "
         f"122 surcharge ({out['s122_total']}), the two 2026 Section 301 actions ({out['s301fl_total']} and "
@@ -193,33 +214,36 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         "corr_due30_dollar_lines": f"{c['due_30d_dollar_lines']:,}",
         "corr_closed_lines": f"{c['closed_lines']:,}", "corr_psc_lines": f"{c['psc_lines']:,}",
         "corr_psc_entries": f"{c['psc_entries']:,}", "corr_psc_30d_lines": f"{c['psc_30d_lines']:,}",
-        "corr_due30_lines": f"{c['due_30d_lines']:,}", "corr_due30_duty": usd(c["due_30d_duty"]),
+        "corr_due30_lines": f"{c['due_30d_lines']:,}",
+        "corr_due30_recover": usd_down(c["due_30d_recover"]), "corr_due30_owed": usd_up(c["due_30d_owed"]),
+        "corr_prior_disclosure": usd_up(c["prior_disclosure_underpaid"]),
         "corr_psc_before_cape": f"{c['psc_before_cape_lines']:,}",
     })
     # one sentence for the page headline; the rest is body text on the page and follows it in the docs
     out["corr_headline_short"] = (
         f"{out['corr_overpaid']} of overpaid duty can still be recovered and {out['corr_underpaid']} of underpaid "
-        f"duty still has to be put right, on {out['corr_dollar_lines']} entry lines.")
+        f"duty still has to be put right ({out['corr_prior_disclosure']} of it by prior disclosure), across "
+        f"{out['corr_dollar_lines']} corrections.")
     out["corr_headline_detail"] = (
-        f"Another {out['corr_no_duty_lines']} lines need a correction that changes no duty, and "
-        f"{out['corr_fix_at_source_lines']} can no longer be corrected on the entry and are fixed at source. "
-        f"{out['corr_due30_lines']} lines have a filing deadline within 30 days, {out['corr_due30_dollar_lines']} of "
-        f"them with duty at stake.")
+        f"Another {out['corr_no_duty_lines']} corrections change no duty, and {out['corr_fix_at_source_lines']} "
+        f"errors can no longer be corrected on the entry and are fixed at source. {out['corr_due30_lines']} "
+        f"corrections have a filing deadline within 30 days, {out['corr_due30_dollar_lines']} of them with duty at "
+        f"stake.")
     out["corr_headline_sentence"] = f"{out['corr_headline_short']} {out['corr_headline_detail']}"
     out["corr_closed_sentence"] = (
-        f"{out['corr_closed_overpaid']} of overpaid duty on {out['corr_closed_lines']} lines can no longer be "
+        f"{out['corr_closed_overpaid']} of overpaid duty in {out['corr_closed_lines']} corrections can no longer be "
         f"recovered: the entries liquidated more than 180 days ago, or the one-year USMCA claim period has ended.")
     tools = ["PSC", "EXTENSION_THEN_PSC", "PROTEST", "CLAIM_1520D", "PRIOR_DISCLOSURE", "FIX_AT_SOURCE", "CLOSED"]
     bt = {r["tool"]: r for r in c["by_tool"]}
     out["corr_by_tool_table"] = "\n".join(
-        ["| Tool | Lines | Overpaid, to recover | Underpaid, owed | Earliest deadline |", "|---|---:|---:|---:|---|"]
+        ["| Tool | Corrections | Overpaid, to recover | Underpaid, owed | Earliest deadline |", "|---|---:|---:|---:|---|"]
         # recoverable overpayments are rounded down; on the Closed row the overpayment is lost, so it is rounded up
         + [f"| {bt[k]['tool_label']} | {bt[k]['lines']:,} | "
            f"{(usd_up if k == 'CLOSED' else usd_down)(bt[k]['overpaid'])} | {usd_up(bt[k]['underpaid'])} | "
            f"{bt[k]['earliest_deadline'] if isinstance(bt[k]['earliest_deadline'], str) else 'none'} |"
            for k in tools if k in bt])
     out["corr_by_broker_table"] = "\n".join(
-        ["| Broker (fictional) | Open candidates | PSC lines | Overpaid | Underpaid | Due within 30 days |",
+        ["| Broker (fictional) | Open corrections | PSCs | Overpaid | Underpaid | Due within 30 days |",
          "|---|---:|---:|---:|---:|---:|"]
         + [f"| {r['broker_name']} | {r['candidates']:,} | {r['psc_lines']:,} | {usd_down(r['overpaid'])} | "
            f"{usd_up(r['underpaid'])} | {r['due_30d']:,} |" for r in c["by_broker"]])
@@ -247,10 +271,19 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         "dbk_ieepa_excluded": usd(d["ieepa_excluded"]), "dbk_s232_excluded": usd(d["s232_excluded"]),
         "dbk_earliest_deadline": d["earliest_claim_deadline"],
     })
+    # by state: the two parts add to the total, so all three are rounded to the nearest $10K
+    out.update({
+        "dbk_total": usd(d["claimable"], 2), "dbk_ready": usd(d["ready"], 2), "dbk_after": usd(d["after_filing"]),
+        "dbk_after_both": usd(d["after_both"]),
+    })
+    out["dbk_headline_short"] = (
+        f"{out['dbk_total']} of duty drawback is identified on re-exported goods: {out['dbk_ready']} is ready to "
+        f"claim and {out['dbk_after']} follows a CAPE claim or a correction on the same entry.")
     out["dbk_headline_sentence"] = (
-        f"{out['drawback']} of duty drawback is claimable on re-exported goods: {out['dbk_substitution']} by "
-        f"substitution on exports outside Canada and Mexico and {out['dbk_direct']} by direct identification of "
-        f"lot-traced shipments to Canada and Mexico. Another {out['dbk_needs_records']} needs inventory records first.")
+        f"{out['dbk_headline_short']} Another {out['dbk_needs_records']} needs inventory records first.")
+    out["dbk_method_sentence"] = (
+        f"Of the {out['dbk_total']}, {out['dbk_substitution']} is claimed by substitution on exports outside Canada "
+        f"and Mexico and {out['dbk_direct']} by direct identification of lot-traced shipments to Canada and Mexico.")
     short = ["", "the lesser-of limit", "designating by recoverable duty instead of duty paid", "the no-split rule",
              "direct identification of lot-traced shipments to Canada and Mexico"]
     moves = [f"{short[i]} {'adds' if r['change'] >= 0 else 'takes off'} {usd(abs(r['change']))}"
@@ -287,6 +320,32 @@ def text_values(m: dict, t: pd.DataFrame) -> dict:
         f"No claim deadline falls before {out['dbk_earliest_deadline']}: the data starts in {out['data_start']} and a "
         f"claim may be filed up to five years after import.")
     # Section 122 refund-preservation calendar (config/s122_rules.yaml): dates, not a refund estimate
+    # the filing calendar (analytics/filing_calendar.py): counts per list, dollars per direction, never added up
+    k = a["calendar"]
+    d7, d30 = k["due_7d"], k["due_30d"]
+
+    def money(block: dict) -> str:  # "to recover" rounded down, "owed" up, in dispute plain; zero parts left out
+        parts = [(usd_down(block["amount"]["to recover"]), "to recover"), (usd_up(block["amount"]["owed"]), "owed"),
+                 (usd(block["amount"]["in dispute"]), "in dispute")]
+        return "; ".join(f"{v} {label}" for (v, label), raw in zip(parts, block["amount"].values(), strict=True) if raw)
+
+    out.update({
+        "cal_rows": f"{k['rows']:,}", "cal_due7": f"{d7['filings']:,}", "cal_due30": f"{d30['filings']:,}",
+        "cal_due7_money": money(d7), "cal_due30_money": money(d30),
+        "cal_due30_entries": f"{d30['entries']:,}",
+        "cal_before_rows": f"{k['before_rows']:,}", "cal_after_rows": f"{k['after_rows']:,}",
+        "cal_last_day": k["last_day"],
+    })
+    names = {"IEEPA refunds": "IEEPA refund claims", "Corrections": "corrections",
+             "Section 122": "Section 122 extension requests", "Drawback": "drawback claims"}
+    kinds = [f"{n:,} {names[lst]}" for lst, n in d30["by_list"].items() if n]
+    out["cal_headline_sentence"] = (
+        f"{out['cal_due30']} filings fall due in the next 30 days: "
+        + (", ".join(kinds[:-1]) + " and " + kinds[-1] if len(kinds) > 1 else kinds[0]) + ".")
+    out["cal_not_listed_sentence"] = (
+        f"Not in the calendar, because they have no last day: {out['no_deadline_entries']} IEEPA entries with no "
+        f"deadline yet, corrections with no filing date (prior disclosures and errors fixed at source) and "
+        f"drawback shipments that still need inventory records.")
     s = a["s122"]
     srules = yaml.safe_load((CONFIG / "s122_rules.yaml").read_text())
     out["s122_status_note"] = " ".join(srules["status"]["reader_note"].split()).format(as_read=srules["as_read_date"])

@@ -74,7 +74,9 @@ def main() -> dict:
     con.execute("CREATE OR REPLACE TABLE marts.dq_scorecard AS SELECT * FROM score_df")
     con.close()
     for check, g in exc.groupby("check_id"):
-        g.to_csv(OUTPUTS / "exceptions" / f"{check}.csv", index=False)
+        # a fixed row order: DuckDB scans in parallel, and four of these files are published as downloads
+        order = [c for c in ("importer_id", "entry_number", "line_number", "part_number", "detail") if c in g.columns]
+        g.sort_values(order, kind="mergesort").to_csv(OUTPUTS / "exceptions" / f"{check}.csv", index=False)
     sc.to_csv(OUTPUTS / "dq_scorecard.csv", index=False)
     summary = {
         "exceptions_total": int(len(exc)),
