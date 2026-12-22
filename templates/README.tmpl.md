@@ -1,4 +1,4 @@
-# Trade duty recovery workbench
+# {{site_title}}
 
 **Takes an importer's customs entries and shows what duty can be recovered or must be corrected, and what to do first.**
 
@@ -12,13 +12,13 @@ Built with Claude Code under my direction: I set the scope and rules, reviewed t
 
 | Question | Result on the synthetic data | Page |
 |---|---|---|
-| What has to be filed in the next 30 days, for which importer and through which broker? | {{cal_due30}} filings: {{cal_due30_money}} | [Filing calendar]({{page_calendar}}) |
-| Which filing errors can still be corrected, with which tool, and by when? | {{corr_overpaid}} to recover and {{corr_underpaid}} owed across {{corr_dollar_lines}} corrections; {{corr_due30_lines}} due within 30 days | [Corrections]({{page_corrections}}) |
-| How much duty comes back on imported goods that were exported again, and what proof is missing? | {{dbk_total}} identified: {{dbk_ready}} ready to claim, {{dbk_after}} after a CAPE claim or a correction on the same entry; {{dbk_needs_records}} more needs inventory records | [Drawback]({{page_drawback}}) |
-| Which tariffs apply after IEEPA, what did these importers pay, and was it filed correctly? | {{stack_2026_total}} paid; {{stack_exceptions}} filing errors: {{stack_not_owed}} paid and not owed, {{stack_owed}} owed and not filed | [2026 tariffs]({{page_tariffs}}) |
-| What keeps a refund of the Section 122 surcharge possible, and by which date? | {{s122_in_dispute}} in dispute on {{s122_in_dispute_entries}} entries, {{s122_liq30_entries}} of them liquidating within 30 days. A calendar, not a refund estimate | [Section 122 calendar]({{page_s122}}) |
-| How much IEEPA duty can be recovered, by which route, and which entries are due first? | {{ieepa_total}} paid: {{ieepa_ready}} ready to claim, {{ieepa_step}} needs a filing error settled first, {{ieepa_waiting}} waiting for CBP, {{ieepa_closed}} past its last day; {{urgent_90d}} has a deadline within 90 days | [IEEPA refunds]({{page_ieepa}}) |
-| Do the checks find the errors? | {{checks}} checks caught {{pooled_recall}} of {{planted_defects}} planted filing errors at {{pooled_precision}} precision | [Full report]({{page_full}}) |
+| What has to be filed in the next 30 days, for which importer and through which broker? | {{cal_due30}} filings: {{cal_due30_money}} | [{{name_calendar}}]({{page_calendar}}) |
+| Which filing errors can still be corrected, with which tool, and by when? | {{corr_overpaid}} to recover and {{corr_underpaid}} owed across {{corr_dollar_lines}} corrections; {{corr_due30_lines}} due within 30 days | [{{name_corrections}}]({{page_corrections}}) |
+| How much duty comes back on imported goods that were exported again, and what proof is missing? | {{dbk_total}} identified: {{dbk_ready}} ready to claim, {{dbk_after}} after a CAPE claim or a correction on the same entry; {{dbk_needs_records}} more needs inventory records | [{{name_drawback}}]({{page_drawback}}) |
+| Which tariffs apply after IEEPA, what did these importers pay, and was it filed correctly? | {{stack_2026_total}} paid; {{stack_exceptions}} filing errors: {{stack_not_owed}} paid and not owed, {{stack_owed}} owed and not filed | [{{name_tariffs}}]({{page_tariffs}}) |
+| What keeps a refund of the Section 122 surcharge possible, and by which date? | {{s122_in_dispute}} in dispute on {{s122_in_dispute_entries}} entries, {{s122_liq30_entries}} of them liquidating within 30 days. Dates to act by, not a refund estimate | [{{name_s122}}]({{page_s122}}) |
+| How much IEEPA duty can be recovered, by which route, and which entries are due first? | {{ieepa_total}} paid: {{ieepa_ready}} ready to claim, {{ieepa_step}} needs a filing error settled first, {{ieepa_waiting}} waiting for CBP, {{ieepa_closed}} past its last day; {{urgent_90d}} has a deadline within 90 days | [{{name_ieepa}}]({{page_ieepa}}) |
+| Do the checks find the errors? | {{checks}} checks caught {{pooled_recall}} of {{planted_defects}} planted filing errors at {{pooled_precision}} precision | [{{name_full}}]({{page_full}}) |
 
 The data: {{entries}} entries and {{lines}} entry lines for three importers, {{data_start}} to {{data_end}}, with entered value of {{entered_value}} and {{total_duty}} of duty.
 
@@ -46,7 +46,7 @@ On 2026-02-20 the Supreme Court held in *Learning Resources, Inc. v. Trump* that
 2. **Synthetic data** (`src/synth/`). Seeded generator for three importers, {{lines}} lines from {{data_start}} to {{data_end}}, shaped like ACE entry summary data (header, line, one tariff row per HTS number) plus ERP part master, invoices and exports. Chapter 99 rows come from the duty stack engine (`src/common/tariff_stack.py`): IEEPA with stacking for China and the 15% all-in structure for the EU, Japan and Korea, then Section 122, Section 301 and Section 232 with their exemption and cap headings. The first date range (to 2026-06) is fixed: later months are appended on a separate random stream, and a test compares the original entries with a recorded fingerprint. Defects are injected with a ground-truth log.
 3. **Warehouse** (`sql/duckdb/`). DuckDB `raw` to `staging` to `marts`. IEEPA duty is identified by joining the Chapter 99 number to the reference table, as with real ACE data. Every SQL file is transpiled to T-SQL in `sql/tsql/` with sqlglot (patched where SQL Server rejected the output, two hand-tuned files in `sql/tsql_overrides/`) and runs on Azure SQL.
 4. **Validation** (`sql/duckdb/30_validation/`, `src/validation/`). {{checks}} checks write one exception report each to `outputs/exceptions/`; rapidfuzz finds near-duplicate parts classified differently; four checks compare filings with the 2026 duty stack.
-5. **Analytics** (`src/analytics/`). A rule engine applies the YAML recovery paths (first match wins), computes deadlines and ranks the action list (deadline bucket, then duty; mirrored in `sql/duckdb/40_analytics/03_refund_action_rank.sql`); a drawback ledger (`src/analytics/drawback.py`) places each export shipment on import lines by direct identification or substitution under `config/drawback_rules.yaml`; USMCA utilization finds missed SPI claims; a scenario model re-prices landed cost against the duty stack in force on the analysis date; a Section 122 calendar (`src/analytics/s122_calendar.py`) lists the dates that keep a refund possible; a correction router (`src/analytics/corrections.py`) prices each filing error and picks the tool, owner and last day from `config/correction_rules.yaml`.
+5. **Analytics** (`src/analytics/`). A rule engine applies the YAML recovery paths (first match wins), computes deadlines and ranks the action list (deadline bucket, then duty; mirrored in `sql/duckdb/40_analytics/03_refund_action_rank.sql`); a drawback ledger (`src/analytics/drawback.py`) places each export shipment on import lines by direct identification or substitution under `config/drawback_rules.yaml`; USMCA utilization finds missed SPI claims; a scenario model re-prices landed cost against the duty stack in force on the analysis date; the Section 122 refund deadlines (`src/analytics/s122_calendar.py`) list the dates that keep a refund possible; a correction router (`src/analytics/corrections.py`) prices each filing error and picks the tool, owner and last day from `config/correction_rules.yaml`.
 6. **Deliverables** (`src/deliver/`, `app/`). Plain labels from `src/common/labels.py` (company names, routes, issue phrases) on everything a reader sees, while the data keeps its codes. A static site (home page, filing calendar, four topic pages and a full report of the evidence), a Streamlit app, Power BI star schema, and docs rendered from templates with numbers from `outputs/metrics.json`, so this README cannot drift from the outputs.
 
 ## Limitations
@@ -70,7 +70,7 @@ On 2026-02-20 the Supreme Court held in *Learning Resources, Inc. v. Trump* that
 | `src/` | `refdata`, `synth`, `warehouse`, `validation`, `analytics`, `deliver`, `azure_deploy` |
 | `sql/duckdb/`, `sql/tsql/`, `sql/tsql_overrides/` | staging, marts, validation, triage and analytics SQL; T-SQL transpiles; hand-tuned T-SQL for Azure SQL |
 | `app/` | Streamlit app (`main.py`, two pages in `app_pages/`) |
-| `reports/` | home page, corrections due, drawback, 2026 tariffs, the Section 122 calendar, IEEPA refunds, and the full static report |
+| `reports/` | the pages as generated: home, {{name_calendar}}, {{name_corrections}}, {{name_drawback}}, {{name_tariffs}}, {{name_s122}}, {{name_ieepa}} and {{name_full}} |
 | `deliverables/` | client memo, one-pager |
 | `exports/powerbi/`, `handoff/` | star schema exports; Power BI, Alteryx and Power Automate build guides; deployed ADF definitions and a Fabric reference layout |
 | `scripts/` | `azure_up.sh` (create and load the Azure deployment, idempotent), `azure_down.sh` (delete it) |

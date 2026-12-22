@@ -14,7 +14,7 @@ Study material for explaining every part of this project. **All entry-level data
 | [08_tariff_stack.md](08_tariff_stack.md) | The 2026 duty stack: rules file, engine, product scope from CBP's lists, segments in the generator, four checks, scenario baseline |
 | [09_corrections.md](09_corrections.md) | The correction router: duty impact by re-pricing, the PSC window, tool by direction and entry state, owners, brokers |
 | [10_drawback_workbench.md](10_drawback_workbench.md) | The drawback claim ledger: provision and method, per-unit averaging and the lesser-of limit, Canada and Mexico, the no-split rule, proof gaps |
-| [11_section_122_calendar.md](11_section_122_calendar.md) | The Section 122 calendar: duty in dispute against filing error, the dates on each row, confidence as a column |
+| [11_section_122_calendar.md](11_section_122_calendar.md) | Section 122 refund deadlines (the page built by the calendar module): duty in dispute against filing error, the dates on each row, confidence as a column |
 | [review_questions.md](review_questions.md) | 71 review questions with short answers |
 | [sql_katas.md](sql_katas.md) | 15 SQL exercises on the warehouse with tested solutions |
 

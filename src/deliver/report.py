@@ -30,7 +30,14 @@ import plotly.graph_objects as go
 import yaml
 
 from analytics.filing_calendar import importer_file
-from common.labels import CHECK_PHRASES, DRAWBACK_METHODS, IMPORTER_NAMES, PROGRAM_LABELS, ROUTE_ORDER
+from common.labels import (
+    CHECK_PHRASES,
+    DRAWBACK_METHODS,
+    IMPORTER_NAMES,
+    PROGRAM_LABELS,
+    ROUTE_ORDER,
+    ROUTE_REVIEW,
+)
 from common.paths import CONFIG, OUTPUTS, REPORTS, WAREHOUSE
 from deliver.charts import (
     GRID,
@@ -53,33 +60,37 @@ S122_FILE = "s122_report.html"
 TARIFFS_FILE = "tariffs_2026_report.html"
 CALENDAR_FILE = "calendar_report.html"
 CODE_HREF = "../"  # the repository root; deliver.site turns it into the link to the public repository
-SITE_TITLE = "Trade duty recovery workbench"
+SITE_TITLE = "Trade Duty Recovery Workbench"  # the site name: title case here, sentence case in every other heading
+NOT_FOUND_FILE = "not_found.html"  # the page a wrong address shows; deliver.site publishes it as 404.html
 SITE_SENTENCE = ("Takes an importer's customs entries and shows what duty can be recovered or must be corrected, "
                  "and what to do first.")
-NAV = [("Home", HOME_FILE), ("Filing calendar", CALENDAR_FILE), ("Corrections", CORRECTIONS_FILE),
-       ("Drawback", DRAWBACK_FILE), ("2026 tariffs", TARIFFS_FILE), ("IEEPA refunds", SUMMARY_FILE),
-       ("Code", CODE_HREF)]
-# The full report is the evidence behind the pages: reached from the home page footer and the README, not the menu.
-# The Section 122 calendar has no menu item of its own: it is reached from the 2026 tariffs page, and the menu
-# marks "2026 tariffs" while it is open.
-MENU_ITEM = {S122_FILE: TARIFFS_FILE}
+# One name per page (DECISIONS.md D107). The menu, the home card, the page heading, the browser title, the trail,
+# every link to the page and the README all take the name from here.
+PAGE_NAMES = {HOME_FILE: "Home", CALENDAR_FILE: "Filing calendar", CORRECTIONS_FILE: "Corrections",
+              DRAWBACK_FILE: "Drawback", TARIFFS_FILE: "2026 tariffs", S122_FILE: "Section 122 refund deadlines",
+              SUMMARY_FILE: "IEEPA refunds", FULL_FILE: "Full report"}
+MENU = [HOME_FILE, CALENDAR_FILE, CORRECTIONS_FILE, DRAWBACK_FILE, TARIFFS_FILE, SUMMARY_FILE]
+NAV = [(PAGE_NAMES[f], f) for f in MENU] + [("Code", CODE_HREF)]
+# A page that is not in the menu sits under a parent: the menu marks the parent while the page is open, and the
+# page shows a trail back to it ("2026 tariffs > Section 122 refund deadlines").
+PARENT = {S122_FILE: TARIFFS_FILE, FULL_FILE: HOME_FILE}
 # One entry per topic page, in menu order: the question it answers (the page's opening sentence and its card on
 # the home page), the one number on the card (a key of the metrics text) and one line on what is inside.
 TOPICS = [
-    {"key": "corrections", "file": CORRECTIONS_FILE, "title": "Corrections",
+    {"key": "corrections", "file": CORRECTIONS_FILE, "title": PAGE_NAMES[CORRECTIONS_FILE],
      "question": "Which filing errors can still be corrected, with which tool, and by when?",
      "value": "corr_due30_lines", "label": "corrections due within 30 days",
      "inside": "Each error, the tool that fixes it, the last filing day, and a request sheet per broker."},
-    {"key": "drawback", "file": DRAWBACK_FILE, "title": "Drawback",
+    {"key": "drawback", "file": DRAWBACK_FILE, "title": PAGE_NAMES[DRAWBACK_FILE],
      "question": "How much duty comes back on imported goods that were exported again, and what proof is missing?",
      "value": "drawback", "label": "drawback identified on re-exports",
      "inside": "A claim ledger by export shipment: the method, the per-unit limit, the proof gaps and the deadline."},
-    {"key": "tariffs", "file": TARIFFS_FILE, "title": "2026 tariffs",
+    {"key": "tariffs", "file": TARIFFS_FILE, "title": PAGE_NAMES[TARIFFS_FILE],
      "question": "Which tariffs apply after IEEPA, what did these importers pay, and was it filed correctly?",
      "value": "stack_2026_total", "label": "duty paid under the 2026 tariffs",
      "inside": "Each program's dates, rates, coverage and legal status, the filing errors, and the Section 122 "
-               "refund calendar."},
-    {"key": "ieepa", "file": SUMMARY_FILE, "title": "IEEPA refunds",
+               "refund deadlines."},
+    {"key": "ieepa", "file": SUMMARY_FILE, "title": PAGE_NAMES[SUMMARY_FILE],
      "question": "How much IEEPA duty can be recovered, by which route, and which entries are due first?",
      "value": "ieepa_total", "label": "IEEPA duty paid, sorted by refund route",
      "inside": "Every entry sorted into its refund route and ranked by deadline, with the filing errors to clear."},
@@ -105,11 +116,7 @@ FLOW_ALT = ("Flow: customs entries, the importer's parts list, invoices and expo
 FAVICON, ICON_PNG = "favicon.svg", "icon.png"
 SYNTHETIC_TAG = "Synthetic entry data; real, sourced rules."
 # Page titles and the description used by search results and link previews. No figures: they must not go stale.
-TITLES = {HOME_FILE: SITE_TITLE, CORRECTIONS_FILE: f"Corrections due: {SITE_TITLE}",
-          DRAWBACK_FILE: f"Duty drawback: {SITE_TITLE}", TARIFFS_FILE: f"2026 tariffs: {SITE_TITLE}",
-          S122_FILE: f"Section 122 refund calendar: {SITE_TITLE}", SUMMARY_FILE: f"IEEPA refunds: {SITE_TITLE}",
-          CALENDAR_FILE: f"Filing calendar: {SITE_TITLE}",
-          FULL_FILE: f"Full report: {SITE_TITLE}"}
+TITLES = {f: SITE_TITLE if f == HOME_FILE else f"{name}: {SITE_TITLE}" for f, name in PAGE_NAMES.items()}
 DESCRIPTIONS = {HOME_FILE: f"{SITE_SENTENCE} {SYNTHETIC_TAG}",
                 FULL_FILE: f"Every chart and table behind the pages. {SYNTHETIC_TAG}",
                 S122_FILE: f"{QUESTIONS['s122']} {SYNTHETIC_TAG}",
@@ -127,16 +134,58 @@ def days_text(x) -> str:
     return "" if pd.isna(x) else f"{int(x):,}"
 
 
-def table(df: pd.DataFrame, numeric: tuple[str, ...] = (), wrap: tuple[str, ...] = ()) -> str:
+def column_classes(cols: list[str], numeric: tuple[str, ...] = (), wrap: tuple[str, ...] = (),
+                   groups: tuple[tuple[str, tuple[str, ...]], ...] = ()) -> dict[str, str]:
+    """CSS classes per column, the same for every table on the site. num: a number, right-aligned. w: a sentence
+    that may wrap. sp: extra space on the left, because the column before it is a right-aligned number that would
+    otherwise sit against this one. g: a thin divider on the left, only where a named group of columns starts
+    after another group. Spacing first; a divider never sits between ordinary columns."""
+    starts = {group[0] for _, group in groups[1:]}
+    out = {}
+    for i, c in enumerate(cols):
+        parts = ["num"] if c in numeric else ["w"] if c in wrap else []
+        if i and cols[i - 1] in numeric and c not in numeric:
+            parts.append("sp")
+        if c in starts:
+            parts.append("g")
+        out[c] = " ".join(parts)
+    return out
+
+
+def group_header(cols: list[str], groups: tuple[tuple[str, tuple[str, ...]], ...]) -> str:
+    """A header row that names groups of columns ("Filings", "Dollars"); columns outside a group get an empty cell."""
+    if not groups:
+        return ""
+    cells, i = [], 0
+    by_first = {group[0]: (label, group) for label, group in groups}
+    while i < len(cols):
+        if cols[i] in by_first:
+            label, group = by_first[cols[i]]
+            assert tuple(cols[i:i + len(group)]) == tuple(group), f"the columns of {label} are not side by side"
+            first_group = label == groups[0][0]
+            cells.append(f'<th class="grp{"" if first_group else " g"}" colspan="{len(group)}" scope="colgroup">{esc(label)}</th>')
+            i += len(group)
+        else:
+            cells.append("<td></td>")
+            i += 1
+    return f'<tr class="groups">{"".join(cells)}</tr>'
+
+
+def table(df: pd.DataFrame, numeric: tuple[str, ...] = (), wrap: tuple[str, ...] = (),
+          groups: tuple[tuple[str, tuple[str, ...]], ...] = ()) -> str:
     """Small HTML table from already-formatted strings; numeric columns right-aligned with tabular figures.
-    Columns named in `wrap` hold sentences and may break over lines, so the dates beside them stay on screen."""
+    Columns named in `wrap` hold sentences and may break over lines, so the dates beside them stay on screen.
+    `groups` names runs of columns that belong together: (("Filings", (...)), ("Dollars", (...)))."""
+    classes = column_classes(list(df.columns), numeric, wrap, groups)
+
     def cls(c: str) -> str:
-        return "num" if c in numeric else "w" if c in wrap else ""
-    head = "".join(f'<th class="{cls(c)}">{esc(c)}</th>' for c in df.columns)
+        return classes[c]
+    head = group_header(list(df.columns), groups) + "<tr>" + "".join(
+        f'<th class="{cls(c)}">{esc(c)}</th>' for c in df.columns) + "</tr>"
     rows = "".join("<tr>" + "".join(f'<td class="{cls(c)}">{esc(v)}</td>'
                                     for c, v in zip(df.columns, r, strict=True)) + "</tr>"
                    for r in df.itertuples(index=False))
-    return f'<table class="tbl"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>'
+    return f'<table class="tbl"><thead>{head}</thead><tbody>{rows}</tbody></table>'
 
 
 def action_table(a: pd.DataFrame) -> str:
@@ -151,7 +200,7 @@ def action_table(a: pd.DataFrame) -> str:
 def nav(current: str) -> str:
     """The menu at the top of every page; the current page is marked."""
     items = []
-    current = MENU_ITEM.get(current, current)
+    current = PARENT.get(current, current)
     for label, href in NAV:
         mark = ' aria-current="page"' if href == current else ""
         items.append(f'<a href="{href}"{mark}>{esc(label)}</a>')
@@ -165,15 +214,22 @@ def csv_link(name: str, label: str) -> str:
     return f'<a class="dl" href="../outputs/{name}" download>{esc(label)}</a>'
 
 
-def topic_header(key: str, title: str, tx: dict, parent: str = "") -> str:
-    """Top of a topic page: the synthetic-data tag, the title, then the question the page answers.
-    `parent` is an HTML link to the page this one sits under, shown first in the tag line."""
-    question = QUESTIONS[key]
-    lead = f"{parent} &middot; " if parent else ""
+def trail(file: str) -> str:
+    """The way back from a page that is not in the menu: its parent as a link, then its own name."""
+    if file not in PARENT:
+        return ""
+    parent = PARENT[file]
+    return (f'<p class="trail" id="trail"><a href="{parent}">{esc(PAGE_NAMES[parent])}</a> &gt; '
+            f'<span aria-current="page">{esc(PAGE_NAMES[file])}</span></p>\n')
+
+
+def topic_header(key: str, file: str, tx: dict, question: str = "") -> str:
+    """Top of a page: the trail if it sits under another page, the synthetic-data tag, the page's one name as
+    its heading, then the question the page answers."""
     return f"""<header id="report-header">
-<p class="eyebrow">{lead}All entry-level data is synthetic &middot; analysis date {esc(tx['as_of'])}</p>
-<h1>{esc(title)}</h1>
-<p class="question" id="question">{esc(question)}</p>
+{trail(file)}<p class="eyebrow">All entry-level data is synthetic &middot; analysis date {esc(tx['as_of'])}</p>
+<h1>{esc(PAGE_NAMES[file])}</h1>
+<p class="question" id="question">{esc(question or QUESTIONS[key])}</p>
 </header>"""
 
 
@@ -251,6 +307,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+.trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0 0 6px; }
 .notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
@@ -261,13 +318,24 @@ h2 { font-size: 15px; margin: 0 0 6px; }
 .tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
 .row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
-  overflow-x: auto; }
+  overflow-x: auto;
+  /* a soft shadow at an edge while more of a wide table lies beyond it, so sideways scrolling is not missed */
+  background: linear-gradient(to right, var(--card) 40%, transparent) left center / 30px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 30px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.14), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.14), transparent) right center / 12px 100% no-repeat scroll,
+    var(--card); }
 .side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
 .side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 .side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
-.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th, .tbl td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl .sp { padding-left: 24px; }
+.tbl .g { border-left: 1px solid var(--line); padding-left: 14px; }
+.tbl tr.groups th, .tbl tr.groups td { border-bottom: 0; padding-bottom: 0; }
+.tbl th.grp { text-align: center; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink3); }
 .tbl th { color: var(--ink); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .tbl td { color: var(--ink2); } .tbl td.w { white-space: normal; min-width: 150px; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -342,7 +410,7 @@ PAGE_JOBS = {
                 "words": 340},
     CALENDAR_FILE: {"reader": "the trade analyst",
                     "knows": "how many filings fall due in the next 30 days for each importer and broker",
-                    "does": "downloads that importer's calendar", "next": "filing_calendar.csv", "lead_words": 165,
+                    "does": "downloads that importer's calendar", "next": "filing_calendar.csv", "lead_words": 185,
                     "words": 660},
     CORRECTIONS_FILE: {"reader": "the trade analyst",
                        "knows": "how much duty can still be corrected in each direction and which lines run out of "
@@ -378,11 +446,28 @@ PAGE_JOBS = {
 OG_TYPE = '<meta property="og:type" content="website">'  # deliver.site adds the page URL and image after it
 
 
-def page(title: str, body: str, current: str, description: str) -> str:
-    """One HTML page: title, description and link-preview tags, the shared menu with `current` marked, the body."""
+def not_found_page() -> str:
+    """What a wrong address shows: the menu (from page()), a plain sentence and every page by name."""
+    links = "".join(f'<li><a href="{f}">{esc(SITE_TITLE if f == HOME_FILE else name)}</a></li>'
+                    for f, name in PAGE_NAMES.items())
+    return f"""
+<main>
+<header id="report-header">
+<h1>Page not found</h1>
+<p class="question" id="question">There is no page at this address. These are the pages of this site:</p>
+</header>
+<ul class="note" id="all-pages" style="margin:0 0 0 18px;padding:0">{links}</ul>
+<footer id="report-footer">All entry-level data is synthetic. Not legal advice; not affiliated with any firm.</footer>
+</main>"""
+
+
+def page(title: str, body: str, current: str, description: str, index: bool = True) -> str:
+    """One HTML page: title, description and link-preview tags, the shared menu with `current` marked, the body.
+    `index=False` asks search engines to leave the page out (the not-found page)."""
     t, d = esc(title), esc(description)
+    robots = "" if index else '\n<meta name="robots" content="noindex">'
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{t}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{t}</title>{robots}
 <meta name="description" content="{d}">
 {OG_TYPE}<meta property="og:site_name" content="{esc(SITE_TITLE)}">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
@@ -472,7 +557,9 @@ and sourced.</p>
 {home_flow()}
 </section>
 <footer id="report-footer">
-<div class="links"><a href="{FULL_FILE}">Full report</a> <a href="{CODE_HREF}">Code</a>
+<div class="links"><a href="{CALENDAR_FILE}">{esc(PAGE_NAMES[CALENDAR_FILE])}</a>
+<a href="{S122_FILE}">{esc(PAGE_NAMES[S122_FILE])}</a> <a href="{FULL_FILE}">{esc(PAGE_NAMES[FULL_FILE])}</a>
+<a href="{CODE_HREF}">Code</a>
 <a href="../SOURCES.md">Sources</a> <span>Not legal advice; not affiliated with any firm.</span></div>
 </footer>
 </main>"""
@@ -524,7 +611,7 @@ def summary_page(tx: dict, t: pd.DataFrame, a: pd.DataFrame) -> str:
                           f"from {noted.index.min().strftime('%B')} to {noted.index.max().strftime('%B %Y')}.")
     return f"""
 <main>
-{topic_header("ieepa", "IEEPA tariff refund triage", tx)}
+{topic_header("ieepa", SUMMARY_FILE, tx)}
 <p class="headline" id="headline">{esc(tx['headline_sentence'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['ieepa_ready'])}</div><div class="l">ready to claim</div>
@@ -542,7 +629,7 @@ this project's rule; CBP's own instruction is that a correction go before a CAPE
 <p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90, none yet),
 then by IEEPA duty within each group. {csv_link("refund_action_list.csv", "Download the ranked list (CSV)")}: one
 row per entry ({len(a):,} rows), with its state. An error in the Issue column, other than the IEEPA line itself, is
-on the <a href="{CORRECTIONS_FILE}">corrections list</a> with its tool and last day.</p>
+on the <a href="{CORRECTIONS_FILE}#actions">corrections list</a> with its tool and last day.</p>
 {action_table(a.head(10))}
 </section>
 <section class="row" id="deadlines">
@@ -595,7 +682,7 @@ def chart_by_importer(t: pd.DataFrame) -> tuple[go.Figure, str]:
     return fig, f"{total.index[0]} paid the most IEEPA duty: {usd(total.iloc[0])} of {usd(total.sum())}"
 
 
-def chart_monthly(con) -> tuple[go.Figure, str]:
+def chart_monthly(con, ended: str) -> tuple[go.Figure, str]:
     """IEEPA duty by entry month, one labeled column per month."""
     m = con.execute("""SELECT entry_month, SUM(ieepa_duty) AS duty FROM marts.ieepa_by_program_month
                        GROUP BY 1 HAVING SUM(ieepa_duty) > 0 ORDER BY 1""").df()
@@ -607,8 +694,8 @@ def chart_monthly(con) -> tuple[go.Figure, str]:
     style(fig, None, 300)
     fig.update_yaxes(range=[0, float(m.duty.max()) * 1.15])
     peak = m.loc[m.duty.idxmax()]
-    return fig, (f"IEEPA duty peaked in {pd.Period(peak.entry_month).strftime('%B %Y')} at {usd(peak.duty)} and "
-                 f"ended with entries of {pd.Period(m.entry_month.max()).strftime('%B %Y')}")
+    return fig, (f"IEEPA duty peaked in {pd.Period(peak.entry_month).strftime('%B %Y')} at {usd(peak.duty)}; "
+                 f"collection ended on {ended}")
 
 
 def chart_programs(con) -> tuple[go.Figure, str]:
@@ -694,9 +781,20 @@ def full_page(m: dict, t: pd.DataFrame) -> str:
     con = duckdb.connect(str(WAREHOUSE), read_only=True)
     sc = pd.read_csv(OUTPUTS / "dq_scorecard.csv")
     scen = pd.read_csv(OUTPUTS / "scenario_by_importer.csv")
-    charts = [chart_scorecard(sc), chart_by_importer(t), chart_monthly(con), chart_programs(con), chart_scenarios(scen)]
+    stack = yaml.safe_load((CONFIG / "tariff_stack.yaml").read_text())
+    ended = next(p for p in stack["programs"] if p["id"] == "IEEPA")["window"]["end"]   # the rules file's date
+    charts = [chart_scorecard(sc), chart_by_importer(t), chart_monthly(con, ended), chart_programs(con),
+              chart_scenarios(scen)]
     con.close()
-    d = [chart_card(fig, finding, f"chart-{i + 1}", first=(i == 0), horizontal=(i != 2))
+    # IEEPA duty on entries dated after collection ended is not a later end date: it is the filing error the
+    # checks look for (a Chapter 99 line outside its dates), which the synthetic data plants on purpose
+    late = t[t.entry_date > ended]
+    assert set(late.route) <= {ROUTE_REVIEW}, "IEEPA duty after the end date that is not on the review route"
+    late_note = (f'<p class="note" id="late-ieepa" style="margin:4px 0 0">The {esc(usd(late.ieepa_duty.sum()))} on '
+                 f"{len(late):,} entries dated after {esc(ended)} is IEEPA duty filed outside its dates: planted filing "
+                 f'errors, each on the "{ROUTE_REVIEW}" route.</p>') if len(late) else ""
+    notes = {2: late_note}
+    d = [chart_card(fig, finding, f"chart-{i + 1}", first=(i == 0), horizontal=(i != 2), note=notes.get(i, ""))
          for i, (fig, finding) in enumerate(charts)]
 
     s = (t.groupby(["importer_name", "route", "path_label"], as_index=False)
@@ -732,12 +830,9 @@ def full_page(m: dict, t: pd.DataFrame) -> str:
                  "IEEPA duty on these lines", "2026 stack duty a claim would have avoided"))
     return f"""
 <main class="full">
-<header id="report-header">
-<p class="eyebrow">All entry-level data is synthetic &middot; analysis date {esc(tx['as_of'])}</p>
-<h1>Full report: the evidence behind the pages</h1>
-<p class="question" id="question">How well do the checks work, and what sits behind the figures on the other pages?</p>
-</header>
-<p id="intro">What the other pages leave out: how the checks score against planted errors, where the IEEPA duty came
+{topic_header("full", FULL_FILE, tx,
+              "How well do the checks work, and what sits behind the figures on the other pages?")}
+<p id="intro">The evidence behind the pages, and what they leave out: how the checks score against planted errors, where the IEEPA duty came
 from, what the 2026-12-18 class order moved, USMCA claims that were not made, and the tariff scenarios. The data is
 {esc(tx['lines'])} synthetic entry lines for three fictional importers, {esc(tx['data_start'])} to
 {esc(tx['data_end'])}; the rules are real and listed in SOURCES.md.</p>
@@ -865,7 +960,7 @@ def corrections_page(m: dict, a: pd.DataFrame) -> str:
                   f"and {usd_up(-later.duty_impact.clip(upper=0).sum())} owed.") if len(later) else ""
     return f"""
 <main>
-{topic_header("corrections", "Corrections due", tx)}
+{topic_header("corrections", CORRECTIONS_FILE, tx)}
 <p class="headline" id="headline">{esc(tx['corr_headline_short'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['corr_overpaid'])}</div><div class="l">overpaid, to recover</div>
@@ -1024,7 +1119,7 @@ def drawback_page(m: dict) -> str:
         numeric=("Units", "Duty paid per unit", "Recoverable per unit", "Drawback"))
     return f"""
 <main>
-{topic_header("drawback", "Duty drawback", tx)}
+{topic_header("drawback", DRAWBACK_FILE, tx)}
 <p class="headline" id="headline">{esc(tx['dbk_headline_short'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['dbk_ready'])}</div><div class="l">ready to claim</div>
@@ -1123,7 +1218,11 @@ def calendar_page(m: dict) -> str:
         "Section 122 requests": g["Section 122"].map("{:,}".format),
         "To recover": g["to recover"].map(usd_down), "Owed": g["owed"].map(usd_up),
         "In dispute": g["in dispute"].map(usd), "First day": g.earliest}),
-        numeric=("Corrections", "IEEPA refund claims", "Section 122 requests", "To recover", "Owed", "In dispute"))
+        numeric=("Corrections", "IEEPA refund claims", "Section 122 requests", "To recover", "Owed", "In dispute"),
+        groups=(("Filings", ("Corrections", "IEEPA refund claims", "Section 122 requests")),
+                ("Dollars", ("To recover", "Owed", "In dispute"))))
+    sources = ", ".join(f'<a href="{f}">{esc(PAGE_NAMES[f])}</a>'
+                        for f in (CORRECTIONS_FILE, SUMMARY_FILE, S122_FILE, DRAWBACK_FILE))
     first = cal[cal.days_left.between(0, 30)].sort_values(["file_by", "amount"], ascending=[True, False]).head(10)
     line = first.line_number.map(lambda v: "" if pd.isna(v) else f", {int(v)}")
     first_tbl = table(pd.DataFrame({
@@ -1135,7 +1234,7 @@ def calendar_page(m: dict) -> str:
         csv_link(importer_file(imp), f"{IMPORTER_NAMES[imp]} (CSV)") for imp in sorted(cal.importer_id.unique()))
     return f"""
 <main>
-{topic_header("calendar", "Filing calendar", tx)}
+{topic_header("calendar", CALENDAR_FILE, tx)}
 <p class="headline" id="headline">{esc(tx['cal_headline_sentence'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
 <div class="tile"><div class="v">{esc(tx['cal_due7'])}</div><div class="l">filings due within 7 days</div>
@@ -1149,7 +1248,8 @@ def calendar_page(m: dict) -> str:
 <h2>The next 30 days, by importer and broker</h2>
 <p class="note" style="margin:0 0 6px">{csv_link("filing_calendar.csv", "Download the whole calendar (CSV)")}: one row
 per filing with a last day ({len(cal):,} rows, to {esc(tx['cal_last_day'])}). One importer at a time: {per_importer}.
-Amounts are kept apart by what they are and are not added together.</p>
+Amounts are kept apart by what they are and are not added together. The rows come from four pages:
+{sources}.</p>
 {group_tbl}
 </section>
 <section class="card" id="actions">
@@ -1208,8 +1308,10 @@ def tariffs_page(m: dict) -> str:
     programs, cfg = stack_programs()
     cols = ["Program", "Dates", "Rate", "Who is covered", "Duty paid", "Drawback", "Legal status"]
 
+    classes = column_classes(cols, numeric=("Duty paid",))
+
     def row(cells: list[str], cls: str = "") -> str:
-        tds = "".join(f'<td data-label="{esc(c)}"{" class=num" if c == "Duty paid" else ""}>{v}</td>'
+        tds = "".join(f'<td data-label="{esc(c)}" class="{classes[c]}">{v}</td>'
                       for c, v in zip(cols, cells, strict=True))
         return f'<tr class="{cls}">{tds}</tr>'
 
@@ -1230,7 +1332,7 @@ def tariffs_page(m: dict) -> str:
         drawback = r.get("drawback") or ("Yes" if p["drawback_eligible"] else "No")
         rows.append(row([name, esc(program_dates(p)), esc(r["rate"]), esc(r["covered"]), duty, esc(drawback), status]))
     rows.append(row(["2026 total", "", "", "", esc(tx["stack_2026_total"]), "", ""], "total"))
-    head = "".join(f'<th class="{"num" if c == "Duty paid" else ""}">{esc(c)}</th>' for c in cols)
+    head = "".join(f'<th class="{classes[c]}">{esc(c)}</th>' for c in cols)
     widths = "".join(f'<col style="width:{w}%">' for w in (13, 11, 15, 18, 10, 8, 25))
     program_tbl = (f'<table class="tbl wrap" id="program-table"><colgroup>{widths}</colgroup><thead><tr>{head}</tr>'
                    f'</thead><tbody>{"".join(rows)}</tbody></table>')
@@ -1239,8 +1341,9 @@ def tariffs_page(m: dict) -> str:
     dates = {"s122_start": by_id["SECTION_122"]["window"]["start"], "s122_end": by_id["SECTION_122"]["window"]["end"],
              "fl_start": by_id["SECTION_301_FL"]["window"]["start"]}
     ccols = ["Check", "What it means", "Filing errors", "Duty", "Which is", "The lines"]
+    cclasses = column_classes(ccols, numeric=("Filing errors", "Duty"))
     crows = "".join(
-        "<tr>" + "".join(f'<td data-label="{esc(c)}"{" class=num" if c in ("Filing errors", "Duty") else ""}>{v}</td>'
+        "<tr>" + "".join(f'<td data-label="{esc(c)}" class="{cclasses[c]}">{v}</td>'
                          for c, v in zip(ccols, [
                              esc(CHECK_PHRASES[k["check_id"]]), esc(STACK_CHECK_NOTES[k["check_id"]].format(**dates)),
                              f"{int(k['exceptions']):,}",
@@ -1248,14 +1351,14 @@ def tariffs_page(m: dict) -> str:
                              esc(k["direction"]),
                              csv_link(f"exceptions/{k['check_id']}.csv", "Download (CSV)")], strict=True)) + "</tr>"
         for k in m["analytics"]["stack_checks"])
-    chead = "".join(f'<th class="{"num" if c in ("Filing errors", "Duty") else ""}">{esc(c)}</th>' for c in ccols)
+    chead = "".join(f'<th class="{cclasses[c]}">{esc(c)}</th>' for c in ccols)
     checks_tbl = (f'<table class="tbl wrap" id="checks-table"><colgroup><col style="width:21%"><col style="width:40%">'
                   f'<col style="width:8%"><col style="width:9%"><col style="width:9%"><col style="width:13%"></colgroup>'
                   f"<thead><tr>{chead}</tr></thead><tbody>{crows}</tbody></table>")
     month_fig, month_finding = chart_tariffs_monthly(pd.read_csv(OUTPUTS / "duty_by_program_month.csv"))
     return f"""
 <main>
-{topic_header("tariffs", "2026 tariffs", tx)}
+{topic_header("tariffs", TARIFFS_FILE, tx)}
 <p class="headline" id="headline">{esc(tx['stack_headline_short'])}</p>
 <section class="card" id="programs">
 <h2>The tariffs that apply after IEEPA, and what these importers paid</h2>
@@ -1263,13 +1366,13 @@ def tariffs_page(m: dict) -> str:
 the synthetic entries. Legal status as read on
 {esc(cfg['legal_status_read_date'])}, with the document it was read from in each row. Next: the
 <a href="#filing-errors">filing errors</a> go to corrections, and the
-<a href="{S122_FILE}">Section 122 refund calendar</a> has the dates that keep a refund possible.</p>
+<a href="{S122_FILE}">{esc(PAGE_NAMES[S122_FILE])}</a> page has the dates that keep a refund possible.</p>
 {program_tbl}
 </section>
 <section class="card" id="filing-errors">
 <h2>Was it filed correctly?</h2>
 <p class="note" style="margin:0 0 6px">{esc(tx['stack_errors_sentence'])} Every one of them is on the
-<a href="{CORRECTIONS_FILE}">corrections list</a> with the tool that fixes it and the last filing day.</p>
+<a href="{CORRECTIONS_FILE}#actions">corrections list</a> with the tool that fixes it and the last filing day.</p>
 {checks_tbl}
 </section>
 <section class="card" id="s122-calendar">
@@ -1277,7 +1380,7 @@ the synthetic entries. Legal status as read on
 <p class="note" style="margin:0">{esc(tx['s122_status_short'])} {esc(tx['s122_in_dispute'])} is in dispute on
 {esc(tx['s122_in_dispute_entries'])} entries. The calendar lists, for each entry, the last day to ask for an
 extension, the protest date and the court deadline.</p>
-<a class="btn" id="s122-link" href="{S122_FILE}">Open the Section 122 refund calendar</a>
+<a class="btn" id="s122-link" href="{S122_FILE}">Open {esc(PAGE_NAMES[S122_FILE])}</a>
 </section>
 <section class="card" id="by-month">
 {chart_card(month_fig, month_finding, "tariffs-chart")}
@@ -1348,8 +1451,7 @@ def s122_page(m: dict) -> str:
     missing = "".join(f"<li>{esc(x)}</li>" for x in rules["status"]["not_found"])
     return f"""
 <main>
-{topic_header("s122", "Section 122: keeping a refund possible", tx,
-              parent=f'<a href="{TARIFFS_FILE}">2026 tariffs</a>')}
+{topic_header("s122", S122_FILE, tx)}
 <p class="headline" id="headline">{esc(tx['s122_headline_sentence'])}</p>
 <p class="lead" id="status-short">{esc(tx['s122_status_short'])}</p>
 <section class="tiles" id="kpis" aria-label="Key figures">
@@ -1439,6 +1541,8 @@ def main() -> None:
         out = REPORTS / name
         out.write_text(page(TITLES[name], body, name, DESCRIPTIONS[name]))
         print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")
+    (REPORTS / NOT_FOUND_FILE).write_text(page(f"Page not found: {SITE_TITLE}", not_found_page(), "",
+                                               f"There is no page at this address. {SYNTHETIC_TAG}", index=False))
 
 
 if __name__ == "__main__":

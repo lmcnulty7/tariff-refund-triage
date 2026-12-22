@@ -2,7 +2,7 @@
 
 ## What this module does
 
-- One command (`make all`) rebuilds everything: reference pulls, synthetic entry data, a DuckDB warehouse, 14 validation checks, the analytics (refund triage, correction router, drawback ledger, Section 122 calendar, USMCA utilization, scenarios), deliverables, the C# check, lint and tests.
+- One command (`make all`) rebuilds everything: reference pulls, synthetic entry data, a DuckDB warehouse, 14 validation checks, the analytics (refund triage, correction router, drawback ledger, Section 122 refund deadlines, USMCA utilization, scenarios), deliverables, the C# check, lint and tests.
 - Data flows one way: `data/raw` caches and `data/synthetic` parquet, then `ref` and `raw` schemas, then `staging`, then `marts`, then `outputs/`, then rendered docs, the report, the app and the Power BI exports.
 - All entry-level data is synthetic (three fictional importers). HTS numbers, Chapter 99 headings, rates and refund rules are real and sourced in `SOURCES.md`.
 
@@ -56,7 +56,7 @@ The headline sentence on the summary report: "$79.2M of IEEPA duty is recoverabl
 
 **What the 2026-12-18 class order moved.** The order moved 1,536 entries ($29.2M of IEEPA duty) off the File protest and File at CIT routes: those importers no longer need to sue, and wait for CBP to open CAPE Phase 3 to class members. Before the order, on the same data and date: File protest 473 entries, File at CIT 1,063 entries. Total IEEPA duty is the same either way.
 
-These numbers have changed several times. On 2026-12-20 and 2026-12-21 the correction router, the drawback ledger and the Section 122 calendar were added (walkthroughs 09 to 11), and the drawback figure was rebuilt as a claimable total. Earlier on 2026-12-20 the data was extended to December with the 2026 duty stack (new entries, lines and duty; the original entries and the IEEPA total did not move), the analysis date moved from 2026-11-22, and the class-member rule was added, which re-sorted the routes. Before that, fixing the HTS parser (`01_refdata.md`) changed base rates for some codes, the regenerated data shifted every total, and the 90-day metric now excludes passed deadlines. That is the point of rendering docs from `outputs/metrics.json`: the README followed automatically; only these hand-written study notes had to be updated.
+These numbers have changed several times. On 2026-12-20 and 2026-12-21 the correction router, the drawback ledger and the Section 122 refund deadlines were added (walkthroughs 09 to 11), and the drawback figure was rebuilt as a claimable total. Earlier on 2026-12-20 the data was extended to December with the 2026 duty stack (new entries, lines and duty; the original entries and the IEEPA total did not move), the analysis date moved from 2026-11-22, and the class-member rule was added, which re-sorted the routes. Before that, fixing the HTS parser (`01_refdata.md`) changed base rates for some codes, the regenerated data shifted every total, and the 90-day metric now excludes passed deadlines. That is the point of rendering docs from `outputs/metrics.json`: the README followed automatically; only these hand-written study notes had to be updated.
 
 ## Reading order
 

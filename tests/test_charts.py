@@ -66,5 +66,5 @@ def test_every_chart_on_a_page_went_through_the_rule(page):
 
 def test_the_page_charts_are_the_ones_expected():
     counts = {p.name: len(re.findall(r"Plotly\.newPlot\(", p.read_text())) for p in SITE.glob("*.html")}
-    assert counts == {"index.html": 0, "calendar.html": 0, "corrections.html": 1, "drawback.html": 2,
+    assert counts == {"404.html": 0, "index.html": 0, "calendar.html": 0, "corrections.html": 1, "drawback.html": 2,
                       "tariffs-2026.html": 1, "section122.html": 1, "ieepa.html": 1, "full_report.html": 5}

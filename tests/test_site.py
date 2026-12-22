@@ -12,9 +12,9 @@ from deliver.report import (
     FLOW_ALT,
     FLOW_INPUTS,
     FLOW_STEPS,
-    MENU_ITEM,
     NAV,
     PAGE_JOBS,
+    PARENT,
     QUESTIONS,
     SITE_SENTENCE,
     SITE_TITLE,
@@ -150,7 +150,7 @@ def test_same_menu_on_every_page_with_the_current_page_marked(name):
     # the Section 122 calendar sits under 2026 tariffs, so that item is the one marked while it is open
     src = next(s for s, dest in PAGES.items() if dest == name)
     marked = [href for href, _, current in nav if current == "page"]
-    assert marked == ([] if name == "full_report.html" else [PAGES[MENU_ITEM.get(src, src)]])
+    assert marked == [PAGES[PARENT.get(src, src)]]             # a page outside the menu marks its parent
     assert "Section 122" not in [n[1] for n in nav]
 
 
@@ -256,7 +256,7 @@ def test_topic_page_opens_with_its_question_then_headline_then_its_list(name):
     p, text = parse(name), visible(name)
     key, headline, after = TOPIC_PAGES[name]
     top = ["report-header", "question", "headline", *after]
-    main_ids = [i for i in p.ids if not i.endswith("-chart-1")]
+    main_ids = [i for i in p.ids if not i.endswith("-chart-1") and i != "trail"]   # the trail sits above the heading
     assert main_ids[:len(top)] == top, main_ids[:len(top) + 1]
     head = text[:text.index(metrics()[headline])]
     assert head.rstrip().endswith(QUESTIONS[key])  # the question is the last thing before the headline
@@ -371,7 +371,7 @@ def test_pages_say_how_many_rows_a_download_holds():
 
 
 def test_site_holds_only_the_pages():
-    assert sorted(f.name for f in SITE.glob("*.html")) == sorted(PAGES.values())
+    assert sorted(f.name for f in SITE.glob("*.html")) == sorted([*PAGES.values(), "404.html"])
     pages = "".join((SITE / n).read_text() for n in PAGES.values())
     for name in ("corrections_report.html", "drawback_report.html", "s122_report.html", "tariffs_2026_report.html",
                  "calendar_report.html",

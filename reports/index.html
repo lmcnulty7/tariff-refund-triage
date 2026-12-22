@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Trade duty recovery workbench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Trade Duty Recovery Workbench</title>
 <meta name="description" content="Takes an importer&#x27;s customs entries and shows what duty can be recovered or must be corrected, and what to do first. Synthetic entry data; real, sourced rules.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Trade duty recovery workbench">
-<meta property="og:title" content="Trade duty recovery workbench"><meta property="og:description" content="Takes an importer&#x27;s customs entries and shows what duty can be recovered or must be corrected, and what to do first. Synthetic entry data; real, sourced rules.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Trade Duty Recovery Workbench">
+<meta property="og:title" content="Trade Duty Recovery Workbench"><meta property="og:description" content="Takes an importer&#x27;s customs entries and shows what duty can be recovered or must be corrected, and what to do first. Synthetic entry data; real, sourced rules.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -67,6 +67,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+.trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0 0 6px; }
 .notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
@@ -77,13 +78,24 @@ h2 { font-size: 15px; margin: 0 0 6px; }
 .tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
 .row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
-  overflow-x: auto; }
+  overflow-x: auto;
+  /* a soft shadow at an edge while more of a wide table lies beyond it, so sideways scrolling is not missed */
+  background: linear-gradient(to right, var(--card) 40%, transparent) left center / 30px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 30px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.14), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.14), transparent) right center / 12px 100% no-repeat scroll,
+    var(--card); }
 .side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
 .side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 .side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
-.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th, .tbl td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl .sp { padding-left: 24px; }
+.tbl .g { border-left: 1px solid var(--line); padding-left: 14px; }
+.tbl tr.groups th, .tbl tr.groups td { border-bottom: 0; padding-bottom: 0; }
+.tbl th.grp { text-align: center; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink3); }
 .tbl th { color: var(--ink); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .tbl td { color: var(--ink2); } .tbl td.w { white-space: normal; min-width: 150px; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -111,7 +123,7 @@ footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px;
 </style></head><body><nav class="nav" aria-label="Pages"><div class="nav-in"><a href="index.html" aria-current="page">Home</a><a href="calendar_report.html">Filing calendar</a><a href="corrections_report.html">Corrections</a><a href="drawback_report.html">Drawback</a><a href="tariffs_2026_report.html">2026 tariffs</a><a href="ieepa_refund_triage_report.html">IEEPA refunds</a><a href="../">Code</a></div></nav>
 <main class="home">
 <header id="report-header">
-<h1>Trade duty recovery workbench</h1>
+<h1>Trade Duty Recovery Workbench</h1>
 <p class="byline" id="byline">Lucien McNulty &middot; <a id="linkedin" href="https://www.linkedin.com/in/lucien-mcnulty">LinkedIn</a></p>
 <p class="lede" id="lede">Takes an importer&#x27;s customs entries and shows what duty can be recovered or must be corrected, and what to do first.</p>
 <p class="notice" id="synthetic">All entry-level data is synthetic. The tariff rules, rates and deadlines are real
@@ -137,7 +149,7 @@ and sourced.</p>
 <p class="q">Which tariffs apply after IEEPA, what did these importers pay, and was it filed correctly?</p>
 <div class="v">$46.6M</div>
 <div class="l">duty paid under the 2026 tariffs</div>
-<p class="in">Each program&#x27;s dates, rates, coverage and legal status, the filing errors, and the Section 122 refund calendar.</p>
+<p class="in">Each program&#x27;s dates, rates, coverage and legal status, the filing errors, and the Section 122 refund deadlines.</p>
 </a>
 <a class="qcard" id="card-ieepa" href="ieepa_refund_triage_report.html">
 <h2>IEEPA refunds</h2>
@@ -152,7 +164,9 @@ and sourced.</p>
 <ol class="flow" aria-label="Flow: customs entries, the importer&#x27;s parts list, invoices and export records, and the published rules go in. Each filing is checked. The rules are applied. Four pages come out."><li class="fbox" id="flow-in"><h3>What goes in</h3><dl class="inputs"><div><dt>Customs entries</dt><dd>every page</dd></div><div><dt>Parts list and invoices</dt><dd>to check the filings</dd></div><div><dt>Export records</dt><dd>drawback only</dd></div><div><dt>Published rules</dt><dd>every page</dd></div></dl><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-check"><h3><span class="n">1</span>Check the filings</h3><p>Each entry line is compared with the importer&#x27;s records and the published rules. Errors are flagged, never silently fixed.</p><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-rules"><h3><span class="n">2</span>Apply the rules</h3><p>One set of rules sets the duty owed, what can come back and the filing deadlines. Every rule names its source.</p><svg class="farrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li class="fbox" id="flow-out"><h3>What comes out</h3><p>The four pages above and one filing calendar across them. Every list can be downloaded.</p></li></ol>
 </section>
 <footer id="report-footer">
-<div class="links"><a href="full_report.html">Full report</a> <a href="../">Code</a>
+<div class="links"><a href="calendar_report.html">Filing calendar</a>
+<a href="s122_report.html">Section 122 refund deadlines</a> <a href="full_report.html">Full report</a>
+<a href="../">Code</a>
 <a href="../SOURCES.md">Sources</a> <span>Not legal advice; not affiliated with any firm.</span></div>
 </footer>
 </main>

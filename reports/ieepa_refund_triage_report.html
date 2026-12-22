@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>IEEPA refunds: Trade duty recovery workbench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>IEEPA refunds: Trade Duty Recovery Workbench</title>
 <meta name="description" content="How much IEEPA duty can be recovered, by which route, and which entries are due first? Synthetic entry data; real, sourced rules.">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Trade duty recovery workbench">
-<meta property="og:title" content="IEEPA refunds: Trade duty recovery workbench"><meta property="og:description" content="How much IEEPA duty can be recovered, by which route, and which entries are due first? Synthetic entry data; real, sourced rules.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Trade Duty Recovery Workbench">
+<meta property="og:title" content="IEEPA refunds: Trade Duty Recovery Workbench"><meta property="og:description" content="How much IEEPA duty can be recovered, by which route, and which entries are due first? Synthetic entry data; real, sourced rules.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -67,6 +67,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+.trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0 0 6px; }
 .notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
@@ -77,13 +78,24 @@ h2 { font-size: 15px; margin: 0 0 6px; }
 .tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
 .row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
-  overflow-x: auto; }
+  overflow-x: auto;
+  /* a soft shadow at an edge while more of a wide table lies beyond it, so sideways scrolling is not missed */
+  background: linear-gradient(to right, var(--card) 40%, transparent) left center / 30px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 30px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.14), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.14), transparent) right center / 12px 100% no-repeat scroll,
+    var(--card); }
 .side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
 .side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 .side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
-.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th, .tbl td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl .sp { padding-left: 24px; }
+.tbl .g { border-left: 1px solid var(--line); padding-left: 14px; }
+.tbl tr.groups th, .tbl tr.groups td { border-bottom: 0; padding-bottom: 0; }
+.tbl th.grp { text-align: center; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink3); }
 .tbl th { color: var(--ink); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .tbl td { color: var(--ink2); } .tbl td.w { white-space: normal; min-width: 150px; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -112,7 +124,7 @@ footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px;
 <main>
 <header id="report-header">
 <p class="eyebrow">All entry-level data is synthetic &middot; analysis date 2026-12-20</p>
-<h1>IEEPA tariff refund triage</h1>
+<h1>IEEPA refunds</h1>
 <p class="question" id="question">How much IEEPA duty can be recovered, by which route, and which entries are due first?</p>
 </header>
 <p class="headline" id="headline">$79.2M of IEEPA duty was paid: $40.5M is ready to claim, $9.4M needs a filing error settled first, $29.2M waits for CBP and $120K is past its last day.</p>
@@ -132,8 +144,8 @@ this project's rule; CBP's own instruction is that a correction go before a CAPE
 <p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90, none yet),
 then by IEEPA duty within each group. <a class="dl" href="../outputs/refund_action_list.csv" download>Download the ranked list (CSV)</a>: one
 row per entry (3,808 rows), with its state. An error in the Issue column, other than the IEEPA line itself, is
-on the <a href="corrections_report.html">corrections list</a> with its tool and last day.</p>
-<table class="tbl"><thead><tr><th class="num">Rank</th><th class="">Entry</th><th class="">Importer</th><th class="">Route</th><th class="num">IEEPA duty</th><th class="">Deadline</th><th class="num">Days left</th><th class="">Issue</th></tr></thead><tbody><tr><td class="num">1</td><td class="">CR5-0112556-0</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$58K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">2</td><td class="">CR5-0107459-4</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$56K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">3</td><td class="">HL2-0101685-9</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$48K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">4</td><td class="">HL2-0102052-1</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$42K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">5</td><td class="">HL2-0104484-4</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$41K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">6</td><td class="">CR5-0102320-3</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$40K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">7</td><td class="">HL2-0114276-2</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$39K</td><td class="">2026-12-21</td><td class="num">1</td><td class="">IEEPA duty line missing</td></tr><tr><td class="num">8</td><td class="">HL2-0117578-8</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$39K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr><tr><td class="num">9</td><td class="">HL2-0109500-2</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$36K</td><td class="">2026-12-21</td><td class="num">1</td><td class="">origin differs from part master</td></tr><tr><td class="num">10</td><td class="">HL2-0109558-0</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$35K</td><td class="">2026-12-21</td><td class="num">1</td><td class=""></td></tr></tbody></table>
+on the <a href="corrections_report.html#actions">corrections list</a> with its tool and last day.</p>
+<table class="tbl"><thead><tr><th class="num">Rank</th><th class="sp">Entry</th><th class="">Importer</th><th class="">Route</th><th class="num">IEEPA duty</th><th class="sp">Deadline</th><th class="num">Days left</th><th class="sp">Issue</th></tr></thead><tbody><tr><td class="num">1</td><td class="sp">CR5-0112556-0</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$58K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">2</td><td class="sp">CR5-0107459-4</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$56K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">3</td><td class="sp">HL2-0101685-9</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$48K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">4</td><td class="sp">HL2-0102052-1</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$42K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">5</td><td class="sp">HL2-0104484-4</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$41K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">6</td><td class="sp">CR5-0102320-3</td><td class="">Cedar Ridge Outfitters</td><td class="">Claim in CAPE</td><td class="num">$40K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">7</td><td class="sp">HL2-0114276-2</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$39K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp">IEEPA duty line missing</td></tr><tr><td class="num">8</td><td class="sp">HL2-0117578-8</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$39K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr><tr><td class="num">9</td><td class="sp">HL2-0109500-2</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$36K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp">origin differs from part master</td></tr><tr><td class="num">10</td><td class="sp">HL2-0109558-0</td><td class="">Harborline Home Goods</td><td class="">Claim in CAPE</td><td class="num">$35K</td><td class="sp">2026-12-21</td><td class="num">1</td><td class="sp"></td></tr></tbody></table>
 </section>
 <section class="row" id="deadlines">
 <div class="card"><h2 class="finding" id="summary-chart-finding">$16.9M of CAPE claims fall due by March 2027; February is the heaviest month ($5.4M)</h2><div style="height:290px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>

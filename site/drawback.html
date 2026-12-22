@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Duty drawback: Trade duty recovery workbench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Drawback: Trade Duty Recovery Workbench</title>
 <meta name="description" content="How much duty comes back on imported goods that were exported again, and what proof is missing? Synthetic entry data; real, sourced rules.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://tariff-refund-triage.pages.dev/drawback.html"><meta property="og:image" content="https://tariff-refund-triage.pages.dev/icon.png"><meta property="og:site_name" content="Trade duty recovery workbench">
-<meta property="og:title" content="Duty drawback: Trade duty recovery workbench"><meta property="og:description" content="How much duty comes back on imported goods that were exported again, and what proof is missing? Synthetic entry data; real, sourced rules.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tariff-refund-triage.pages.dev/drawback.html"><meta property="og:image" content="https://tariff-refund-triage.pages.dev/icon.png"><meta property="og:site_name" content="Trade Duty Recovery Workbench">
+<meta property="og:title" content="Drawback: Trade Duty Recovery Workbench"><meta property="og:description" content="How much duty comes back on imported goods that were exported again, and what proof is missing? Synthetic entry data; real, sourced rules.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -67,6 +67,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+.trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0 0 6px; }
 .notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
@@ -77,13 +78,24 @@ h2 { font-size: 15px; margin: 0 0 6px; }
 .tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
 .row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
-  overflow-x: auto; }
+  overflow-x: auto;
+  /* a soft shadow at an edge while more of a wide table lies beyond it, so sideways scrolling is not missed */
+  background: linear-gradient(to right, var(--card) 40%, transparent) left center / 30px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 30px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.14), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.14), transparent) right center / 12px 100% no-repeat scroll,
+    var(--card); }
 .side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
 .side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 .side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
-.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th, .tbl td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl .sp { padding-left: 24px; }
+.tbl .g { border-left: 1px solid var(--line); padding-left: 14px; }
+.tbl tr.groups th, .tbl tr.groups td { border-bottom: 0; padding-bottom: 0; }
+.tbl th.grp { text-align: center; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink3); }
 .tbl th { color: var(--ink); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .tbl td { color: var(--ink2); } .tbl td.w { white-space: normal; min-width: 150px; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -112,7 +124,7 @@ footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px;
 <main>
 <header id="report-header">
 <p class="eyebrow">All entry-level data is synthetic &middot; analysis date 2026-12-20</p>
-<h1>Duty drawback</h1>
+<h1>Drawback</h1>
 <p class="question" id="question">How much duty comes back on imported goods that were exported again, and what proof is missing?</p>
 </header>
 <p class="headline" id="headline">$2.30M of duty drawback is identified on re-exported goods: $1.44M is ready to claim and $866K follows a CAPE claim or a correction on the same entry.</p>
@@ -132,7 +144,7 @@ $2.30M</div></div>
 per shipment and import line (2,985 rows), with the provision, the method, both per-unit amounts, the
 refund by duty program and its state. What each designation still needs is under
 <a href="#gaps">proof gaps</a>.</p>
-<table class="tbl"><thead><tr><th class="">Export, destination</th><th class="">Import entry, line</th><th class="">Method</th><th class="num">Units</th><th class="num">Duty paid per unit</th><th class="num">Recoverable per unit</th><th class="">Limited by</th><th class="num">Drawback</th><th class="">Claim by</th></tr></thead><tbody><tr><td class="">XB002085, AU</td><td class="">HL2-0119618-0, 1</td><td class="">Substitution</td><td class="num">1,401</td><td class="num">$12.22</td><td class="num">$9.62</td><td class="">duty on the exported article</td><td class="num">$13K</td><td class="">2031-09-04</td></tr><tr><td class="">XA001793, CA</td><td class="">NB7-0118753-5, 5</td><td class="">Direct identification</td><td class="num">1,096</td><td class="num">$10.77</td><td class="num">$10.77</td><td class="">no limit applies</td><td class="num">$12K</td><td class="">2029-08-27</td></tr><tr><td class="">XB002171, GB</td><td class="">HL2-0117942-6, 2</td><td class="">Substitution</td><td class="num">1,527</td><td class="num">$7.24</td><td class="num">$7.24</td><td class="">duty paid on the import</td><td class="num">$11K</td><td class="">2031-08-26</td></tr><tr><td class="">XB002617, AU</td><td class="">HL2-0105551-9, 4</td><td class="">Substitution</td><td class="num">1,445</td><td class="num">$7.85</td><td class="num">$7.63</td><td class="">duty on the exported article</td><td class="num">$11K</td><td class="">2029-05-16</td></tr><tr><td class="">XB002754, CA</td><td class="">HL2-0120558-5, 5</td><td class="">Direct identification</td><td class="num">848</td><td class="num">$12.26</td><td class="num">$12.26</td><td class="">no limit applies</td><td class="num">$10K</td><td class="">2031-09-28</td></tr><tr><td class="">XA000838, JP</td><td class="">NB7-0118715-4, 3</td><td class="">Substitution</td><td class="num">104,850</td><td class="num">$0.09</td><td class="num">$0.09</td><td class="">duty paid on the import</td><td class="num">$10K</td><td class="">2030-04-04</td></tr><tr><td class="">XB002155, AU</td><td class="">HL2-0120184-0, 1</td><td class="">Substitution</td><td class="num">1,724</td><td class="num">$10.39</td><td class="num">$5.35</td><td class="">duty on the exported article</td><td class="num">$9K</td><td class="">2031-10-01</td></tr><tr><td class="">XA001645, CA</td><td class="">NB7-0116920-2, 2</td><td class="">Direct identification</td><td class="num">864</td><td class="num">$9.98</td><td class="num">$9.98</td><td class="">no limit applies</td><td class="num">$9K</td><td class="">2029-02-08</td></tr><tr><td class="">XA000813, DE</td><td class="">NB7-0116291-8, 2</td><td class="">Substitution</td><td class="num">303</td><td class="num">$30.11</td><td class="num">$26.81</td><td class="">duty on the exported article</td><td class="num">$8K</td><td class="">2029-02-12</td></tr><tr><td class="">XB002138, CA</td><td class="">HL2-0104458-8, 5</td><td class="">Direct identification</td><td class="num">2,456</td><td class="num">$3.22</td><td class="num">$3.22</td><td class="">no limit applies</td><td class="num">$8K</td><td class="">2029-01-15</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th class="">Export, destination</th><th class="">Import entry, line</th><th class="">Method</th><th class="num">Units</th><th class="num">Duty paid per unit</th><th class="num">Recoverable per unit</th><th class="sp">Limited by</th><th class="num">Drawback</th><th class="sp">Claim by</th></tr></thead><tbody><tr><td class="">XB002085, AU</td><td class="">HL2-0119618-0, 1</td><td class="">Substitution</td><td class="num">1,401</td><td class="num">$12.22</td><td class="num">$9.62</td><td class="sp">duty on the exported article</td><td class="num">$13K</td><td class="sp">2031-09-04</td></tr><tr><td class="">XA001793, CA</td><td class="">NB7-0118753-5, 5</td><td class="">Direct identification</td><td class="num">1,096</td><td class="num">$10.77</td><td class="num">$10.77</td><td class="sp">no limit applies</td><td class="num">$12K</td><td class="sp">2029-08-27</td></tr><tr><td class="">XB002171, GB</td><td class="">HL2-0117942-6, 2</td><td class="">Substitution</td><td class="num">1,527</td><td class="num">$7.24</td><td class="num">$7.24</td><td class="sp">duty paid on the import</td><td class="num">$11K</td><td class="sp">2031-08-26</td></tr><tr><td class="">XB002617, AU</td><td class="">HL2-0105551-9, 4</td><td class="">Substitution</td><td class="num">1,445</td><td class="num">$7.85</td><td class="num">$7.63</td><td class="sp">duty on the exported article</td><td class="num">$11K</td><td class="sp">2029-05-16</td></tr><tr><td class="">XB002754, CA</td><td class="">HL2-0120558-5, 5</td><td class="">Direct identification</td><td class="num">848</td><td class="num">$12.26</td><td class="num">$12.26</td><td class="sp">no limit applies</td><td class="num">$10K</td><td class="sp">2031-09-28</td></tr><tr><td class="">XA000838, JP</td><td class="">NB7-0118715-4, 3</td><td class="">Substitution</td><td class="num">104,850</td><td class="num">$0.09</td><td class="num">$0.09</td><td class="sp">duty paid on the import</td><td class="num">$10K</td><td class="sp">2030-04-04</td></tr><tr><td class="">XB002155, AU</td><td class="">HL2-0120184-0, 1</td><td class="">Substitution</td><td class="num">1,724</td><td class="num">$10.39</td><td class="num">$5.35</td><td class="sp">duty on the exported article</td><td class="num">$9K</td><td class="sp">2031-10-01</td></tr><tr><td class="">XA001645, CA</td><td class="">NB7-0116920-2, 2</td><td class="">Direct identification</td><td class="num">864</td><td class="num">$9.98</td><td class="num">$9.98</td><td class="sp">no limit applies</td><td class="num">$9K</td><td class="sp">2029-02-08</td></tr><tr><td class="">XA000813, DE</td><td class="">NB7-0116291-8, 2</td><td class="">Substitution</td><td class="num">303</td><td class="num">$30.11</td><td class="num">$26.81</td><td class="sp">duty on the exported article</td><td class="num">$8K</td><td class="sp">2029-02-12</td></tr><tr><td class="">XB002138, CA</td><td class="">HL2-0104458-8, 5</td><td class="">Direct identification</td><td class="num">2,456</td><td class="num">$3.22</td><td class="num">$3.22</td><td class="sp">no limit applies</td><td class="num">$8K</td><td class="sp">2029-01-15</td></tr></tbody></table>
 </section>
 <section class="card" id="waterfall">
 <h2 class="finding" id="drawback-waterfall-finding">$2.30M of a potential $2.86M meets the drawback rules: the lesser-of limit holds back $366K and $188K waits for inventory records</h2><div style="height:250px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>

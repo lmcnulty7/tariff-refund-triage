@@ -10,6 +10,7 @@ site/ieepa.html        the IEEPA refund triage (reports/ieepa_refund_triage_repo
 site/full_report.html  every chart and table (reports/full_report.html)
 site/data/*.csv        the lists the pages offer as downloads, copied byte for byte from outputs/
 site/favicon.svg, icon.png  the site icon, copied from reports/
+site/404.html          what a wrong address shows (reports/not_found.html), with links that start at the site root
 site/_headers          response headers Cloudflare Pages applies to every path
 
 Nothing is re-computed and no number is typed here. The only edits are to links. The reports link to
@@ -36,8 +37,11 @@ from deliver.report import (
     FULL_FILE,
     HOME_FILE,
     ICON_PNG,
+    NOT_FOUND_FILE,
     OG_TYPE,
+    PAGE_NAMES,
     S122_FILE,
+    SITE_TITLE,
     SUMMARY_FILE,
     TARIFFS_FILE,
 )
@@ -48,6 +52,11 @@ PAGES = {HOME_FILE: "index.html", CALENDAR_FILE: "calendar.html", CORRECTIONS_FI
          DRAWBACK_FILE: "drawback.html",
          TARIFFS_FILE: "tariffs-2026.html", S122_FILE: "section122.html", SUMMARY_FILE: "ieepa.html",
          FULL_FILE: "full_report.html"}
+NOT_FOUND = "404.html"   # the name Cloudflare Pages serves for an address that matches no file
+# Addresses already published. Each must keep answering: a page may be renamed on screen, never in its address.
+PUBLISHED = ["index.html", "calendar.html", "corrections.html", "drawback.html", "tariffs-2026.html",
+             "section122.html", "ieepa.html", "full_report.html"]
+LOCAL_HREF = re.compile(r'(href|src)="(?!https?:|mailto:|/|#|data:)([^"]+)"')
 REPO_RELATIVE = re.compile(r'<a href="\.\./([^"]+)">(.*?)</a>')
 CODE_LINK = re.compile(r'<a href="\.\./">(.*?)</a>')                      # the repository root (deliver.report.CODE_HREF)
 # a download link (deliver.report.csv_link): a file in outputs/ or one folder below it; site/data/ is flat
@@ -86,7 +95,8 @@ def template_values() -> dict:
              "tariffs": TARIFFS_FILE, "s122": S122_FILE, "ieepa": SUMMARY_FILE, "full": FULL_FILE}
     links = {f"page_{k}": (f"{s['site_url']}/{PAGES[src]}" if s["site_url"] else f"reports/{src}")
              for k, src in pages.items()}
-    return {"site_line": line, **links}
+    names = {f"name_{k}": PAGE_NAMES[src] for k, src in pages.items()}   # one name per page, in the README too
+    return {"site_line": line, "site_title": SITE_TITLE, **links, **names}
 
 
 def to_site(page: str, site: dict, dest: str = "") -> str:
@@ -112,6 +122,13 @@ def to_site(page: str, site: dict, dest: str = "") -> str:
     return page
 
 
+def not_found(site: dict) -> str:
+    """The not-found page for the web host. It is served at whatever wrong address was asked for, at any depth,
+    so every link in it starts at the site root."""
+    page = to_site((REPORTS / NOT_FOUND_FILE).read_text(), site, NOT_FOUND)
+    return LOCAL_HREF.sub(lambda m: f'{m.group(1)}="/{m.group(2)}"', page)
+
+
 def downloads() -> dict[str, str]:
     """The files the report pages offer as downloads: name in site/data/ -> path under outputs/."""
     found = {name: rel for src in PAGES for rel, name in OUTPUT_LINK.findall((REPORTS / src).read_text())}
@@ -135,13 +152,14 @@ def main() -> None:
         shutil.copyfile(OUTPUTS / rel, data / name)
     print(f"wrote {data.relative_to(ROOT)}/ ({len(wanted)} lists, "
           f"{sum((data / n).stat().st_size for n in wanted) / 1024:.0f} KB)")
+    (SITE / NOT_FOUND).write_text(not_found(site))
     for icon in (FAVICON, ICON_PNG):
         shutil.copyfile(REPORTS / icon, SITE / icon)
     (SITE / "_headers").write_text(HEADERS)
     if not site["repo_url"]:
         print("site: no repo_url in config/site.yaml yet, pages carry no code link")
     for stale in SITE.glob("*.html"):  # a page that was renamed is not left behind
-        if stale.name not in PAGES.values():
+        if stale.name not in (*PAGES.values(), NOT_FOUND):
             stale.unlink()
 
 

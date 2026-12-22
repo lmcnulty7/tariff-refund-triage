@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 122 refund calendar: Trade duty recovery workbench</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Section 122 refund deadlines: Trade Duty Recovery Workbench</title>
 <meta name="description" content="What keeps a refund of the Section 122 surcharge possible, and by which date? Synthetic entry data; real, sourced rules.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://tariff-refund-triage.pages.dev/section122.html"><meta property="og:image" content="https://tariff-refund-triage.pages.dev/icon.png"><meta property="og:site_name" content="Trade duty recovery workbench">
-<meta property="og:title" content="Section 122 refund calendar: Trade duty recovery workbench"><meta property="og:description" content="What keeps a refund of the Section 122 surcharge possible, and by which date? Synthetic entry data; real, sourced rules.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tariff-refund-triage.pages.dev/section122.html"><meta property="og:image" content="https://tariff-refund-triage.pages.dev/icon.png"><meta property="og:site_name" content="Trade Duty Recovery Workbench">
+<meta property="og:title" content="Section 122 refund deadlines: Trade Duty Recovery Workbench"><meta property="og:description" content="What keeps a refund of the Section 122 surcharge possible, and by which date? Synthetic entry data; real, sourced rules.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -67,6 +67,7 @@ main.home { padding-top: 12px; } .home footer { margin-top: 12px; padding-top: 8
   color: var(--ink3); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .eyebrow { font-size: 12px; color: var(--ink3); margin: 0; }
+.trail { font-size: 13px; color: var(--ink2); margin: 0 0 6px; } .trail span { color: var(--ink); font-weight: 600; }
 h1 { font-size: 24px; margin: 4px 0 2px; letter-spacing: -0.01em; }
 h2 { font-size: 15px; margin: 0 0 6px; }
 .notice { font-size: 12.5px; color: var(--ink2); margin: 0 0 14px; }
@@ -77,13 +78,24 @@ h2 { font-size: 15px; margin: 0 0 6px; }
 .tile .l { font-size: 13px; color: var(--ink); margin-top: 2px; } .tile .s { font-size: 12px; color: var(--ink3); }
 .row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
-  overflow-x: auto; }
+  overflow-x: auto;
+  /* a soft shadow at an edge while more of a wide table lies beyond it, so sideways scrolling is not missed */
+  background: linear-gradient(to right, var(--card) 40%, transparent) left center / 30px 100% no-repeat local,
+    linear-gradient(to left, var(--card) 40%, transparent) right center / 30px 100% no-repeat local,
+    linear-gradient(to right, rgba(0, 0, 0, 0.14), transparent) left center / 12px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(0, 0, 0, 0.14), transparent) right center / 12px 100% no-repeat scroll,
+    var(--card); }
 .side .v { font-size: 26px; font-weight: 650; font-variant-numeric: tabular-nums; }
 .side p { color: var(--ink2); font-size: 12.5px; line-height: 1.45; margin: 4px 0 0; }
 .side hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
 .side .v2 { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tbl { border-collapse: collapse; font-size: 12.5px; width: 100%; }
-.tbl th, .tbl td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl th, .tbl td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.tbl .sp { padding-left: 24px; }
+.tbl .g { border-left: 1px solid var(--line); padding-left: 14px; }
+.tbl tr.groups th, .tbl tr.groups td { border-bottom: 0; padding-bottom: 0; }
+.tbl th.grp { text-align: center; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--ink3); }
 .tbl th { color: var(--ink); font-weight: 600; white-space: normal; vertical-align: bottom; }
 .tbl td { color: var(--ink2); } .tbl td.w { white-space: normal; min-width: 150px; }
 .tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
@@ -111,8 +123,9 @@ footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px;
 </style></head><body><nav class="nav" aria-label="Pages"><div class="nav-in"><a href="index.html">Home</a><a href="calendar.html">Filing calendar</a><a href="corrections.html">Corrections</a><a href="drawback.html">Drawback</a><a href="tariffs-2026.html" aria-current="page">2026 tariffs</a><a href="ieepa.html">IEEPA refunds</a><a href="https://github.com/lmcnulty7/tariff-refund-triage">Code</a></div></nav>
 <main>
 <header id="report-header">
-<p class="eyebrow"><a href="tariffs-2026.html">2026 tariffs</a> &middot; All entry-level data is synthetic &middot; analysis date 2026-12-20</p>
-<h1>Section 122: keeping a refund possible</h1>
+<p class="trail" id="trail"><a href="tariffs-2026.html">2026 tariffs</a> &gt; <span aria-current="page">Section 122 refund deadlines</span></p>
+<p class="eyebrow">All entry-level data is synthetic &middot; analysis date 2026-12-20</p>
+<h1>Section 122 refund deadlines</h1>
 <p class="question" id="question">What keeps a refund of the Section 122 surcharge possible, and by which date?</p>
 </header>
 <p class="headline" id="headline">$9.9M of Section 122 duty on 1,214 entries is in dispute and none of it has liquidated yet: the first is scheduled for 2027-01-01, and 119 entries ($863K) liquidate within 30 days.</p>
@@ -131,7 +144,7 @@ footer { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px;
 <p class="note" style="margin:0 0 6px">Ranked by deadline (within 7 days, 8 to 30, 31 to 90, over 90), then by
 duty. <a class="dl" href="data/s122_action_list.csv" download>Download the full list (CSV)</a>: one row per entry (1,314 rows).
 <a class="dl" href="data/s122_liquidating_30d.csv" download>Download the entries liquidating in the next 30 days (CSV)</a>.</p>
-<table class="tbl"><thead><tr><th class="">Entry</th><th class="">Importer</th><th class="">Broker</th><th class="num">Section 122 duty</th><th class="">Scheduled to liquidate</th><th class="">Ask for extension by</th><th class="">Protest by (projected)</th><th class="num">Days left</th></tr></thead><tbody><tr><td class="">CR5-0107162-4</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$28K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">HL2-0113620-2</td><td class="">Harborline Home Goods</td><td class="">Copperline Border Services</td><td class="num">$23K</td><td class="">2027-01-01</td><td class="">2026-12-31</td><td class="">2027-06-30</td><td class="num">11</td></tr><tr><td class="">CR5-0107577-3</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$22K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0106817-4</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$20K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">HL2-0115358-7</td><td class="">Harborline Home Goods</td><td class="">Brightwater Quay Brokerage</td><td class="num">$20K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0111886-2</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$19K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">NB7-0107299-2</td><td class="">Northbridge Auto Components</td><td class="">Quillfeather Border Brokerage</td><td class="num">$18K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">CR5-0107356-2</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$18K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0102680-0</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$17K</td><td class="">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">CR5-0103065-3</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$15K</td><td class="">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th class="">Entry</th><th class="">Importer</th><th class="">Broker</th><th class="num">Section 122 duty</th><th class="sp">Scheduled to liquidate</th><th class="">Ask for extension by</th><th class="">Protest by (projected)</th><th class="num">Days left</th></tr></thead><tbody><tr><td class="">CR5-0107162-4</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$28K</td><td class="sp">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">HL2-0113620-2</td><td class="">Harborline Home Goods</td><td class="">Copperline Border Services</td><td class="num">$23K</td><td class="sp">2027-01-01</td><td class="">2026-12-31</td><td class="">2027-06-30</td><td class="num">11</td></tr><tr><td class="">CR5-0107577-3</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$22K</td><td class="sp">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0106817-4</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$20K</td><td class="sp">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">HL2-0115358-7</td><td class="">Harborline Home Goods</td><td class="">Brightwater Quay Brokerage</td><td class="num">$20K</td><td class="sp">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0111886-2</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$19K</td><td class="sp">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">NB7-0107299-2</td><td class="">Northbridge Auto Components</td><td class="">Quillfeather Border Brokerage</td><td class="num">$18K</td><td class="sp">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">CR5-0107356-2</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$18K</td><td class="sp">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr><tr><td class="">CR5-0102680-0</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$17K</td><td class="sp">2027-01-15</td><td class="">2027-01-14</td><td class="">2027-07-14</td><td class="num">25</td></tr><tr><td class="">CR5-0103065-3</td><td class="">Cedar Ridge Outfitters</td><td class="">Tamsin Vale Customs Brokers</td><td class="num">$15K</td><td class="sp">2027-01-08</td><td class="">2027-01-07</td><td class="">2027-07-07</td><td class="num">18</td></tr></tbody></table>
 </section>
 <section class="row" id="by-month">
 <div class="card"><h2 class="finding" id="s122-chart-finding">April 2027 holds the most duty with a next date: $2.3M of $9.9M</h2><div style="height:300px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
@@ -158,7 +171,7 @@ importers that sued.</p>
 <section class="card" id="by-step">
 <h2>Where the entries stand</h2>
 <p class="note" style="margin:0 0 6px">A further $202K on 100 entries was charged outside the surcharge&#x27;s dates. That is a filing error, never owed, and the correction router already lists it. 108 of the entries in dispute also carry IEEPA duty. All of them are on the &quot;Review filing first&quot; route, not a ready CAPE claim: the IEEPA period ended the day before the surcharge began, so IEEPA duty on an entry that owes the surcharge was filed outside its dates. If a CAPE declaration for one is accepted, CBP sets liquidation 45 days out, which pulls the dates on its row forward.</p>
-<table class="tbl"><thead><tr><th class="">Entry state</th><th class="">Next step</th><th class="num">Entries</th><th class="num">Section 122 duty</th><th class="">Earliest date</th><th class="">Latest date</th></tr></thead><tbody><tr><td class="">Not liquidated</td><td class="">Ask CBP to extend liquidation</td><td class="num">1,156</td><td class="num">$9.4M</td><td class="">2026-12-31</td><td class="">2027-06-17</td></tr><tr><td class="">Liquidation extended</td><td class="">Ask CBP to extend liquidation</td><td class="num">58</td><td class="num">$509K</td><td class="">2027-12-30</td><td class="">2028-06-08</td></tr><tr><td class="">Charged outside the window</td><td class="">Correct the filing</td><td class="num">100</td><td class="num">$202K</td><td class="">2026-12-24</td><td class="">2028-06-08</td></tr></tbody></table>
+<table class="tbl"><thead><tr><th class="">Entry state</th><th class="">Next step</th><th class="num">Entries</th><th class="num">Section 122 duty</th><th class="sp">Earliest date</th><th class="">Latest date</th></tr></thead><tbody><tr><td class="">Not liquidated</td><td class="">Ask CBP to extend liquidation</td><td class="num">1,156</td><td class="num">$9.4M</td><td class="sp">2026-12-31</td><td class="">2027-06-17</td></tr><tr><td class="">Liquidation extended</td><td class="">Ask CBP to extend liquidation</td><td class="num">58</td><td class="num">$509K</td><td class="sp">2027-12-30</td><td class="">2028-06-08</td></tr><tr><td class="">Charged outside the window</td><td class="">Correct the filing</td><td class="num">100</td><td class="num">$202K</td><td class="sp">2026-12-24</td><td class="">2028-06-08</td></tr></tbody></table>
 </section>
 <section class="card" id="options">
 <h2>What can be done, and how sure it is</h2>

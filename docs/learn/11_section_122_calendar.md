@@ -1,4 +1,4 @@
-# Walkthrough 11: the Section 122 calendar
+# Walkthrough 11: Section 122 refund deadlines
 
 All entry data is synthetic. Figures are from the run with analysis date 2026-12-20. The rulings, the options and four worked examples are in [../domain/12_section_122_refunds.md](../domain/12_section_122_refunds.md).
 
@@ -76,3 +76,5 @@ A protest is marked low. The deadline is firm, but the ruling came under 28 U.S.
 - "What did you verify yourself?" Both trade court opinions, read in full from the court's own site. The appeals court stay order, also read in full, but from a copy on a commentary site, so the rules file holds it at medium confidence. The class action is from a news report and marked low confidence.
 
 **Where the page sits (D101, D102).** The calendar is reached from the 2026 tariffs page, which shows the surcharge beside the other 2026 programs; the menu marks "2026 tariffs" while the calendar is open. Directly under its headline the page carries one sentence from `status.reader_short` in `config/s122_rules.yaml`: the ruling is on appeal and on hold, and importers that did not sue have no refund process yet. The longer status note and the dated litigation items sit lower, in "Where the litigation stands".
+
+**The page's name (D107).** The page is called "Section 122 refund deadlines" in the menu trail, its heading, its browser title, every link and the README, so it is not confused with the filing calendar. The module (`src/analytics/s122_calendar.py`), its output files and the page's address (`/section122.html`) keep their names: they are code and published addresses, not what a reader sees.

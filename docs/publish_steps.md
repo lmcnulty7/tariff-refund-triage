@@ -32,7 +32,7 @@ This project never pushes and never adds a remote. `make public` prepares a filt
 
 ## Check
 
-10. Open the site on a phone: the menu, the title, the synthetic-data line and the first card on the first screen; the menu's Code item opens the repository. On the IEEPA page: the headline and three numbers, then the top 10, with the "Rules as of" note lower down.
+10. Ask for a wrong address (for example `/no-such-page`): the "Page not found" page must answer, with the menu. Open the site on a phone: the menu, the title, the synthetic-data line and the first card on the first screen; the menu's Code item opens the repository. On the IEEPA page: the headline and three numbers, then the top 10, with the "Rules as of" note lower down.
 11. The numbers on the site equal the numbers in the README.
 12. Pin the repository on your GitHub profile.
 
